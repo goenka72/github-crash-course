@@ -1,0 +1,38 @@
+->In class Level We can Define any name in java
+->In public level We can Define Only One Class public not multiple class
+and condition is public class name and file name is both same in java
+
+->abstract modifier.abstract does not mattered implementation
+
+->abstract uses in class and methods. its matters only its Declaration only
+
+->syntax-public abstract int methods();. Abstracts ends with semicolon.
+->child class is responsible to implementation
+->{} indicates Implementation
+->Any Contract Between Client and Server Requirement Specification is Called Interface
+->Interface is Pure abstract class
+interface Interf
+{
+public void m1();
+public void m2();
+}
+class ServiceProvider implements Interf #add abstract class or provide full Implementation with in Class
+{
+ void m1() #Declare as a public
+    { }
+void m2() #Declare m2() declaration
+    { }
+
+}
+javac ServiceProvider.java
+Data members and methos corresponding both to each other is called Encapsulation . Every java class  is an exmaple Encapsulation
+If any Components follows data hiding and abstraction concepts is called Encapsulation.
+Every Variable present in the class if private is tightly encapsulated.
+syntax -> private int x=10;
+If the Parent class is not tightly Encapsulated then child members also not tightly Encapsulated.
+->Overloading is Compile Time Polymorphism, Early Binding, Referenced Variable, Take Care Via Compiler
+->Overriding is a Runtime Polymorphism, Lazy Binding, Dynamic Polymorphism, Take Care Via JVM 
+->In Overriding Co-Varient Return type is User Until 1.4 Version return type must be same Compulsury.
+javac -source 1.4 P.java
+Co-varient return type not applicable for primitve it is applicabel for Object types.
+Overriding Method Not Applicable For Final Method.

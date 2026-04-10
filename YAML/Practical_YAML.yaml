@@ -1,0 +1,77 @@
+Message: "Hello EveryOne"
+zero: !!int 0 #!! Represents specifying type
+positiveNum: !!int 45
+negativeNum: !!int -45
+octalNum: !!int 06574
+hexa: !!int 0x45
+commaValue: !!int +540000 #540,000
+
+# floating point numbers
+marks: !!float 56.9
+infinite: !!float .inf
+not a num : .nan
+#null 
+surname: !!null Null #or null NULL ~
+cities:
+      - Hyderabad
+      - Mumbai
+      - Orissa
+      - Bangaluru
+Date: !!timestamp 2002-12-14
+India Time : 2001-12-15T02:59:43.1Z 
+no time zone: 2001-12-15T02:59:43.10
+exponentials numbers: 6.823E56
+students: !!seq
+  - marks 
+
+# Write a single line in multiple lines
+message: >
+ Shivam is a good boy 
+ ehuifiuggryugr
+# Same as
+message2: !!str itoiii
+
+
+#dictionary
+People: !!omap
+- Kunal:
+- name: Shiavam
+- Rahul:
+- age: 32
+#Boolean:
+-decision: yes #Yes Or No and ON or Off,null NULL,TRUE or FALSE 
+#list
+spices: 
+  -ginger
+  -cloves
+  -true
+  -200
+
+spices2: [caradamom,ginger]
+steeping_times: [1,2]
+ 
+#Nested Lists
+chai_categories:
+  - name: Traditional9
+    varities: 
+     -MAsala chai
+     -Ginger chai
+  - name: Modern
+    varities: 
+      -Varities:
+         -vanilla chai
+         -Chocolate Chai
+#ANCHOR
+default_chai: &default_base
+  tea: blacktea
+  water: 200ml
+
+morning_chai:
+<<: *default_base #For Repeating
+milk: 100ml
+# SETS
+unique_spices: !!set
+  ? cardamon
+  ? ginger
+  ? cloves
+  

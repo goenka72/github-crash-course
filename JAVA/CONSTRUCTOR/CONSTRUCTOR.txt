@@ -1,0 +1,273 @@
+To Create an Object new Keyword is responsible and to Perform Initialization of an Object costructor is responsible.
+Constructor Job is to perform Initialization Object.
+
+-> Compulsury Name of constructor or name of the class must be same.
+class Test{
+Test()
+{}
+}
+->Return type and void type termonology is not acceptable for Constructor
+->In Void Compiler treated as a method not constructor. 
+class Test{
+void Test{
+sop("Hello");
+}
+psvm
+{
+Test t1=new Test()
+Test t2=new Test()
+}
+}
+->Output is Empty
+->t1.test(); //Then Hello Will be Printed in the console
+->The Only Applicable to modifier for constructor are public, <default>, protected, private
+->Default Constructor class Test{} //Compiler Will automatically generate to add Default Constructor.
+->class test{Test(int i){}} //Compiler will not generate default constructor
+
+Prototype Of Default Constructor-> Default constructor always no-arg constructor
+--------------------------------
+->The default constructor access Modifier of an same as class modifier this rule is applicable for public and <default>.
+->Default Constructor contain only one line super();
+->It is no-arg call to super class constructor.
+
+Programmer Code
+---------------
+1. class Test{}
+
+
+2.public class Test{}
+
+3. class TEst
+   {
+    void Test()
+    { }
+    }
+4. class Test
+   { 
+    Test() 
+    {
+      }   
+      }
+5. class Test
+    {   
+    Test(int i)
+     { 
+      this();     
+ 
+     }   
+      Test ()
+     { 
+       } 
+     }
+6. class Test
+    {
+    Test(int i)
+     { 
+      super();
+      }
+ 
+ 
+     }
+
+
+
+Compiler Code:
+--------------
+1. class Test
+        {
+Test()
+{
+super();
+
+}
+
+      }
+2. public class TEst 
+    public Test()
+    {
+      super();     
+
+     }
+}
+
+3. class Test
+   { Test()
+     {
+     super(); 
+     }
+    void Test()
+   {
+    }
+   }
+4. class Test
+   { Test()
+     { 
+      super(); 
+      }
+     }
+
+5. class Test
+    {
+    Test(int i)
+     { 
+      this();  
+      }
+     Test()
+    { 
+      super();   
+ 
+     }
+     }
+
+    }
+6. class Test
+    { 
+     Test(int i)
+     { 
+     
+       super();
+       }   
+ 
+ 
+     }
+Case-1
+------
+class Test
+   {
+    Test()
+     {
+      sop("constructor");
+        super();
+       } 
+ 
+   }
+Complie time error:call to super must be first statement in constructor super();
+
+Case-2
+------
+class Test
+   {
+    Test()
+     {
+      super();
+      this();
+      sop("constructor");
+       
+       } 
+ 
+   }
+Complie time error:call to this must be first statement in this();
+
+Case-3
+------
+class Test
+    {
+      public void m1()
+      {
+        super();      
+          sop("Method");
+ 
+           }
+
+     }
+Complie time error:call to super must be first statement in constructor
+
+Super() and this()--->We can use only inside constructor
+------------------
+We should we use only in first line 
+We can use only but not both simultaneously.
+
+->super and this is a keypword we can use anywhere 
+class P{ 
+String s= "Parent Variables"
+}
+class C extends P
+{
+  String s="Child Variable"
+public void m1()
+{
+sop(s);
+sop(this.s);
+sop(super.s);
+}
+}
+class Test{psvm{
+C c=new C();
+c.m1();
+
+}}
+
+->super(),this(): There are constructor calls, to call super class and current class constructors.
+---------------
+->We can use only in constructor, as first statement only.
+->We can use only one , but not both Simmutaneously.
+
+->super,this: These use the keywords too refer super class and current class instance members.
+  -----------
+-> We can use anywhere acxcept static area
+-> We can use any number of times.
+
+Overloading Example: We can use Constructor in Overloading.
+--------------------
+class Enquiry{
+  Enquiry(String name, String mailID)
+{
+
+}
+Enquiry(String name,String mailID)
+{
+}
+
+}
+ex
+class Test{
+Test(double d)
+this(120);
+sop("double");
+}
+Test (int i)
+{
+this();
+sop();
+}
+Test()
+{
+sop()
+}
+psvm
+{
+Test t1=new Test(10.5);
+Test t2=new Test(10);
+Test t3=new Test();
+}
+
+
+class P
+   {
+      P()
+        {
+
+        }
+
+    }
+class c extends p
+ {
+  c(int i) 
+  { 
+   }
+
+
+  }
+C c=new C();
+
+
+
+
+
+
+
+
+
+
+
+

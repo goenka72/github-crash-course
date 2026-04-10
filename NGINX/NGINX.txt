@@ -1,0 +1,85 @@
+ubuntu@DESKTOP-B3J52ED:~$ sudo su
+[sudo] password for ubuntu:
+root@DESKTOP-B3J52ED:/home/ubuntu# systemctl enable nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+root@DESKTOP-B3J52ED:/home/ubuntu# systemctl start nginx
+root@DESKTOP-B3J52ED:/home/ubuntu# cd /usr/share/nginx/html/
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# ls
+example.com  index.html
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# pwd
+/usr/share/nginx/html
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# less nginx.conf
+nginx.conf: No such file or directory
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# less nginx.config
+nginx.config: No such file or directory
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# ls
+example.com  index.html
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# sudo rm -rf *
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# ls
+root@DESKTOP-B3J52ED:/usr/share/nginx/html#
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# sudo mkdir example.com
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# ls
+example.com
+root@DESKTOP-B3J52ED:/usr/share/nginx/html# cd example.com/
+root@DESKTOP-B3J52ED:/usr/share/nginx/html/example.com# pwd
+/usr/share/nginx/html/example.com
+root@DESKTOP-B3J52ED:/usr/share/nginx/html/example.com# sudo vi index.html
+root@DESKTOP-B3J52ED:/usr/share/nginx/html/example.com# cd /etc/nginx/
+root@DESKTOP-B3J52ED:/etc/nginx# ls
+conf.d          koi-win            nginx.conf       sites-enabled
+fastcgi.conf    mime.types         proxy_params     snippets
+fastcgi_params  modules-available  scgi_params      uwsgi_params
+koi-utf         modules-enabled    sites-available  win-utf
+root@DESKTOP-B3J52ED:/etc/nginx# cp nginx.conf nginx.conf_bkp
+root@DESKTOP-B3J52ED:/etc/nginx# sudo cp nginx.conf nginx.conf_bkp
+root@DESKTOP-B3J52ED:/etc/nginx# sudo vi nginx.conf
+root@DESKTOP-B3J52ED:/etc/nginx# sudo rm nginx.conf
+root@DESKTOP-B3J52ED:/etc/nginx# sudo vi nginx.conf
+root@DESKTOP-B3J52ED:/etc/nginx# sudo nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+root@DESKTOP-B3J52ED:/etc/nginx# systemctl reload nginx
+root@DESKTOP-B3J52ED:/etc/nginx# ipconfig
+Command 'ipconfig' not found, did you mean:
+  command 'ifconfig' from deb net-tools (2.10-0.1ubuntu4.4)
+  command 'hipconfig' from deb hipcc (5.2.3-12)
+  command 'iconfig' from deb ipmiutil (3.1.9-3)
+  command 'iwconfig' from deb wireless-tools (30~pre9-13.1ubuntu4)
+Try: apt install <deb name>
+root@DESKTOP-B3J52ED:/etc/nginx# ifconfig
+br-c51120f1188a: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 192.168.49.1  netmask 255.255.255.0  broadcast 192.168.49.255
+        ether 36:51:f8:88:20:c3  txqueuelen 0  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+docker0: flags=4099<UP,BROADCAST,MULTICAST>  mtu 1500
+        inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
+        ether 6e:7e:30:e1:39:d3  txqueuelen 0  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 172.29.210.240  netmask 255.255.240.0  broadcast 172.29.223.255
+        inet6 fe80::215:5dff:fe63:143f  prefixlen 64  scopeid 0x20<link>
+        ether 00:15:5d:63:14:3f  txqueuelen 1000  (Ethernet)
+        RX packets 29  bytes 2334 (2.3 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 37  bytes 2570 (2.5 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+root@DESKTOP-B3J52ED:/etc/nginx#

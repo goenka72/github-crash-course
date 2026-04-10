@@ -1,0 +1,1796 @@
+
+*Group Of Node is Cluster
+ To install kubectl on Windows you can use either Chocolatey package manager, Scoop command-line installer, or winget package manager.
+
+choco
+scoop
+winget
+choco install kubernetes-cli
+Test to ensure the version you installed is up-to-date:
+
+kubectl version --client
+Navigate to your home directory:
+
+# If you're using cmd.exe, run: cd %USERPROFILE%
+cd ~
+Create the .kube directory:
+
+mkdir .kube
+Change to the .kube directory you just created:
+
+cd .kube
+Configure kubectl to use a remote Kubernetes cluster:
+
+New-Item config -type file
+----------------------------------------------------------------
+Core Concepts: Monolithic vs Microservices, Kubernetes Architecture, Setup On Local/AWS EC2, Kubectl, PODS
+
+WorkLoads: Deployments, StatefulSets, DaemonSets, ReplicaSets, Jobs, CronJobs.
+
+Networking: Cluster Networking, Services, Ingress, Network Policies.
+
+Storage: Persistent Volumes (PV), Persistent Volume Claims (PVC), StorageClasses, ConfigMaps, Secrets.
+
+Scaling and Scheduling: HPA, VPA, Node Affinity, Taints/Tolerations, Resource Quotas, Limits, Probes.
+
+Cluster Administration: RBAC, Cluster Upgrade, Custom Resource Definitions(CRDs).
+
+Monitoring and Logging: Metrics Server, Logging, Monitoring Tools.
+
+Advanced Features: Operators, Helm, Service Mesh, Kubernetes API
+
+Security: POD Security Standards(PSS), Image Scanning, Network Policies, Secret Encryption.
+
+Cloud Native Kubernetes: Managed Services (EKS, AKS, GKE), Cluster Autoscaler, Spot/Preemptible Nodes.
+
+Debugging and Troubleshooting: kubectl Debugging, Logs, Resource Usage Analysis.
+
+
+Projects:
+---------
+CI/CD Integration: Kubernetes With Jenkins CI/CD, GitOps With ArgoCD
+Microservices with MongoDB
+.NET, Python, Three-tier App
+Monitoring With Prometheus and Grafana.
+---------------------------------------------------------------------------------------------------------------
+Kubernetes manages container and itself verifying K8's
+
+1980's Numeronym example I18N => Internationalization
+
+Monolithic Architecture => All Features in One Space like code and Containts etc...Even Database full Stack Manages
+
+Monolithic Replace Microservices: Microservices Manages a Individual Peace Of Different Technologies. Which can use API GateWay to Enter
+New Technologies. It is Loosly and grouped Features Available.
+
+Kubernetes Flexible Of all Containerized tools. Example-> Rocket,Docker
+
+Orchestration tool or Container Management tool is called K8's
+
+Kubernetes makes cluster and manages Scalability, High Availibilty
+
+Kubernetes is a Google cloud Project.
+
+Kubernetes is a Open-Source Container Management tool Which Automates Container Deployment , Container Management tool Which Automates container 
+Deployment, container Scaling & Load Balancing.
+
+It Schedules , run and manages isolated contains which are running on virtual, Physical Cloud Machines.
+--------------------------------------------------------------------------------------------------------------------------------------
+install Minikube
+https://www.youtube.com/watch?v=K-L1CKCwStA
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+2- kubectl apply -f https://github.com/flannel-io/flannel/blob/master/Documentation/k8s-old-manifests/kube-flannel-rbac.yml
+1- kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+3- kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/k8s-manifests/kube-flannel-rbac.yml
+404: Not Found
+https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+https://kubernetes.io/blog/2023/08/15/pkgs-k8s-io-introduction/
+sudo apt-get install linux-libc-dev golang gcc
+rm -rf /var/lib/etcd
+rm -rf /etc/kubernetes/manifests/kube-apiserver.yaml
+rm -rf /etc/kubernetes/manifests/etcd.yaml
+rm -rf /etc/kubernetes/manifests/kube-apiserver.yaml
+rm -rf /etc/kubernetes/manifests/kube-scheduler.yaml
+rm -rf /var/lib/etcd
+kubeadm init
+kubeadm reset
+rm -rf /etc/cni/net.d
+
+SWAPPING
+swapoff -a
+sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
+
+kubeadm join 172.29.210.240:6443 --token pkvrdh.wm1ac0bqdr7hyf8f \
+        --discovery-token-ca-cert-hash sha256:aa8e7ea8a8fb99d2d7dc4805d28346db07b45d2cf8b992297642ae275c194ec3
+----------------------------------------------------------------------------------------------------------------
+
+kubeadm reset
+sudo apt-get purge kubeadm kubectl kubelet kubernetes-cni kube*   
+sudo apt-get autoremove  
+sudo rm -rf ~/.kube
+
+-------------------------------------------------------------------------------
+kubeadm reset 
+/*On Debian base Operating systems you can use the following command.*/
+# on debian base 
+sudo apt-get purge kubeadm kubectl kubelet kubernetes-cni kube* 
+
+
+/*On CentOs distribution systems you can use the following command.*/
+#on centos base
+sudo yum remove kubeadm kubectl kubelet kubernetes-cni kube*
+
+
+# on debian base
+sudo apt-get autoremove
+
+#on centos base
+sudo yum autoremove
+
+/For all/
+sudo rm -rf ~/.kube
+--------------------------------------------------------------------------
+I. Error installing Calico on Kubernetes
+
+Download Calico when installing Calico.
+
+wget https: // raw.githubusercontent.com/projectcalico/calico/v3.25.1/manifests/custom-resources.yaml
+Install
+
+[root@master ~]# kubectl apply -f custom-resources.yaml
+Error
+
+Copy code
+[root@master ~]# kubectl apply -f custom- resources.yaml
+resource mapping not found for name: " default "  namespace : ""  from  " custom-resources.yaml " : no matches for kind " Installation "  in version " operator.tigera.io/v1 "
+ensure CRDs are installed first
+resource mapping not found for name: " default "  namespace : ""  from  " custom-resources.yaml " : no matches for kind " APIServer "  in version " operator.tigera.io/v1 " 
+ensure CRDs are installed first
+Copy code
+II. Solutions
+
+[root@master ~]# wget https: // raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
+Install
+
+[root@master ~]# kubectl create -f tigera- operator .yaml
+Then change to a different version.
+
+[root@master ~]# wget https: // raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml
+Change the address to your own pod address.
+
+[root@master ~]# vi custom-resources.yaml
+Install
+
+[root@master ~]# kubectl create -f custom- resources.yaml
+installation. operator .tigera.io/ default created
+apiserver. operator .tigera.io/ default created
+No errors were reported. After installation, check the status at several points.
+
+[root@master ~]# kubectl get node
+NAME STATUS ROLES AGE VERSION
+master Ready control -plane 16h v1. 28.0 
+node01 Ready     <none> 15h v1. 28.0 
+node02 Ready     <none> 15h v1. 28.0
+
+------------------------------------------------------------------
+https://github.com/piyushsachdeva/CKA-2024/blob/main/Resources/Day27/readme.md
+https://www.cnblogs.com/mancheng/articles/18011629
+
+--------------------------------------------------------------------
+Repository Editing 
+/etc/apt/sources.list
+/etc/apt/sources.list.d
+--------------------------------------------------------------------
+ curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt) /bin/li
+nux/amd64/kubectl && chmod +x ./kubectl && sudo mv ./kubectl /u
+ser/local/bin/kubectl
+---------------------------------------------------------------------------------
+Part-4
+------
+sudo su
+apt install docker
+sudo apt update && apt -y install docker.io
+apt install -y -qq apt-transport-https ca-certificates curl
+sudo apt-get install -y kubelet=1.29.6-1.1 kubeadm=1.29.6-1.1
+kubectl=1.29.6-1.1 --allow-downgrades --allow-change-held-packages  # Please Does not Mentioned Versions
+
+KUBECTCL
+--------
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+curl -LO https://dl.k8s.io/release/v1.34.0/bin/linux/amd64/kubectl
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl.sha256"
+echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+chmod +x kubectl
+mkdir -p ~/.local/bin
+mv ./kubectl ~/.local/bin/kubectl
+
+kubectl version --client
+kubectl version --client --output=yaml
+
+MINIKUBE
+--------
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+sudo chmod 644 /etc/apt/sources.list.d/kubernetes.list   # helps tools such as command-not-found to work correctly
+
+
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+
+STARTING MINIKUBE
+-----------------
+apt install conntrack 
+apt install -y -qq apt-transport-https ca-certificates curl ssh
+curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl.sha256"
+apt install cri-tools
+curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+#cri-dockerd installation wget https://github.com/Mirantis/cri-dockerd/releases/download/v0.2.0/cri-dockerd-v0.2.0-linux-amd64.tar.gz
+# Download the CRI-Dockerd package
+wget https://github.com/Mirantis/cri-dockerd/releases/download/v0.3.16/cri-dockerd_0.3.16.3-0.ubuntu-jammy_amd64.deb
+docker pull docker.io/kubernetesui/dashboard:v2.7.0@sha256:2e500d29e9d5f4a086b908eb8dfe7ecac57d2ab09d65b24f588b1d449841ef93
+
+minikube start --driver=virtualbox / minikube start --force /minikube start --vm-driver=docker / minikube config set driver docker #Default Driver
+kubectl proxy --address='0'0'0'0 --disable-filter=true
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER && newgrp docker
+minikube start
+kubectl get po -A
+minikube kubectl -- get po -A
+alias kubectl="minikube kubectl --"
+minikube dashboard
+
+#Create a sample deployment and expose it on port 8080:
+
+kubectl create deployment hello-minikube --image=kicbase/echo-server:1.0
+kubectl expose deployment hello-minikube --type=NodePort --port=8080
+#It may take a moment, but your deployment will soon show up when you run:
+
+kubectl get services hello-minikube
+#The easiest way to access this service is to let minikube launch a web browser for you:
+
+minikube service hello-minikube
+#Alternatively, use kubectl to forward the port:
+
+kubectl port-forward service/hello-minikube 7080:8080
+#Tada! Your application is now available at http://localhost:7080/.
+
+#You should be able to see the request metadata in the application output. Try changing the path of the request and observe the changes. Similarly, you can do a POST request and observe the body show up in the output.
+
+
+
+minikube pause
+#Unpause a paused instance:
+
+minikube unpause
+#Halt the cluster:
+
+minikube stop
+Change the default memory limit (requires a restart):
+
+minikube config set memory 9001
+#Browse the catalog of easily installed Kubernetes services:
+
+minikube addons list
+#Create a second cluster running an older Kubernetes release:
+
+minikube start -p aged --kubernetes-version=v1.34.0
+#Delete all of the minikube clusters:
+
+minikube delete --all
+
+LOAD BALANCER
+-------------
+To access a LoadBalancer deployment, use the “minikube tunnel” command. Here is an example deployment:
+
+kubectl create deployment balanced --image=kicbase/echo-server:1.0
+kubectl expose deployment balanced --type=LoadBalancer --port=8080
+In another window, start the tunnel to create a routable IP for the ‘balanced’ deployment:
+
+minikube tunnel
+To find the routable IP, run this command and examine the EXTERNAL-IP column:
+
+kubectl get services balanced
+Your deployment is now available at <EXTERNAL-IP>:8080
+
+INGRESS
+-------
+Enable ingress addon:
+
+minikube addons enable ingress
+The following example creates simple echo-server services and an Ingress object to route to these services.
+
+kind: Pod
+apiVersion: v1
+metadata:
+  name: foo-app
+  labels:
+    app: foo
+spec:
+  containers:
+    - name: foo-app
+      image: 'kicbase/echo-server:1.0'
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: foo-service
+spec:
+  selector:
+    app: foo
+  ports:
+    - port: 8080
+---
+kind: Pod
+apiVersion: v1
+metadata:
+  name: bar-app
+  labels:
+    app: bar
+spec:
+  containers:
+    - name: bar-app
+      image: 'kicbase/echo-server:1.0'
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: bar-service
+spec:
+  selector:
+    app: bar
+  ports:
+    - port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: example-ingress
+spec:
+  rules:
+    - http:
+        paths:
+          - pathType: Prefix
+            path: /foo
+            backend:
+              service:
+                name: foo-service
+                port:
+                  number: 8080
+          - pathType: Prefix
+            path: /bar
+            backend:
+              service:
+                name: bar-service
+                port:
+                  number: 8080
+---------------------------------------------------------------------------------
+Apply the contents
+
+kubectl apply -f https://storage.googleapis.com/minikube-site-examples/ingress-example.yaml
+Wait for ingress address
+
+kubectl get ingress
+NAME              CLASS   HOSTS   ADDRESS          PORTS   AGE
+example-ingress   nginx   *       <your_ip_here>   80      5m45s
+Note for Docker Desktop Users:
+To get ingress to work you’ll need to open a new terminal window and run minikube tunnel and in the following step use 127.0.0.1 in place of <ip_from_above>.
+
+Now verify that the ingress works
+
+$ curl <ip_from_above>/foo
+Request served by foo-app
+...
+
+$ curl <ip_from_above>/bar
+Request served by bar-app
+...
+
+minikube status
+kubectl version
+kubectl get nodes
+kubectl describe node ip-192.168.1.1
+Ctrl+l
+vi pod1.yml #You can use yml or yaml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod
+spec: 
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+  restartPolicy: Never  #Defaults to Always
+#Escape :wq!
+kubectl apply -f pod1.yml
+kubectl get pods
+kubectl get pods -o wide
+kubectl describe pod testpod
+kubectl logs -f testpod
+Ctrl+z
+kubectl logs -f testpod -c c00
+Ctrl+z
+kubectl logs -f testpod -c c00
+#error: container c01 is not valid for pod testpod
+kubectl delete pod testpod # Deleting the Pod
+kubectl get pods
+#No resource found
+
+ANNOTATIONS:
+-------------
+vi pod1.yml
+
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod
+  annotations:
+   description: Hello EveryOne
+spec: 
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+  restartPolicy: Never  #Defaults to Always
+#Escape :wq!
+kubectl apply -f pod1.yml
+kubectl describe pod testpod 
+kubectl delete pod testpod
+vi pod2.yml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod
+spec: 
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+    - name: c01
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam2; sleep 5 ; done"]
+#Escape :wq!
+kubectl apply -f pod2.yml
+kubectl get nodes
+
+MULTICONTAINERS PODS:
+---------------------
+vi pod2.yml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod
+spec: 
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+    - name: c01
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam2; sleep 5 ; done"]
+    - name: c02
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam3; sleep 5 ; done"]
+#Escape :wq!
+kubectl apply -f pod2.yml
+kubectl delete pod testpod3
+kubectl apply -f pod2.yml
+kubectl get pods
+kubectl logs -f testpod3 -c c00
+kubectl logs -f testpod3 -c c01
+kubectl logs -f testpod3 -c c02
+kubectl exec testpod3 -c c00 --hostname -i
+kubectl exec testpod3 -c c01 --hostname -i
+kubectl exec testpod3 -c c02 --hostname -i
+kubectl exec testpod3 -it -c c02 -- /bin/bash
+ps
+ps -ef
+exit
+kubectl exec testpod3 -it -c c01 -- /bin/bash
+ps
+ps -ef
+exit
+kubectl delete -f pod2.yml
+kubectl get pods
+
+POD ENVIROMENTALS VARIABLES:
+----------------------------
+vi pod3.yml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod
+spec: 
+  containers:
+    - name: c00
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+      env:               #List Of Environment to be used insidethe pod
+      - name: MYNAME
+        value: SHIVAM
+
+#Escape :wq!
+kubectl apply -f pod3.yml
+kubectl exec environments -it -- /bin/bash
+env
+echo $MYNAME
+exit
+kubectl delete -f pod3.yml
+
+POD EXPOSE
+----------
+vi pod4.yml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: testpod
+spec: 
+  containers:
+    - name: c00
+      image: ubuntu
+      ports:
+       - containerPort: 80
+
+kubectl apply -f pod4.yml
+kubectl get pods
+kubectl get pods -o wide
+curl <ip>
+
+Topic -5
+--------
+vi pod5.yml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: delhipod
+  labels:
+    env: development
+    class: pods
+    
+spec:
+    containers:
+       - name: c00
+         image: ubuntu
+         command: ["/bin/bash", "c", "while true; do echo Hello-Goenka; sleep 5 ; done"]
+escape !wq
+kubectl apply -f pod5.yml
+kubectl get pods
+kubectl get pods -o wide #Full Details
+kubectl get pods --show-labels
+kubectl label pods delhipod myname=goenka #IMPERATIVE METHOD
+kubectl get pods --show-labels
+kubectl get pods -l env=development #-l means label
+kubectl get pods -l env!=development #Not Development
+kubectl delete pod -l env!=development #help of label not development
+kubectl delete pod -l env=development #help of label help of development
+kubectl apply -f pod5.yml
+kubectl get pods -l 'env in(development,testing)'
+kubectl get pods -l 'env notin (development,testing)'
+vi pod5.yml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: delhipod
+  labels:
+    env: development
+    class: pods
+    love: devops
+spec:
+    containers:
+       - name: c00
+         image: ubuntu
+         command: ["/bin/bash", "c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+escape !wq
+kubectl apply -f pod5.yml
+kubectl get pods -l class=pods, love=devops
+kubectl delete pods -l 'env in(development,testing)'
+
+vi pod6.yml
+kind: Pod
+apiVersion: v1
+metadata:
+  name: delhipod
+  labels:
+    env: development
+spec:
+    containers:
+       - name: c00
+         image: ubuntu
+         command: ["/bin/bash", "c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+    nodeSelector:
+       hardware: t2-medium
+escape !wq
+kubectl apply -f pod6.yml
+kubectl get pods
+kubectl describe pod nodelabels
+kubectl get pods
+kubectl label nodes ip-xxxxx hardware-t2-medium
+kubectl describe pod nodelabels
+kubectl delete -f pod6.yml
+
+vi myrc.yml
+kind: ReplicationController
+apiVersion: v1
+metadata:
+  name: myreplica
+spec:
+  replictor:
+  selector:
+    myname: Shivam
+  template:
+    metadata:
+      name: testpod7
+      labels:
+        myname: Shivam
+    spec:
+     containers:
+       - name: c00
+         image: ubuntu
+         command: ["/bin/bash", "c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+escape !wq
+kubectl apply -f myrc.yml
+kubectl get rc
+kubectl describe rc myreplica
+kubectl get pods
+kubectl delete pod myreplica-2wrst
+kubectl get pods #Maintaining new replica however delete 
+kubectl get myreplica
+kubectl get rc
+kubectl describe rc myreplica
+kubectl get pods --show-labels
+kubelet scale --replicas=8 rc -l myname=Shivam
+kubectl get rc
+kubectl get pods
+kubelet scale --replicas=1 rc -l myname=Shivam
+kubectl get pods
+kubectl get rc
+kubectl get pods --show-labels
+kubectl delete -f myrc.yml
+kubectl get rc
+
+vi myrs.yml
+kind: ReplicationController
+apiVersion: v1
+metadata:
+  name: myreplica
+spec:
+  replicas: 2
+  selector:
+    matchExpressions:                             # these must match the labels     
+      - {key: myname, operator: In, values: {Shivam_Goenka, Shivi, Shivam}}
+      - {key: env, operator: NotIn, values: [production]}
+  template:
+    metadata:
+      name: testpod7
+      labels:
+        myname: Shivam
+    spec:
+     containers:
+       - name: c00
+         image: ubuntu
+         command: ["/bin/bash", "c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+escape !wq
+kubectl apply -f myrs.yml
+kubectl get rs
+kubectl get pods
+kubectl scale --replicas=1 rs/myrs
+kubectl get rs
+kubectl delete pod myrs-77nmt
+kubectl get rs
+kubectl get pods
+kubectl delete rs/myrs
+kubectl get pods
+kubectl get rs
+kubectl get pods
+
+vi mydeploy.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: mydeployments
+spec:
+  replicas: 2
+  selector:
+   matchLabels:
+    name: deployment 
+  template:
+    metadata:
+      name: testpod
+      labels:
+        name: deployment
+    spec:
+     containers:
+       - name: c00
+         image: ubuntu
+         command: ["/bin/bash", "c", "while true; do echo Hello-Shivam; sleep 5 ; done"]
+escape !wq
+kubectl get pods
+kubectl apply -f mydeploy.yml
+kubectl get deploy
+kubectl describe deploy mydeployments
+kubectl get rs
+kubectl get pods
+kubectl delete pod mydeployment-7bxxxxxxxxx
+kubectl get pods
+kubectl get rs
+kubectl scale --replicas=1 deploy mydeployments
+kubectl get deploy
+kubectl get rs
+kubectl get pods
+kubectl logs -f mydeployments-7bxxxxxxxxx
+vi mydeploy.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: mydeployments
+spec:
+  replicas: 2
+  selector:
+   matchLabels:
+    name: deployment 
+  template:
+    metadata:
+      name: testpod
+      labels:
+        name: deployment
+    spec:
+     containers:
+       - name: c00
+         image: centos
+         command: ["/bin/bash", "c", "while true; do echo Love-you; sleep 5 ; done"]
+escape !wq
+kubectl apply -f mydeploy.yml
+kubectl get deploy
+kubectl get rs
+kubectl get pods
+kubectl logs -f mydeployments-6ddxxxxxxxx-xxxx
+kubectl exec mydeployments-6ddxxxxx-xxxxx -- cat /etc/os-release
+kubectl scale --replicas=4 deploy mydeployments
+kubectl get rs
+kubectl get pods
+kubectl scale --replicas=2 deploy mydeployments
+kubectl get pods
+kubectl rollout status deployment mydeployments
+kubectl rollout rollout deployment mydeployments
+kubectl get deploy
+kubectl get pods
+kubectl logs -f mydeployments-6ddxxxxxxxx-xxxx
+kubectl exec mydeployments-6ddxxxxx-xxxxx -- cat /etc/os-release
+
+Topic-7
+------
+vi pod1.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: testpod
+spec:
+  containers
+    - name: c00 
+      image: ubuntu
+      command: ["/bin/bash", "c", "while true; do echo Love-you; sleep 5 ; done"]
+    - name: c01 
+      image: httpd  
+      ports: 
+       - containerPort: 80
+escape !wq
+kubectl apply -f pod1.yml # Wait 5 sec
+kubectl get pods
+kubectl exec testpod -it -c c00 -- /bin/bash #-it meant interactive mode and -c means which container would you like
+curl localhost:80
+exit
+kubectl delete -f pod1.yml
+
+vi pod2.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: testpod1
+spec:
+  containers
+    - name: c01 
+      image: httpd
+      ports:
+       - containerPort: 80
+escape !wq
+vi pod3.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: testpod4
+spec:
+  containers
+    - name: c03 
+      image: httpd
+      ports: 
+       - containerPort: 80
+escape !wq
+kubectl apply -f pod2.yml
+kubectl apply -f pod3.yml
+kubectl get pods
+kubectl get pods -o wide
+curl 172.17.0.3 # Select First IP
+curl 172.17.0.3 # Select Second IP
+kubectl delete -f pod2.yml
+kubectl delete -f pod3.yml
+
+vi deployhttpd.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+   name: mydeployments
+spec:
+   replicas: 1
+   selector:      # tells the controller which pods to watch/belong to
+    matchLabels:
+     name: deployment
+   template:
+     metadata:
+       name: testpod1
+       labels:
+         name: deployment
+     spec:
+      containers:
+        - name: c00
+          image: httpd
+          ports:
+          - containerPort: 80
+escape !wq
+kubectl apply -f deployhttpd.yml
+kubectl get pods
+
+vi service.yml
+kind: Service                             # Defines to create Service type Object
+apiVersion: v1
+metadata:
+  name: demoservice
+spec:
+  ports:
+port: 80                               # Containers port exposed
+      targetPort: 80                     # Pods port
+  selector:
+    name: deployment                    # Apply this service to any pods which has the specific label
+  type: ClusterIP                       # Specifies the service type i.e ClusterIP or NodePort
+Escape wq!
+kubectl apply -f service.yml
+kubectl get svc
+curl 10.103.231.98.80 #Select First IP
+kubectl get pods
+kubectl delete pod mydeployment-9cxxxx
+kubectl get pods
+curl 10.103.231.98:80
+kubectl delete -f service.yml
+kubectl delete -f pod3.yml
+kubectl get pods
+kubectl delete -f deployhttpd.yml
+kubectl get pods
+
+vi deployhttpd.yml
+kubectl apply -f deployhttpd.yml
+vi svc.yml
+kind: Service                             # Defines to create Service type Object
+apiVersion: v1
+metadata:
+  name: demoservice
+spec:
+  ports:
+port: 80                               # Containers port exposed
+      targetPort: 80                     # Pods port
+  selector:
+    name: deployment                    # Apply this service to any pods which has the specific label
+  type: NodePort                       # Specifies the service type i.e ClusterIP or NodePort
+Escape wq!
+kubectl apply -f svc.yml
+kubectl get svc
+kubectl describe svc demoservice
+kubectl delete -f svc.yml
+
+vi emptydir.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myvolemptydir
+spec:
+  containers:
+name: c1
+    image: centos
+    command: ["/bin/bash", "-c", "sleep 15000"]
+    volumeMounts:                                    # Mount definition inside the container
+name: xchange
+        mountPath: "/tmp/xchange"          
+name: c2
+    image: centos
+    command: ["/bin/bash", "-c", "sleep 10000"]
+    volumeMounts:
+name: xchange
+        mountPath: "/tmp/data"
+  volumes:                                                   
+name: xchange
+    emptyDir: {}
+Escape :wq!
+kubectl apply -f emptydir.yml
+kubectl get pods
+kubectl exec myvolemptydir -c c1 -it -- /bin/bash
+cd /tmp
+ls
+cd xchange/
+cat >>Hi
+vi abc.yml
+tech
+Escape :wq!
+ls
+pwd
+exit
+kubectl exec myvolemptydir -c c2 -it -- /bin/bash
+cd /tmp
+ls
+cat abc.yml
+vi abc.yml
+hello
+Escape :wq!
+exit
+kubectl exec myvolemptydir -c c1 -it -- /bin/bash
+cat /tmp/xchange/abc.yml
+exit
+kubectl delete -f empty -f emptydir.yml
+
+vi hostpath.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myvolhostpath
+spec:
+  containers:
+image: centos
+    name: testc
+    command: ["/bin/bash", "-c", "sleep 15000"]
+    volumeMounts:
+mountPath: /tmp/hostpath
+      name: testvolume
+  volumes:
+name: testvolume
+    hostPath:
+      path: /tmp/data 
+Escape :wq!
+kubectl apply -f hostpath.yml
+kubectl get pods
+ls /tmp
+ll /tmp
+ctrl+l
+cd /tmp/data
+ls
+kubectl get pods
+kubectl exec myvolhostpath -- ls /tmp/hostpath
+kubectl exec myvolhostpath -- ls /tmp
+echo "I Love My Work" >myfile
+pwd
+ls
+kubectl exec myvolhostpath -- ls /tmp/hostpath
+cat myfile
+kubectl exec myvolhostpath -- cat /tmp/hostpath/myfile
+kubectl exec myvolhostpath -it -- /bin/bash
+cd /tmp/hostpath
+ls
+echo "hello world" >file2
+ls
+exit
+ls
+cat file2
+
+Topic-8
+-----
+Go to Amazon Elastic Block Store
+vi mypv.yml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mybsvol
+spec:
+  capacity:
+    storage: 1Gi
+  accesModes:
+    - ReadWriteOnce
+  PersistentVolumeReclaimPolicy: Recycle
+  awsElasticBlockStore:
+    volumeID: vol-0dcaxxxxxxxx
+    fsType: ext4
+Escape :wq!
+kubectl apply -f mypv.yml
+kubectl get pv
+
+vi mypvc.yml
+aoiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mybsvol
+spec:
+  capacity:
+    storage: 1Gi
+  accesModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+Escape :wq!
+kubectl apply -f mypvc.yml
+kubectl get pvc
+
+vi deploypvc.yml
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: pvdeploy
+spec:
+  replicas:
+  selector:
+    matchLabels:
+     app:mypv
+  template:
+    metadata:
+      labels:
+        app: mypv
+    spec:
+      containers:
+      - name: shell
+        image: centos
+        command: ["bain/bash","-c", "sleep 10000"]
+        volumeMounts:
+        - name: mypd
+          mountPath: "/tmp/persistent"
+      volumes:
+        - name: mypd
+          persistentVolumeClaim:
+            claimName: myebsvolclaim
+
+Escape :wq!
+kubectl apply -f deploypvc.yml
+kubectl get deploy
+kubectl get rs
+kubectl get pods
+kubectl exec pvdeploy-xxxxx -it -- /bin/bash
+cd /tmp/persistent/
+ls 
+vi testfile
+Hello
+ls
+exit
+delete pod pvdeploy-xxxxx
+kubectl get pods
+kubectl exec pvdeploy-xxxxx -it -- /bin/bash
+cd /tmp/persistent
+ls
+cat testfile
+exit
+kubectl delete -f deploypvc.yml
+kubectl delete -f mypvc.yml
+kubectl delete -f mypv.yml
+
+vi liveness.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    test: liveness
+  name: mylivenessprobe
+spec:
+  containers:
+name: liveness
+    image: ubuntu
+    args:
+/bin/sh
+-c
+touch /tmp/healthy; sleep 1000
+    livenessProbe:                                          
+      exec:
+        command:                                         
+cat                
+/tmp/healthy
+      initialDelaySeconds: 5          
+      periodSeconds: 5                                 
+      timeoutSeconds: 30                
+Escape!wq
+kubectl apply -f liveness.yml
+kubectl get pods
+kubectl describe pod mylivenessprobe
+kubectl exec get pods
+kubectl exec mylivenessprobe -it -- /bin/bash
+cat /tmp/healthy
+echo $?
+cat /tmp/bhupinder
+echo $?
+ls tmp/healthy
+rm tmp/healthy
+cat tmp/healthy
+echo $?
+echo $?
+ls tmp/healthy
+echo $?
+exit
+kubectl get pods
+sudo su
+kubectl get pods
+kubectl describe pod mylivenessprobe
+kubectl delete -f liveness.yml
+
+Topic -9
+-------
+vi sample.conf
+This Is my Configuration file for any application
+kubectl create configmap mymap --from-file=sample.conf
+kubectl get configmap
+kubectl describe configmap mymap
+vi deployconfigmap.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myvolconfig
+spec:
+  containers:
+name: c1
+    image: centos
+    command: ["/bin/bash", "-c", "while true; do echo Shivam_Goenka; sleep 5 ; done"]
+    volumeMounts:
+name: testconfigmap
+        mountPath: "/tmp/config"   # the config files will be mounted as ReadOnly by default here
+  volumes:
+name: testconfigmap
+    configMap:
+       name: mymap   # this should match the config map name created in the first step
+       items:
+key: sample.conf
+         path: sample.conf
+Escape!wq
+kubectl apply -f deployconfigmap.yml
+kubectl get pods
+kubectl exec myvolconfig -it -- /bin/bash
+cd /tmp
+ls
+ls -l
+cd config
+ls
+cat sample.conf
+kubectl delete -f deployconfigmap.yml
+exit
+kubectl delete -f deploconfigmap.yml
+
+vi mydeployenv.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myenvconfig
+spec:
+  containers:
+name: c1
+    image: centos
+    command: ["/bin/bash", "-c", "while true; do echo Shivam_Goenka; sleep 5 ; done"]
+    env:
+name: MYENV         # env name in which value of the key is stored
+      valueFrom:
+        configMapKeyRef:
+          name: mymap      # name of the config created
+          key: sample.conf
+Escape!wq
+kubectl apply -f deployenv.yml
+kubectl get pods
+kubectl exec myenvconfig -it -- /bin/bash
+env
+echo $MYENV
+exit
+kubectl delete -f deployenv.yml
+echo "root" > username.txt; echo "mypasspord123" > password.txt
+cat username.txt
+cat password.txt
+kubectl create secret generic mysecret --from-file=username.txt --from-file=password.txt
+kubectl get secret
+kubectl describe secret mysecret
+
+mydeplosecret.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myvolsecret
+spec:
+  containers:
+name: c1
+    image: centos
+    command: ["/bin/bash", "-c", "while true; do echo Shivam_Goenka; sleep 5 ; done"]
+    volumeMounts:
+name: testsecret
+        mountPath: "/tmp/mysecrets"   # the secret files will be mounted as ReadOnly by default here
+  volumes:
+name: testsecret
+    secret:
+       secretName: mysecret  
+
+Escape:!wq
+kubectl apply -f deploysecret.yml
+kubectl get pods
+kubectl exec myvolsecret -it -- /bin/bash
+cd /tmp
+ls
+cd mysecrets/
+ls
+cat password.txt
+cat username.txt
+
+
+Topic-10
+-----
+kubectl get pods
+kubectl get pods -n dev
+kubectl get namespace
+
+vi devns.yml
+apiVersion: v1
+kind: Namespace
+metadata:
+   name: dev
+   labels:
+     name: dev
+Escape:!wq
+kubectl get namespace
+kubectl apply -f devns.yml
+kubectl get namespace
+
+vi pod.yml
+kind: Pod                              
+apiVersion: v1                     
+metadata:                           
+  name: testpod                  
+spec:                                    
+  containers:                      
+name: c00                     
+      image: ubuntu              
+      command: ["/bin/bash", "-c", "while true; do echo Shivam; sleep 5 ; done"]
+  restartPolicy: Never
+Escape:!wq
+kubectl apply -f pod.yml -n dev
+kubectl get pods
+kubectl get pods -n dev
+kubectl delete -f pod.yml
+kubectl delete -f pod.yml -n dev
+kubectl get pods -n dev
+kubectl apply -f pod.yml -n dev
+kubectl fet pods
+kubectl config set-context $(kubectl config current-context) --namespace=dev
+kubectl get pods
+kubectl config view | grep namespace:
+kubectl config view
+kubectl get pods
+kubectl get pods -n default
+kubectl delete -f pod.yml
+
+vi podresources.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: resources
+spec:
+  containers:
+name: resource
+    image: centos
+    command: ["/bin/bash", "-c", "while true; do echo Shivam; sleep 5 ; done"]
+    resources:                                          
+      requests:
+        memory: "64Mi"
+        cpu: "100m"
+      limits:
+        memory: "128Mi"
+        cpu: "200m"
+
+Escape:!wq
+kubectl apply -f podresources.yml
+kubectl config view | grep namespace:
+kubectl get pods
+kubectl describe pod resources
+kubectl delete -f podresources.yml
+
+vi resourcequota.yml
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+   name: myquota
+spec:
+  hard:
+    limits.cpu: "400m"
+    limits.memory: "400Mi"
+    requests.cpu: "200m"
+    requests.memory: "200Mi"
+Escape:!wq
+kubectl apply -f resourcequota.yml
+
+vi testpod.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: deployments
+spec:
+  replicas: 3
+  selector:      
+    matchLabels:
+     objtype: deployment
+  template:
+    metadata:
+      name: testpod8
+      labels:
+        objtype: deployment
+    spec:
+     containers:
+name: c00
+         image: ubuntu
+         command: ["/bin/bash", "-c", "while true; do echo Shivam; sleep 5 ; done"]
+         resources:
+            requests:
+              cpu: "200m"
+Escape:!wq
+kubectl apply -f testpod.yml
+kubectl get deploy
+kubectl get pods
+kubectl get rs
+kubectl describe rs deployments-xxxxxxxxxx
+kubectl delete -f resourcequota.yml
+kubectl get pods
+kubectl delete -f testpod.yml
+
+vi cpudefault.yml
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: cpu-limit-range
+spec:
+  limits:
+default:
+      cpu: 1
+    defaultRequest:
+      cpu: 0.5
+    type: Container
+Escape:!wq
+kubectl apply -f cpudefault.yml
+kubectl apply -f pod.yml
+kubectl get pods
+kubectl describe pod testpod
+kubectl delete -f pod.yml
+
+vi cpu2.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: default-cpu-demo-2
+spec:
+  containers:
+name: default-cpu-demo-2-ctr
+    image: nginx
+    resources:
+      limits:
+        cpu: "1"
+Escape:!wq
+kubectl apply -f cpu2.yml
+kubectl get pods
+kubectl describe pod default-cpu-demo-2
+kubectl delete -f cpu2.yml
+
+vi cpu3.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: default-cpu-demo-3
+spec:
+  containers:
+name: default-cpu-demo-3-ctr
+    image: nginx
+    resources:
+      requests:
+        cpu: "0.75"
+Escape:!wq
+kubectl describe pod mypod
+kubectl delete -f cpu3.yml
+
+Topic-11
+------
+vi cpu.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: default-cpu-demo-2
+spec:
+  containers:
+name: default-cpu-demo-2-ctr
+    image: nginx
+    resources:
+      limits:
+        cpu: "1"
+Escape:!wq
+kubectl apply -f cpu.yml
+kubectl get pods
+kubectl describe pod default-cpu-demo-2
+kubectl delete -f cpu.yml
+
+vi cpu1.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: default-cpu-demo-3
+spec:
+  containers:
+name: default-cpu-demo-3-ctr
+    image: nginx
+    resources:
+      requests:
+        cpu: "0.75"
+Escape:!wq
+kubectl describe pod default-cpu-demo-3
+kubectl get pods
+kubectl describe pod default-cpu-demo-3
+kubectl delete -f cpu1.yml
+
+vi memdefault.yml
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: mem-min-max-demo-lr
+spec:
+  limits:
+max:
+      memory: 1Gi
+    min:
+      memory: 500Mi
+    type: Container
+Escape:!wq
+kubectl apply -f memdefault.yml
+
+vi mem1.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: constraints-mem-demo
+spec:
+  containers:
+name: constraints-mem-demo-ctr
+    image: nginx
+    resources:
+      limits:
+        memory: "800Mi"
+      requests:
+        memory: "600Mi"
+Escape:!wq
+kubectl apply -f mem1.yml
+kubectl get pods
+kubectl describe pod constraints-mem-demo
+kubectl delete -f mem1.yml
+
+vi mem2.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: constraints-mem-demo
+spec:
+  containers:
+name: constraints-mem-demo-ctr
+    image: nginx
+    resources:
+      limits:
+        memory: "1200Mi"
+      requests:
+        memory: "600Mi"
+Escape:!wq
+kubectl apply -f mem2.yml
+
+vi mem3.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: constraints-mem-demo
+spec:
+  containers:
+name: constraints-mem-demo-ctr
+    image: nginx
+    resources:
+      limits:
+        memory: "800Mi"
+      requests:
+        memory: "300Mi"
+Escape:!wq
+kubectl apply -f mem3.yml
+
+wget -O metricserver.yml https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yml
+ls
+vi metricserver.yml
+- --kubelet-insecure-tls #Add
+kubectl apply -f metricserver.yml
+kubectl get namespaces
+kubectl get pods -n kube-system
+kubectl logs -f metric-server-xxxxxxxx-xxxxx -n kube-system
+
+vi deployhpa.yml
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+   name: mydeploy
+spec:
+   replicas: 1
+   selector:
+    matchLabels:
+     name: deployment
+   template:
+     metadata:
+       name: testpod8
+       labels:
+         name: deployment
+     spec:
+      containers:
+name: c00
+          image: httpd
+          ports:
+containerPort: 80
+          resources:
+            limits:
+              cpu: 500m
+            requests:
+              cpu: 200m
+Escape:!wq
+kubectl apply -f deployhpa.yml
+kubectl get all
+kubectl autoscale deployment mydeploy --cpu-percent=20 --min=1 --max=10
+kubectl get all
+watch kubectl get all
+
+Topic-12
+-------
+vi job.yml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: testjob
+spec:
+  template:
+    metadata:
+      name: testjob
+    spec:
+      containers:
+name: counter
+        image: centos:7
+        command: ["bin/bash", "-c", "echo Shivam; sleep 5"]
+      restartPolicy: Never
+Escape:!wq
+kubectl apply -f job.yml
+kubectl get nods
+kubectl delete -f job.yml
+watch kubectl get pods
+kubectl delete -f job.yml
+
+vi job2.yml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: testjob
+spec:
+  parallelism: 5                           # Runs for pods in parallel
+  activeDeadlineSeconds: 10  # Timesout after 30 sec
+  template:
+    metadata:
+      name: testjob
+    spec:
+      containers:
+name: counter
+        image: centos:7
+        command: ["bin/bash", "-c", "echo Shivam; sleep 20"]
+      restartPolicy: Never
+Escape:!wq
+kubectl apply -f job2.yml
+kubectl get pods
+kubectl delete -f job2.yml
+kubectl apply -f job2.yml
+kubectl get pods
+watch !!
+kubectl delete -f job2.yml
+kubectl get pods
+kubectl apply -f job2.yml
+watch kubectl get pods
+
+vi cronjob.yml
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+ name: bhupi
+spec:
+ schedule: "* * * * *"
+ jobTemplate:
+   spec:
+     template:
+       spec:
+         containers:
+image: ubuntu
+           name: bhupi
+           command: ["/bin/bash", "-c", "echo Shivam; sleep 5"]
+         restartPolicy: Never
+Escape:!wq
+kubectl apply -f cronjob.yml
+kubectl get nods
+watch kubectl get nods
+
+vi init.yml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: initcontainer
+spec:
+  initContainers:
+  -name: c1
+   image: centos
+   command: ["/bin/sh", "-c", "echo Like Please > /tmp/xchange/testfile; sleep 30" ]
+   volumeMounts:
+     - name: xchange
+       mountPath: "/tmp/xchange"
+  containers:
+  - name: c2
+    image: centos
+    command: ["/bin/bash", "-c", "while true; do echo 'cat /tmp/data/testfile'; sleep 5; done"] 
+    volumeMounts:
+      - name: xchaange
+        mountPath: "/tmp/data"
+    - name: xchange
+      emptyDir: {}
+
+Escape:!wq
+kubectl apply -f init.yml
+watch kubectl get pods
+kubectl delete -f cronjob.yml
+watch kubectl get pods
+kubectl delete -f init.yml
+watch kubectl get pods
+kubectl logs -f pod/initcontainer
+kubectl apply -f init.yml
+kubectl describe pod/initcontainer
+kubectl delete -f init.yml
+kubectl apply -f init.yml
+kubectl describe pod/initcontainer
+kubectl describe pod
+kubectl describe pod/initcontainer | grep -A 5 Conditions
+
+Topic-13
+------
+THEORY ONLY....
+
+Topic-14
+------
+ Install Docker
+$  sudo apt update && apt -y install docker.io
+
+ Install kubectl
+$  curl -LO https://storage.googleapis.com/kubern... -s https://storage.googleapis.com/kubern... &&   chmod +x ./kubectl && sudo mv ./kubectl /usr/local/bin/kubectl
+
+ Install Minikube
+$  curl -Lo minikube https://storage.googleapis.com/miniku... && chmod +x minikube && sudo mv minikube /usr/local/bin/
+
+ Start Minikube
+$  apt install conntrack
+$  minikube start --vm-driver=none
+$  minikube status
+
+To download helm
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/hel...
+chmod 700 get_helm.sh
+./get_helm.sh
+
+To verify the installation use the following command
+which helm
+helm --version
+helm list repo
+helm list
+
+
+Let’s create Our First Helm Chart
+
+
+helm repo add stable https://charts.helm.sh/stable
+helm list
+helm repo remove stable
+helm repo list
+helm repo add https://charts.helm.sh/stable 
+helm repo list
+helm search repo jenkins
+helm search repo tomcat
+helm show values stable/tomcat
+helm show chart requests:
+helm show chart table/tomcat
+helm show all stable/tomcat
+helm install testchart2 stable/tomcat --set service.type=NodePort
+apt-get install tree
+helm create helloworld
+ls
+tree helloworld/
+cd helloworld
+ls
+
+vi values.yml
+cd ..
+ls
+cd get_helm.sh
+tree helloworld
+helm delete helloworld
+ls
+rm -rf helloworld
+ls
+kubectl get all
+helm install testjenkins stable/jenkins
+helm install stable/tomcat
+kubectl get all
+to uninstall helm
+which helm ( to see which folder its installed )
+rm -rf /usr/local/bin/helm
+kubectl get all
+helm delete testjenkins
+helm delete testjenkins2
+kubectl get all
+helm list
+helm install --dry-run testchart stable/tomcat
+kubectl get all
+helm delete testtomcat
+kubectl get all
+helm list
+helm install --wait --timeout 20s testtomcat stable/tomcat
+kubectl get all
+kubectl delete testtomcat
+helm install testtomcat stable/tomcat
+helm list
+helm install testchart stable/tomcat --version 0.4.0
+helm list
+helm install techchart stable/tomcat
+kubectl get all
+helm delete testchart
+helm show values stable/tomcat
+helm install testchart2 start/tomcat --set service.type=NodePort
+helm get values testchart2
+helm get manifest testchart2
+helm history techchart2
+helm delete techchart2
+helm install techchart stable/tomcat --version 0.4.0
+helm list
+helm history techchart
+helm upgrade techchart stable/tomcat
+helm history techchart
+kubectl get all
+helm rollback techchart
+helm history techchart
+
+
+mkdir charts
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm install my-release bitnami/mysql
+helm delete my-release
+helm history
+helm history my-release
+helm install release2 bitnami/mysql --version 8.8.21
+helm history my-release
+helm list
+ls
+helm pull stable/tomcat
+helm pull stable/tomcat --untar
+ls
+cd tomcat
+ls
+tree tomcat
+tree
+cd templates
+ls
+cd ..
+ls
+vi Chart.yml
+helm install new-release .
+cd ..
+helm list
+
+
+
+
+
+
+
+
+

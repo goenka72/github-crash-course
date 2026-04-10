@@ -1,0 +1,231 @@
+Topics
+ * What is mongodb?
+ * Installation (MAC & Windows)
+ * Mongodb ATLAS
+ * CRUD Operations 
+ * Operators (conditions,logical,relations)
+ * Aggregate Framework
+ * Data Modeling
+ * Schema Validations
+ * Indexes
+ * Python + Mongodb
+ * Interview Questions
+
+
+MongoDB Was First released in 2009. It was Developed by a company called 10gen, which later rename as MOngoDB, INC.
+
+MongoDB is a NoSQL database that stores data in flexible, JSON-like documents, making it easy to scale and handle large volumes of unstructured data.
+	MongoDB Structure
+       --------------------
+MongoDB Stores data in collections and documents.
+A Collecttion is a group Of MongoDB documents
+A Document is a set of Key-Pair Pairs.
+
+MongoDB: Collection: A Container for Documents (like a table).
+-------- Document: A JSON-like record within a collection (like a row).
+         Field: A key-value pair within a document (like a column).
+		
+                Scalibility
+                ------------
+SQL vs NoSQL: Designed to scale Horizontally by adding more servers,distributing the load across multiple Nodes.
+------------  
+         SQL: Typically scales vertically by adding more resources to a single server, Which has limits and can be costly.
+              Horizontal scaling (sharding) is more complex and less efficient.
+                 Schema Flexibility
+                 ------------------
+NoSQL: Schema-less design allows for easy storage of diverse and rapidly changing data without needing to alter the schema.
+SQL: Requires a Predefined Schema. Altering the Schema (e.g., adding new columns) can be complex and time-consuming especially with large datasets.
+                 Performance
+                 -----------
+NoSQL: Optimized for high-speed read and write Operations, making it deal for real-time data processing and analytics.
+
+SQL: Through Performance, It Can Suffer from slower read/write Operations When Dealing with very large volumes of Data due to ACID transaction overhead and complex joins.
+                 Handling Unstructured Data
+                 --------------------------  
+NoSQL: Efficiently handles unstructured or semi-structured data,which is common in real-time analytics (e.g., varied user activity types).
+ 
+SQL: Best suited for data Structured data . Handling Unstructured data requires complex transformations or additional systems(eg.,Storing JSON data in columns).
+
+
+
+
+Go to Command Prompt and type mongosh
+Server: mongod
+Sharded Cluster: mongos
+MongoDB Shell: mongosh
+Default port 2701
+>show dbs #For Existing Database
+>use school #Switched to db
+>db.students.insertOne({name: "Raju", age:24})
+>db.students.find()
+
+* Database
+  Creating, connect, listing, droping
+* CRUD
+   Create - New collection
+    Inserting Data
+  Read - How to read Data
+  Update Data
+  Delete Data
+
+Creating Database:-
+-------------------
+>use database_name
+Without Createing Collection Database not shown.
+>db.createCollection("myCollection")
+>show dbs
+>show collections
+>use bank_db
+>show dbs
+>db.createCollection("employees")
+>show collections
+>db.branches.drop()
+>show collections
+>db.dropDatabase()
+>show dbs
+>
+
+CRUD Operations:
+----------------
+*create: insertOne(),insertMany()
+
+car_dealership> db.cars.insertOne(
+| {
+|  "maker": "Tata"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('69c8922d2006ef50dd11402a')
+}
+
+
+*read:   find(),findOne()
+
+car_dealership> db.cars.find({},{maker:1})
+[ { _id: ObjectId('69c8922d2006ef50dd11402a'), maker: 'Tata' } ]
+car_dealership> db.cars.find({},{},{maker:1})
+[ { _id: ObjectId('69c8922d2006ef50dd11402a'), maker: 'Tata' } ]
+car_dealership> db.cars.find({},{maker:1,_id:0})
+[ { maker: 'Tata' } ]
+*update: updateOne(),updateMany()
+
+
+
+
+*delete: deleteOne(),deleteMany()
+
+->MongoDB stores data in BSON (Binary JSON) format.
+->BSON includes all JSON datatypes and adds more.
+->Choosing the correct datatype is essential for efficient and Querying.
+
+Comparison Operators:
+----------------------
+$eq=, $lt<, $gt>, $lte<=, $gte>=, $ne!=
+Logical Operators:
+------------------
+$and, $or, $nor, $not
+
+Array Operators:
+----------------
+$size:Return all documents that match specified array size.
+db.collection.find({hobbies:{$size:4}})
+
+$all:Return all documents that match the pattern 
+->(all user with hobbies:{$all:["play","read"]}})
+
+CURSORS: How to find no. of records/documents?
+--------
+Count: find().count()
+Sort: find().sort({"name":1})-1 is for descending order
+Limit: find().limit(2)
+Skip: find().skip(3)
+
+AGGREGATE FRAMEWORK:  Aggregation is a powerful framework for Complex Operations
+--------------------
+like filtering, grouping, sorting, reshaping, and summarizing data in a flexible way via pipeline.
+Most commonly used aggregation in Mongo DB aggregation:
+$match
+$group
+$project
+$sort
+$limit
+$unwind
+$lookup
+$addFields
+$count
+$skip
+
+String Operators: $concat, $toUpper, $toLower, $regexMatch, $ltrim, $split
+-----------------
+
+Conditional Operators: $cond, $ifNull, $switch
+---------------------- 
+
+DATE Operators: $dateAdd, $dateDiff, $month, $year, $hour, $dateOfMonth, $dayOfYear
+---------------
+
+
+User Defined Variables: These variables allow you to store values and
+-----------------------
+reuse them within the same pipeline, making the pipeline more readable and efficient in certain scenarios.
+
+
+Data Modeling Relationship: MongoDB is a NoSQL database, it doesn't enforce strict schema relationships like foreign keys in relational databases.
+---------------------------
+We can still model relationships between documents in MongoDB using a few approaches.
+
+The two main types of relationships are:
+
+1.Embedded Documents (Denormalization)
+2.Referenced Documents (Normalization)
+
+Types Of Relationship
+---------------------
+One to One
+One to Many
+Many to Many
+
+Embedded Documents: 1.Document Size Limit
+-------------------    
+MongoDB imposes a maximum document size limitt of 16 MB. This means that the entire
+Document, including all embeded documents, cannot exceed 16 MB in size. This limit is generally
+large enough for most use cases, but it can become a concern if you have a lot of
+embedded data.
+
+2. Nesting Depth Limit:
+   --------------------
+MongoDB allows documents to be nested up to 100 levels deep. However, deeply nested
+Documents canbecome difficult to manage and may lead to Performance
+issues, so it is generally advisable to keep the nesting as shallow as possible.
+
+MongoDB uses a JSON Schema format to define the validation rules.
+
+Allows you to specify various constraints and rules for your documents, such as required fields, field types, and value ranges.
+
+WE can add validation while creating collection...
+
+Validation Levels:
+------------------
+strict: The Document must fully comply with the schema validation rules.
+If a document does not comply, It will not Inserted or updates in the collection.
+
+Moderate: Only new documents and modified fields in existing documents are calidated against the schema.This allows for partial validation and can be useful
+for legacy systems or gradual schema enforcement.
+
+error: If a document does not meet the schema validation criteria, MongoDB will throw an error and reject the insert or update operation.
+
+warn: MongoDB logs a warning message when a document does not meet the schema validation
+criteria but still allows the insert or update operation.
+
+
+
+
+
+
+
+
+
+
+
+
+ 

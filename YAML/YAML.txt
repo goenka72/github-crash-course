@@ -1,0 +1,35 @@
+1-INTRODUCTION
+-------------
+2-SYNTAX
+------
+3-PROPERTY/DATATYPES
+------------------
+4-YAML TOOLS
+----------
+
+Yaml:Past Yet another Markup-Language Called Now YAML Aint MarkUp Language Called.
+----
+* Data Format used to exchange language.
+* Similar to XML & JSON.
+* In YAML You can Stored Data,and not Command.
+* It is Known as Data Serialization.
+
+	
+Data Serialization
+------------------
+* Data Serialization Languages XML, JSON, YAML.
+* YAML is use to Configuration File Docker, Kubernetes, Caches, logs
+
+BENIFITS:
+--------
+Simple and easy to read
+It has a Strict Symbol
+Indentation is Important
+Easy understandable to JSON, XML
+Most Programming Language use YAML
+More Powerful when represent complex data.
+Parsers etc, Various tools Available.
+Parsing is easy
+
+
+

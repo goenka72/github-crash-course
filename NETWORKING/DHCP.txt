@@ -1,0 +1,26 @@
+CREATE ONE ROUTER AND CREATE TWO SERVER
+CLICK ROUTER AND GO TO CLI
+
+enable 
+conf t
+ip dhcp pool lan
+net 10.0.0.0 255.0.0.0
+default-router 10.0.0.1
+exit
+interface gigabitEthernet 0/0
+ip address 10.0.0.0 255.0.0.0
+no shutdown
+Press...Ctrl + z
+
+click pc 0 and click desktop and click dhcp
+conf t
+ip dhcp pool lan
+net 20.0.0.0 255.0.0.0
+default-router 20.0.0.1
+exit
+interface gigabitEthernet 0/1
+ip address 20.0.0.1 255.0.0.0
+no shutdown
+wr #Write
+Press...Ctrl + z
+click pc 1 and click desktop and click dhcp

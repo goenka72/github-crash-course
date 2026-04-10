@@ -1,0 +1,88 @@
+Mockito and HttpUnit
+---------------------
+=> It gives to perform Unit Testing by mocking the local Dependent or external Dependent Objects
+
+ Service class----->DAO class ----> Dbs/w
+   |--->b.methods     |-->Persistence methods
+     (Having b.logic)     (Persistence methods)
+
+=>Lets assume DAO class coding is not completed, But we Service coding is completed and 
+We want finish unit testing of service class..Then we need to create Mock obj/Fake Obj/
+dummy object for DAO class and assign/inject to Service class..In Order write test cases on
+service class methods..
+  Sharekhan.com---------> BSE Comp
+  service class | network   (External comp Distributed App)
+=>When Sharekhan.com website is under development,We cannot take Subscription Of BSE comp
+because they charge huge money of that..Generally this subscription
+will be taken after hosting/releasing the sharekhan.com. Till that time we need to take one mock BSE comp and assign
+to service class of Sharekhan.com to perform UnitTesting.
+
+=>Note:Mock obj are temporary needs, Mostly they will be used in the unit testing..
+The Mock obj created in test methods or Test case does not real code..
+
+We can do this mocking in 3 Ways:
+a)Using Mock obj/Fake obj (Provides Temporary obj)
+b)Using Stub obj (Provides some Functionality for the methods of mock objects
+like specifying for certain inputs or certain output should come)
+c)Using Spy object(It is called Partial Mock obj/Half mock obj that means If you Provide
+new functionality will be used)
+=>Note:While working with Spy Object will be having real object also.
+
+=>Instead of creating classes manually to prepare Mock, Stub andspy objects.. we can use
+Mocking frameworks available in the market which are capable to generate such classes dynamically
+at runtime as InMemory classes (That Classes that are generated in the JVM Memory Of RAM)
+  (Compile time)
+  -------------- 
+  .java---->.class ---->JVM ---->output  |Normal classes
+    (HDD)     (HDD)                      |
+ -------------------------------------------------
+  All These things happen while Normal Other class/App
+=>In Memory class source code(.java)--->byte code ---------> JVM ----> output
+                   (JVM Memory -RAM)      (JVM Memory -RAM)
+=> List Of Frameworks::
+     Mockito(Popular), JMockito, EasyMock,PowerMock and etc..
+
+=> Example App setup :: (Testing LoginMgmtService class without keeping LoginDAO class ready)
+   =================
+step-1) create maven standalone App
+ File> maven Project> next--> select maven-archetype-quickstart-->
+       group : nit
+       ArtifactId :: MockitoUnitTesting-LoginApp
+       default package :: com.nt.service
+
+Step-2) Do Following operations in pom.xml file
+=> change java version to 13
+=> Add the following dependencies (jars)
+
+Step-3) Do following operations in pom.xml file
+   => change java versiuon 13
+   => Add the following dependencies (jars)
+
+
+
+
+
+
+
+
+
+
+Step-4) Develop service interface, service class and DAO interface
+        com.nt.service
+            |-->ILoginMgmtService.java(I)  |   src/main/java folder
+             |-->LoginMgmtServiceImpl(c)   |
+        com.nt.dao                         |
+            |-->LoginDAO.java              |  
+
+
+
+
+
+
+
+
+
+
+
+
+  

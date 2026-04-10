@@ -1,0 +1,31 @@
+DHCP ROUTER CONFIG
+----------------------
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#ip dhcp pool lan
+Router(dhcp-config)#net 10.0.0.0 255.0.0.0
+Router(dhcp-config)#default-router 10.0.0.1
+Router(dhcp-config)#exit
+Router(config)#interface gigabitEthernet 0/0/0
+Router(config-if)#ip address 10.0.0.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to up
+
+Router(config-if)#exit
+Router(config)#ip dhcp pool lan-1
+Router(dhcp-config)#net 20.0.0.0 255.0.0.0
+Router(dhcp-config)#default-router 20.0.0.1
+Router(dhcp-config)#exit
+Router(config)#interface g0/0/1
+Router(config-if)#ip address 20.0.0.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/0/1, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/1, changed state to up

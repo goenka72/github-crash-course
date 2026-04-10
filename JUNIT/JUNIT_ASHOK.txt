@@ -1,0 +1,81 @@
+->Unit testing is a type of s/w testing where Individual units or componentsof a softwareare tested.
+->Kent Back and Erich Gamma First Version Released 1997 For Java
+Annotations:
+------------   
+->@Test Method is used to represent as a test method
+->@BeforeEach Some Logic before each method. 
+->@AfterEach Some Logic After each method.
+->@BeforeAll Some Logic Before all Method.
+->@AfterAll Some Logic After All Method.
+
+Parameterized Test Annotations:
+-------------------------------
+->@ParameterizedTest For One Method you can Supply Different Methods We can use ParameterizedTest Method Used.
+->ValueSource 
+->CsvFileSource 
+->MethodSource Read the data for the Parameterized test Methods.
+->RepeatedTest If you want to execute same Method for multiple times.
+->Disabled If you don't want to execute and stop Execution
+
+->JUnit 5 Assertions help us in validating the expected output with the actual output of a test case.
+->In Short Assertions are Nothing but static methods that we call in our tests to verify expected Behavior.
+->All JUnit Jupiter Assertions are Present in the org.junit.jupiter.Assertions class.
+
+
+JUnit Assertion Methods:
+------------------------
+->assertEquals and asserNotEquals
+->assertTrue and assertFalse
+->assertSame and assertNotSame
+->assertThrows
+->These are used to Expected Results and Actual Results.
+
+----------------------------------------------------------------
+->Mocking is a Process used in Until testing when the unit being tested has external Dependencies.
+->The Purpose Of Mocking is a Isolate and Focus On the code being tested and not on the behaviour or state of external dependencies.
+->In Mocking, The Dependencies are replaced by closely controlled replacements objects that simulate the behaviour of the real ones.
+->There are three main purpose types of replacement objects -fakes, stubs,and mocks.
+-----------------------------------------------------------------------
+->There are 2 types of Mocking Frameworks are available.
+->ByteCode Manipulation Based Mock Frameworks (Ex : Power Mock)
+->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

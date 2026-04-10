@@ -1,0 +1,50 @@
+TFTP
+-------
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#int g0/0/0
+Router(config-if)#ip add 10.0.0.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to up
+
+Router(config-if)#end
+Router#
+%SYS-5-CONFIG_I: Configured from console by console
+
+Router#copy running-config tftp
+Address or name of remote host []? 10.0.0.2
+Destination filename [Router-confg]? shivam
+
+Writing running-config....!!
+[OK - 652 bytes]
+
+652 bytes copied in 3.014 secs (216 bytes/sec)
+Router#
+-----------------------------------------------------------------------------------------
+DELETE ROUTER AND ADD ROUTER FIRST
+-----------------------------------------------------------------------------------------
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#int g0/0/0
+Router(config-if)#ip add 10.0.0.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to up
+
+Router(config-if)#end
+Router#
+%SYS-5-CONFIG_I: Configured from console by console
+copy 
+% Incomplete command.
+Router#copy tftp running-config
+Address or name of remote host []? 10.0.0.2
+Source filename []? shivam

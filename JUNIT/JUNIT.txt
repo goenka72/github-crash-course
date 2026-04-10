@@ -1,0 +1,223 @@
+Unit Testing is a type Of Software Testing Where Units or Components Of a Software are tested.
+The Purpose is to validate that each unit of the software code performs as expected.
+Unit testing is done during the development (Coding phase) of an application by the developers.
+Unit Tests Isolate a section of code and verify its correctness
+A Unit may be an Individual function, method, procedure, module, or object.
+JUnit is a free open source Unit Testing framework for Java applications.
+JUnit was Developed by Kent Beck and Erich Gamma.
+It's First Version was Released in 1977.
+It Becomes One Of the Most Popular testing frameworks in the Java Community
+It is LightWeight testing framework which allowed Java Developers to write unit test cases in Java Language.
+
+If matched then test result is positive (Test Succedded)
+If not Matched then test result is -ve (Test Failed)
+
+Development -->Unit/Peer Testing Should Be done continously until
+test results are Positive
+
+Testing Done By Developers
+--------------------------
+1- Unit Testing
+2- Peer Testing
+3- Integration Testing (TL)
+Talks About modules/apps Integration.
+
+QA Team
+-------
+Performance test, Navigation test, User-Experience Test, System 
+testing, Load Testing, Functional Testing, Sanity Testing , etc...
+
+Unit testing can be done in two ways
+-------------------------------------
+a) Manual Unit Testing
+b) Automated Unit Testing
+
+Limitations Of Manual Unit Testing
+-----------------------------------
+=> No Productivity (Takes Time)
+=> Writing test report manually is complex process (Excel sheet report)
+=> Test Regression (Repeating the tests) is very complex.
+=> It is not Industry Standard.
+
+To Overcome this Problem, take the support unit testing automation tools like
+JUnit, HttpUnit(for web applications), mockito, TestNG and etc...
+
+For HttpUnit, Mockito and TestNG. Junit is the Best tools.
+
+ In Test We Can Looking...
+a)Success: Expected results are matched actual results.
+b)failiure: Expected results are not matched actual results.
+
+What is Difference Between Success and Failiure?
+failiure: Actual Code has given result...But not matching expected result.
+error: Actual Code has not given result..Rather It has thrown Exception.
+
+While Working with JUnit We can see 3 main Components
+a)Service class/Main class (Class to be tested) (1 or more)
+b)Test Case class(The class that contains test methods) (1 or more)
+c)TestSuite : Allows to combile multiple test case classes to generated the test report (0 or 1) (Optional)
+
+Note:We can run each TestCase class Manually..to generate Test Report. But If want get test
+     Report of all the classes together then the support Test suite class
+
+Junit Contains 3 Runtime Libraries
+---------------------------------- 
+a)JUNit Jupiter: JUnit5 Libraries
+b)JUniit Vintage: Junit 3/4 libraries (for Backward compatibility)
+c)JUnit Integration: To Allow JUnit Integration With TestNG, Mockito and etc...
+
+JUnit5 Jupitor api gives
+------------------------
+a)Annotations: We Use them in the Development Of TestCAse Classes and test Methods
+b)Assertions API: Gives Assertion assertXxx() methods(static methods) to match actual results with expected result and generate test report.
+
+Annotations:
+------------
+@Test
+@DisplayName
+@BeforeEach
+@AfterEach
+@BeforeAll
+@AfterAll
+@Tag
+@ParameterizedTest
+@ValueSource
+@NullSource
+@EmptySource
+@NullAndEmptySource
+@TestMethodOrder
+@Order
+and etc...
+
+JUnit 4:
+--------
+fail
+assertTrue
+asserthat
+assertSame
+assertNull
+assertNotSame
+assertNotequals
+assertNotNull
+assertFalse
+assertEquals
+assertArrayEquals
+
+JUnit 5:
+---------
+fail
+assertTrue
+assertSame
+assertNull
+assertNotSame
+assertNotequals
+assertNotNull
+assertFalse
+assertEquals
+assertArrayEquals
+assertAll
+assertThrows
+and etc....
+
+Generally The test class name starts with taest word and all test meyhods generally begins with "test" word
+
+Note: We Need to Write Variety Of test Methods noot Quantity test Methods.
+
+Possible Test Methods/ Plans
+----------------------------
+a)Test With Valid Credentials
+b)Test With Invalid Credentials
+c)Test With No Credentials
+
+Test With Positives
+Test With Negatives
+Test With Mixed Values
+Test With Zeros
+Test with Floating Points
+Test With Chars/Strings
+
+JUnit5 Annotations
+------------------
+@Test
+@DisplayName
+@BeforeEach
+@AfterEach@
+@AfterAll
+@BeforeALL
+@Tag
+@ParameterizedTest
+@ValueSource
+@NullSource
+@EmptySource
+@NullAndEmptySource
+@TestMethodOrder
+@Order
+
+@Test: To make the method of Testcase class as the Test Method
+
+assertEquals()/assertNotEquals: To Check Whether expected result is equal or not with actual result and to generate test report.
+
+
+
+AssertThrows: To check expected exception has come or not.
+ 
+assertTimeout():To check whether b.method execution is completed in the specified time or not.
+
+@BeforeEach: To place common logic that shold execute before the each Test method execution.
+	public void setUp(){}
+@AfterEach: To place common logic that should execute after the each Test method execution.
+	public void clear(){}
+To Write common logic only for 1Time all test methods. then place in
+
+@BeforeAll: Similar place cleanup logic for all test methods in
+
+@AfterAll: These Methods must be taken as static methods.
+
+@BeforeAll: public static setUpOnce(){
+}
+
+@AfterAll: public static void clearOnce(){
+}
+
+
+
+
+Mockito and HttpUnit
+=====================
+->It is given to unit testing by mocking the Local Dependent and External Dependent Objects.
+->Mock Objects are temperory needs, mostly they will used in Unit Testing..
+->The Mock Objects in test Methods or Test case class does not real code..
+->We can do this mocking in 3 ways 
+a) Using Mock Object/Fake Object (Provides Temperory Object)
+b) Using Stub Object (Providing some Functionality for the methods of mock object like specifying for certain output should come)
+c) Using Spy Object (It is Called Partial Object/Half mock object that means if u provide new functionality to method that will be used...otherwise real object functionality will be used).
+Note: While Working with spy object will be having real object also.
+====
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

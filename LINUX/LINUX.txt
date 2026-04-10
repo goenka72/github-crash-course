@@ -1,0 +1,382 @@
+REMOVE REPOSITORY
+-----------------
+apt-add-repository --list
+apt-add-repository --remove deb <url>
+nano /etc/apt/sources.list
+Ctrl+i
+Ctrl+s
+Ctrl+x
+Verify:apt-add-repository --list 
+
+UNNEEDED DEPENDENCIES
+--------------------
+sudo remove autoremove
+sudo apt purge gedit #Any Package name gedit or any name of package
+sudo packman -R program #This Will Remove Only Program Which is Associated Packman not System Wise Config File
+sudo packman -Rns program #ALL Programs and Dependencies Totally Deleted
+sudo snap remove <package-name>
+
+Packages Install:
+-----------------
+snap list
+sudo snap install <package-name>
+sudo find / -iname <package-name>
+sudo snap remove <package-name>
+flatpak list
+snap install flatpack
+sudo flatpak uninstall <package-name>
+sudo finf / -iname <package-name>
+sudo <package-name> ininstall --delete-data
+
+BASICS COMMANDS
+----------------
+pwd # Location Check
+whoami #Current user terminal using
+date #To check System Date time
+date %D
+date +%D
+date +%T
+date +%H:%M
+ls #To View Files and Folder
+ls -lt To View Files and Folder to more details lt shows sorting and viewing latest file
+ls -lh #To View Human Readable 
+clear # Clear Terminal
+Ctrl+l # Clear Terminal
+cat <file> # How to Display Content of a file on terminal
+ls
+Ex: cat fileA
+Ctrl+d #exit
+less <file> # How to read a file mand search for a word Less takes editor to print letters
+Ex: less test.csv
+Ex: #search /Kore #click enter 
+shift+g #To View Last line
+p #Bottom to first top most first line
+?Anna #Backward Direction Bottom to top
+q #Press q to exit our main menu 
+more <file> # To View content of a file page by page printing to terminal
+Ex: more test.csv # q for quit
+touch <file> # To Create a file in Linux
+Ex: touch newFILE
+ls
+rm #To delete a file in Linux
+vi <file_name> # To edit a file in linux. vi also create and edit
+nano <file_name> # To edit a file in linux Modern Way in Nano.
+Ex: nano newFile
+:wq #To Exit 
+mkdir #To Create Directory or Folder
+Ex: mkdir newFolder
+rmdir <dir_name> #To remove directory or folder
+rm -rf <dir_name> #To Remove Forcely
+cd /path/folder #To change path or move another folder in Linux
+cd .. #One Folder Back
+Ex: cd newFolder/
+cd ../..
+ls
+/ #Root Directory
+cd /home/paul/ #Absolute Path
+cd newfolder/newfolder #Without Root Relative path
+
+cp <file> /dest/path
+cp ../abc.txt .# before one location and working current location Dot for present location
+cp abc.txt mini_abc.txt #To Copy file
+
+mv newFile newfolder/ To move one location to another location
+mv newFile neFILE #To Rename new Name
+
+cat test.csv
+head -5 text.csv #To Display 5 Line
+
+tail -5 #To print last 5 line
+
+cat abc.txt
+sort abc.txt #To Sort letters in accending Order
+sort abc.txt #To Sort letters in deccending Order
+
+sort sortdemo.txt | uniq #To Remove Duplicate
+
+split -l 3 abc.txt #To Divide 3 files
+
+grep "Kore" abc.csv #To search a word
+
+egrep "Kore|Anna" abc.csv    #To Search Multiple Words in Pipe
+
+ls x* # Wild Card
+ls *.csv
+touch file{1..10} #To create 10 files
+
+shuf abc.txt #To Shufeling
+
+wc -l test.csv #To Word Count number of lines
+
+cmp abc.txt abcd.txt #To Comparison same file is not
+
+diff -u abc.txt abcd.txt #To Display Different -u Make sense to visible more
+
+find ./ -name abc.txt #To find file
+
+locate test.csv #To Find a file and Locating its own cache from database
+sudo updatedb #First Update When Creating a New File 
+
+history #To show All Logs
+history | grep sort
+
+help #To show Syntax
+
+ls --help | more #To show starting page by page
+
+man ls #To Information about command
+
+which ls #To show directory 
+
+bc #Calculator
+
+cal #Calender
+cal JAN 2022
+
+uptime #To show system Login
+
+script #To Record all user activity
+cat typescript
+
+alias l="ls -ltr"
+alias -p # To show all alias activity
+
+gzip -k test.csv #To making archive -k to keep the original
+
+gzip -d aaa.txt #To unzip file
+gunzip ddd.txt #To unzip file
+less ddd.txt
+
+tar -czf myfiles.tar.gz myfiles/ #To compressed a folder
+
+tar -xzf myfiles.tar.gz myfiles #x means extract c means compressed
+
+zip myfiles.zip file1 file2 #To Compressed Multiple files in one zip
+
+unzip -l myfiles.zip # To show number of unzip files
+
+wget URL #Download file from Internet
+wget -O filename URL #To Mentioned File Name and mentioned URL
+
+curl URL #To Call Api Calls Information also download and retrieve Sowftware/API
+
+apt or yum/dnf #To Install Application in Linux
+
+rpm -qa |grep sql       #To Check In Linux Application either installed or not
+rpm -qa |grep nginx
+
+dnf list installed | grep sql
+
+apt search <package-name> #To Verify list available packages to install on linux
+yum/dnf list available | grep mysql/java
+
+systemctl service_name start/stop #To Start and Stop Service/Systemctl
+
+systemctl list-units --type=service --all #To list all Services On Linux
+
+printenv #To view Environment Variables
+
+export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-17.0.8.0.7-2.el9.aarch64" #To add Environment Variables on Linux
+export PATH=$JAVA_HOME/bin:$PATH
+
+source ~/.bash_profile 
+vi .bashrc #To add Permanent Add Environment Variable
+at last TESTVAR="ABCD"
+printenv | grep TESTVAR
+export TESTVAR
+source .bashrc
+printenv | grep TESTVAR
+
+awk -F , '{print $2,$4}' file.csv #To Print a Specific Column in CSV -F is Field Separater $2 is Second Column and $2,$3 Multiple Column also Possible
+less test.csv
+
+cut -c1-2 file.txt #To Display Starting two Characters Of all Lines -c Represents Character
+
+sed -n '5p' file.txt #To Display a Specific line from a line 5p represents 5th line
+
+sed -n 's/from/to/g' file.txt #To Replace Specific word within a file.
+
+ 
+tr [:lower:] [:upper:] <test.txt #To Lower to upper case
+cat test.txt
+tr -d % <test.txt #To deleting Percentage
+tr "%" "&" < test.txt
+
+tr [:punct:] z <file.txt
+tr [:digit:] z <file.txt
+ 
+truncate -s 100M file.txt #To Extend or Shrink size of a file
+
+ls -lh #To see existing file size
+truncate -s 50M fileA
+gzip fileA
+
+echo "ABAGHGA" | fold -w1 #To display following line in Vertical Line
+
+su <username> #To Switch root user
+
+exit #To Exit Current user
+
+sudo yum install httpd #Without root user use yum and sudo
+
+ssh user@hostname #To Access Access Remote Servers in Linux server
+ifconfig
+ssh ubuntu@10.23.34.2
+
+scp file user@hostname:/tmp/ #secure copy a file to a remote Linux Server File Copy One Server to another Server
+touch macfile
+scp macfile ubuntu@10.32.34.56:/home/ubuntu/
+
+ls -ltr
+u->user,g->group,o->other, a->all
+r->read,w->write,x->executable,d->directory
+rwx user rw- group r-- other #Permissions
+
+chmod a+rwx file.txt #+ Means add and - Means reduced Permission 
+
+chown root file.txt #To change Ownership Of a file
+chown shivam root_file
+ls -l root_file
+
+chgrp ubuntu file.txt #To Change Owner and Group Ownership Of a File Will be Changed
+chgrp goenka root_file
+
+free #To see Memory Of Hard Disk and RAM
+free -h
+ftree -th
+
+top #To Check Percentage Memory and CPU Utilization
+
+quit #To Exit for Current Session
+
+du #Disk Utilization in bytes
+du -h 
+
+df #To Check filesystem available and Disk Space Allocated
+df -h
+
+hostname #To Check hostname Of Your Linux Server
+
+lscpu #To Check cpu/core/thread Information in Linux Server
+
+arch #To check type of architecture in your linux server
+
+lsblk #To see list of storage devices , disk partition On Your Linux Server.
+
+uname -a #To See OS name Of Linux Server
+
+cat /etc/os-relese #To See More Information Regarding Operating System
+
+ps -ef 
+ps -ef | grep java #To Check a Proceess (JAVA) is running or not.
+ps -ef | grep nginx
+
+pgrep chron #To See PID Of a Process pg means process grep
+pgrep docker
+
+kill -9 PID #To Stop a Process by PID
+pgrep docker
+kill -9 523 #systemctl only stop services not a single script so kill command stopping a single script.
+
+pkill httpd #To Stop a process by its Own name
+
+jobs #To See all active jobs
+sleep 5s
+
+bg #To See a jobs in Background
+sleep 5s
+ctrl+z
+jobs
+ 
+fg #To See a jobs in foreground
+
+nohup ./script >/dev/null & #To Run a Script in Background
+vi myscript.sh
+#!/bin/bash
+
+echo "what is your name"
+read name
+
+echo "Welcome $name"
+Escape:wq!
+bash myscript.sh
+
+ifconfig #To check IP
+
+ping www.google.com or <URL> #To Check a server is accesible or not
+
+telnet IP Port #To check IP port is accesible or not
+
+netstat -putan | grep 80 #To Check Open Port your server
+
+traceroute #To Check all hubs in Network Path to reach a website
+
+reboot #To restart your linux server 
+
+shutdown To Shutdown our linux server
+
+useradd alex #To Create a new User On linux server
+id alex
+
+passwd alex #Only Root user Perform this Operation to other user
+su alex
+Password:
+cd /home
+ls -ltr
+
+groupadd TESTING #To Create a new group on linux
+cat /etc/group
+
+id user #To Check UserID and GroupID Of a User
+id root
+id paul
+
+userdel paul #To Delete a User Or Group
+groupdel paul
+useradd nick
+id nick
+groupadd TESTING
+usermod -G TESTING nick
+id nick
+
+at 05:10 PM   #To Schedule a script to run on a particular date/time
+echo "At Command ex"> at_demo.txt
+
+ls > files_in_location.txt
+cat files_in_location
+pwd > files_in_location
+hostname >> files_in_location
+cat files_in_location
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

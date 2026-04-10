@@ -1,0 +1,11 @@
+You Can use Amazon Route 53 to Register new Domains, transfer existing domains,
+route traffic for your domains to your AWS and external Resources, and moniitor the
+Health Of your Resources.
+Route 53 functions
+------------------
+1-DNS Management
+2-Traffic Management
+3-Avaibility Monitoring
+3-Domain Registration
+
+DNS -------->TCP Port NO. 53

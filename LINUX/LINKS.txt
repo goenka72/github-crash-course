@@ -1,0 +1,2 @@
+FIREWALL PORT ALLOW METHOD
+https://www.youtube.com/watch?v=gvI_bnxeFPQ

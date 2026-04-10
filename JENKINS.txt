@@ -1,0 +1,28 @@
+*What is Jenkins and CI/CD?
+*Lab Setup & Installation
+*Jenkins Dashboard Overview
+*Some Basic Jenkins Job
+*Scheduling The Job
+*Working With GIT Repo
+*Email Notification
+*Job For Action on Remote Server
+*Jenkins + Ansible Playbook
+*Project - Website Update on Remote Server
+*User Management (Role Based)
+*Environment Variables
+*Jenkins + MAVEN
+*CI/CD Project (Jenkins PIPELINE)
+*Bonus Tips
+
+What is CI/CD?
+
+CI/CD is a Method Of frequently delivering apps to customers by Introducing
+Automation into the stages of app Development.
+
+Continous Integration->Build->Test->Merge
+Continous Delivery->Automatically Release To Repository
+Continous Deployment->Automatically Deploy Production
+
+** To access it browser,we need to enable it on firewall
+sudo firewall-cmd --permanent --zone=public --add-port=8080/tcp
+sudo firewall-cmd--reload

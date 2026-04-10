@@ -1,0 +1,8 @@
+IAM Refers to a framework or policies and technologies
+for ensuring that the proper people in an 
+Organisation have the appropriate access to technology Resources.
+
+AWS Identity Access Management is a Web Service that helps you securely
+Control who is Authenticated (Signed-in) and authorized (Has Permission)
+to use Resources.
+

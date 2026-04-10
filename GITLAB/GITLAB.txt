@@ -1,0 +1,37 @@
+variables:
+    Goenka: "Yes"
+    value: "true"
+    description: "echo Shivam Goenka" 
+
+stages:
+    
+       - Topic_1
+       - test
+       - deploy
+build342424_job:
+    stage: Topic_1
+    variables:
+        Honey: "Goenka"
+    script: 
+        - |
+          echo "$Goenka"
+          echo "ghghguhgfuhgf"
+          echo "fgfgfyfyfyffy5jgjhggguhg"
+    artifacts:
+        untracked: false
+        when: on_success
+        access: all
+        expire_in: 30 days
+    
+          
+    
+    
+build3424243_job:
+    stage: test
+    script: 
+        - echo "hjdhfjdhjfh"
+        - echo "ghfhfhffhfhfh"
+build34242430_job:
+     stage: deploy
+     script: 
+        - echo "hjdhfjdhjfh"

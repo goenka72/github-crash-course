@@ -1,0 +1,239 @@
+To See Images Preventin your local
+yum install docker -y OR sudo install docker -y
+which docker 
+which chef
+docker --version
+clear ctrl+l
+docker info
+service docker start
+service docker status
+docker images
+docker.search jenkins
+docker pull jenkins
+docker run -it --name <name> <machine-name> /bin/bash
+service docker status
+docker start <container-name>
+docker attach <container-name>
+docker ps -a->all
+docker ps->process status
+docker stop <container-name>
+docker run <container-name>
+
+Lec-4
+-----
+yum install docker -y
+which docker
+which chef
+docker --version
+service docker status
+docker info
+service docker start
+service docker status
+docker info
+docker images
+docker ps 
+docker ps -a
+go to hub.docker.com
+docker run -it ubuntu /bin/bash
+ls
+cat /etc/os-release
+exit
+docker images
+docker run -it ubuntu /bin/bash or docker run -i -t ubuntu /bin/bash or 
+docker ps
+docker ps -a
+docker pull jenkins
+docker images
+docker pull chef/chefdk
+docker images
+docker run -it chef/chefdk /bin/bash #Making Container 
+which chef
+chef -v
+exit
+ctrl+l
+docker search ubuntu #searching all Images from hub in CMD
+docker search jenkins
+docker run -i -t --name shivam ubuntu /bin/bash
+exit
+docker ps -a
+docker start shivam
+docker ps
+docker attach <container-name> #To go in Deep-Drive in Container
+docker stop shivam
+docker rm shivam
+docker ps -a
+
+Lec-5
+-----
+docker run --name shivam -it ubuntu /bin/bash
+cd tmp/
+touch shivam
+docker diff shivam
+docker commit shivam goenka #Commit is showing to make image from container shivam is mentioned is represent container and goenka is mentioned image name
+docker images
+docker run --name shiv goenka -it ubuntu /bin/bash
+cd tmp/
+ls
+exit
+
+vi Dockerfile
+FROM ubuntu
+RUN echo "HELO WORLD" > /tmp/testfile
+Escape :wq!
+docker build -t test .
+docker run -it --name testcontainer test /bin/bash
+ls
+cd tmp/
+ls
+cat testfile
+exit
+
+vi Dockerfile
+FROM ubuntu
+WORKDIR /tmp
+RUN echo "HELO WORLD" > /tmp/testfile
+ENV myname shivam
+COPY testfile1 /tmp
+ADD test.tar.gz /tmp
+Escape :wq!
+touch testfile1
+ls
+touch test
+ls
+tar -cvf test.tar test
+ls
+gzip test.tar
+ls
+rm -rf test
+ls
+docker build -t newimage .
+docker run -it --name newcontainer newimage /bin/bash
+ls
+cat testfile1
+cat testfile
+echo $myname
+exit
+
+vi Dockerfile
+FROM ubuntu
+WORKDIR /tmp
+RUN echo "HELO WORLD" > /tmp/testfile
+ENV myname shivam
+COPY testfile1 /tmp
+ADD test.tar.gz /tmp
+Escape :wq!
+
+Lec-6
+-----
+vi Dockerfile
+FROM ubuntu
+VOLUME ["/myvolume"]
+Escape :wq!
+docker build -t myimage .
+docker images
+docker run -it --name container1 myimage /bin/bash
+ls
+cd myvolume/
+touch filex filey filez
+ls
+exit
+docker run -it --name container2 --privileged=true --volumes-from container1 ubuntu /bin/bash
+cd myvolume/
+ls
+exit
+docker start container1
+docker attach container1
+cd myvolume/
+ls 
+exit
+
+docker run -it --name container3 -v /volume2 ubuntu /bin/bash
+ls 
+cd volume2/
+touch vol1 vol2 vol3
+ls
+exit
+docker run -it --name container4 --privileged=true --volumes-from container3 ubuntu /bin/bash
+ls
+cd volume2/
+ls
+touch rajputfile
+ls
+exit
+docker start container3
+docker attach container3
+ls
+cd volume2/
+ls
+exit
+
+pwd 
+cd ..
+cd ec2-user
+ls
+docker run -it name hostcont -v /home/ec2-user:/rajput --privileged=true ubuntu /bin/bash
+ls
+cd rajput
+ls
+cd rajput/
+ls 
+exit
+ls 
+docker start hostcont
+docker attach hostcont
+touch xyz mmmh hhun
+exit
+ls
+
+Lec-7
+-----
+docker run -td --name techserver -p 80:80 ubuntu
+docker port techserver
+docker exec -it techserver/bin/bash
+apt-get install apache2 -y
+cd /var/www/html
+echo "Hello World" >index.html
+service apache2 restart
+docker run -td --name myjenkins -p 8080:8080 jenkins
+
+Lec-8
+-----
+service docker start
+docker run -it ubuntu /bin/bash
+touch file1 file2 file1 test1 test2 xyz
+ls
+cd tmp/
+vi myfile
+touch file5 filez
+ls
+exit
+docker images
+docker ps -a
+docker commit vigilant_tharp image1
+docker images
+Open up Browser go to registered hub.docker.com
+sudo su 
+docker login
+username:
+password:
+docker tag image1 shivam/project1
+docker push shivam/project1
+docker pull shivam/project1
+docker images
+docker run -it --name mycontainer shivam/project1 /bin/bash
+ls
+cd tmp/
+ls
+exit
+docker pull shivam/project1
+docker login
+docker pull shivam/project1
+docker images
+docker rm $(docker ps -a -q)
+docker rmi -f $(docker images -q)
+
+
+
+
+
+

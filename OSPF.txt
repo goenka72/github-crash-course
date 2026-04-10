@@ -1,0 +1,32 @@
+OSPF : Linked State Routing Protocol
+Specifications: 
+Layer 3 Protocol
+Classless Protocol Supports
+IP Protocol type : 89
+AD Value : 110
+Best Path Behalf Of Cost
+formula : Reference bandwith/Reference Bandwith
+AS:Autonomous System
+IGP: Integrated Gateway Protocol
+Dijstra's Algo
+Its uses Multicast Address
+Supports VLSM/Classless
+Metric :Cost Lowest 
+Based On Bandwith
+Reduce No. Of Advertisment
+Reduce Network Load
+OSPF Router ID :32 Bit NO. Dotted Decimal No. System
+LSA : Link State Advertisement
+LSDB : Link State Database Hold Memory LSA
+LSA are Identified by:
+OSPF Router-ID of having own age in seconds is this LSA
+and Sequence Number
+LSA Types: Router LSA, N/w LSA , Area Summary LSA
+ASBR Summary LSA , External LSA Type 1
+External LSA type 2
+LSA Share Router Information to each Other to Both Router
+LSDB Store Information LSA In form Of table as Virtual Picture and his Path and Best Route
+LSU : Link State Updates 
+Link State Update is Like a carrier Of LSA's
+Multiple Or All LSA Carry Via LSU . Its Perodic Or Linked
+

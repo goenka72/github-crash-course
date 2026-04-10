@@ -1,0 +1,49 @@
+
+ANNOTATIONS
+-----------
+1-@SpringBootApplication
+2-@Configuration
+3-@ComponentScan
+4-@Bean
+5-@Autowired
+6-@Qualifier
+7-@Controller
+8-@Repository
+9-@RestController
+10-@RequestMapping
+11-@GetMapping
+12-@PostMapping
+13-@PutMapping
+14-@RequestBody
+15-@Services
+16-@Repository
+17-@EnableAutoConfigurations
+18-@EnableWebMvc
+19-@PropertySource
+20-@Value
+21-@ConfigureProperties
+22-@ConditionalProperty
+23-@BeanScope
+24-@Entity
+25-@Id
+26-@GeneratedValue
+27-Transient
+28-OneToOne
+29-OneToMany
+30-ManyToMany
+31-EntityListeners
+32-Query
+33-@Param
+34-@Transactional
+@SpringBootApplication: Core Spring Boot Annotation
+-----------------------
+Indicates a configuration class that declares one or more @Bean methods and also triggers auto-configuratin and component scanning
+This is a convenience annotation that is equivilant to declaring 
+@SpringBootConfiguration, @EnableAutoConfiguration and @ComponentScan
+Configuration class + Trigger AutoConfiguration + enable Scanning
+
+src->main->java->.java
+
+@SpringBootApplication
+----------------------
+@ComponentScan

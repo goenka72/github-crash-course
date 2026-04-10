@@ -1,0 +1,26 @@
+Configure->
+Business Rules:72
+Client Scripts:30
+Dictionary Entries:97
+Dictionary Entry Overrides:9
+Notifications:25
+UI Actions:53
+Access Controls:757
+UI Policies:16
+Data Policies:1
+Styles:16
+View Rules
+Flows:1
+
+List Layout
+List Calculations
+List Control
+
+Export->
+EXCEL
+CSV
+XML
+JSON
+PDF
+Export Set
+-------------------

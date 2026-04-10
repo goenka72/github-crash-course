@@ -1,0 +1,137 @@
+git init
+cat >>resetfile
+"text"
+ctrl+d
+git add .
+git commit -m "text"
+cat >>resetfile
+"text"
+ctrl+d
+git add .
+git add -A
+git commit -m "text2"
+git status
+git log
+git log --oneline
+git revert #hashcode 
+before revert
+
+git init
+cat >>revertfile
+"text"
+ctrl+d
+git add .
+git commit -m "text"
+cat >>revertfile
+"text"
+ctrl+d
+git add .
+git commit -m "text2"
+git status
+git log
+git log --oneline
+git revert #hashcode 
+git clean -n
+git clean -f
+ls
+untracked file delete
+git tag -a important -m "This is Important" c37a42a
+git tag
+git show important
+git tag -d important
+git tag 
+git log --oneline
+ls
+git clone https://github.com/goenka72/centralrepo.git
+ls
+cd <centralrepository>
+touch filez
+git add .
+git push origin master
+username:
+password:
+git checkout <file-name>
+git checkout -f ->To recover last Commit 
+git log -p -1
+-----------------------------------
+sudo su
+ls
+cd singaporegit
+git status
+git log
+:wq
+cat >revertfile
+paneer
+Ctrl+d
+git add .
+git commit -m "this is shahi paneer"
+cat >reverfile
+mushroom
+Ctrl+d
+git add .
+git commit -m "this is mushroom commit"
+git log
+:wq
+cat revertfile
+mushroom
+cat >>revertfile
+garam masala
+git commit -m "wrong commit"
+git log
+cat reverfile
+mushroom
+git revert 686786hf87687b76786b7687vv876
+Rever "Wrong commit Please Ignore"
+ls
+cat revertfile
+touch filex filey
+ls
+git status
+git clean -n
+would remove filex
+git clean -f
+ls
+Ctrl+l
+-----------------
+Tagging
+------------------
+git tag -a important -m "This is Very Important Commit" c37a42a
+git show important
+ctrl+l
+git tag -d important  #-d Delete
+git tag
+git log --oneline
+git tag -a important -m "This is Very Important Commit" c37a42a
+git log --oneline
+--------------------
+CLONING
+--------------------
+git clone <url>
+ls
+cd centralgit
+ls
+touch filesz
+git add .
+git commit -m "new commit"
+git push origin master
+Password:
+----------------
+git config --global user.name
+git config --global user.name "Shivam"
+git config --global user.email "shiv@gmail.com"
+git blame index.js #To Know Who Change Code
+git status
+git reset --hard xxxxxx #select New HAsh code to revert previous hash code You can also delete history for all previous Heads
+
+
+Respected District Megistrate Please Acknowledge Strictly Hathras Nagar Palika Parishad Executive Officer. This Department is Never be Litsening and not taking Seriously to Make Road for 150 Meters Long 14 foot Width Nearest Sk Industries and In Front Of Bacchan Lala Gowdown. Many Times I requested In Nagar Palika Parishad Executive Officer to make a Hundread Meter Road But He Can not taking Seriously In RainFall Season Their is never be a Space to Move any Person. Till Two Years I Continous Requesting this Department But He Never Be Listening.So May I Request to you Please Acknowledge Him Nagar Palika Parishad Executive Officer and Resolved My Problem as soon as possible. And Please Do not Close Complait Close Before Not Showing Proof How Much Budjet Santioned for this 150 meter Road. Nagar Palika always Diverting Wrong reason about next Meeting. Chairman is Careless Because She is From Agra. She never resolving problem to Hathras People.
+
+
+
+
+
+
+
+
+
+

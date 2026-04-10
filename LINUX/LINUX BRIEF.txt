@@ -1,0 +1,1144 @@
+Definition: Linux is an Open Source Operating System based on Unix.
+-----------
+It is Known for its security,flexibility
+
+History:
+Created By Linus Torvalds in 1991.
+The name "Linux" comes from Linux + Unix
+
+Linux Vs Unix: Unix is Licensed and Linux is Open Sourced
+-------------
+Linux is Inspired By Unix is Designed to be Unix-like. it follows many Of the same principles and standard, making it compatible with unix software and commands
+Linux is not an Operating System
+Linux is an Open-source kernel
+A Kernel is the corepart of an operating system, managing system resources and communication between hardware and software.
+
+Linux OS made from a s/w collection, which includes the linux kernel and often a package management system.
+like:ubuntu,redhat,centOS
+
+Key Features:
+-------------
+Open Source:Source code is freely available and can be modified.
+
+Multiuser:Multiple users can access system resources simultaneously.
+
+security:strong security features and regular updates.
+
+portability:can run on various hardware platforms.
+
+Ubuntu:Ubuntu uses a large community support
+
+CentOS: Commonly used in Enterprise Environments.
+
+ 
+Topic-4
+-------
+Putty is a Free Open-sorce terminal.
+It's Widely used for remote access to servers via SSH.
+
+sudo apt install openssh-server
+service ssh start
+ip addr # to see IP address
+reboot #To Restart system
+Goto Putty and Enter IP address from linux and click open
+
+cat /etc/os-release
+ifconfig in linux
+open cmd ssh  xxx@IP
+yes
+
+Open GitBash
+ssh xxx@IP
+ip addr
+MobaXterm
+
+Topic-4
+-------
+A free SFTP,SCP, and FTP client for Windows that allows secure file transfer between your local machine and a remote server
+Install WINSCP
+Open WINSCP and Select SFTP and Enter IP
+Accept IT
+Drag and Drop File Vice-Versa
+
+Topic-5
+-------
+Want to transfer files between Linux servers
+SCP(Secure Copy Protocol)
+Is a Command-line tool used for securely transferring files between a local and 
+a remote host, or between two remote hosts, using ssh for
+encryption and authentication.
+
+scp /local/file
+username@remote_host:/path/
+IP,username,password Is Necessary to Communicate Linux 
+scp file1 xxx@IP:tmp/ #To transfer file local to another linux server
+scp -v xxx@IP:/tmp/remote .#Dot means current directory
+scp file1 file2* xxx@IP:tmp/ #To Multiple transfer file local to another linux server
+-r for directory to copy
+
+Topic-6
+-------
+kali linux is an exciting and powerful Linux Distribution designed
+specifically for cybersecurity enthuasiasts.
+It is developed, maintained, and funded by Offensive Security.
+
+Ethical Hacking and Penetration Testing:
+------------------------------------------
+With tools like Metasploit and Nmap pre-Installed, you can simulate
+cyber -attacks to find vulderabilities in networks and systems. This
+helps in understanding how hackes Operate and Learning how to defend against
+them.
+Wireless Network Auditing:
+--------------------------
+Kali Linux Includes tools like Aircrack-ng that allow you to test the security of 
+Wi-Fi networks. You can see how secure network is and learn about wireless
+security practices.
+Digital Forensics:
+------------------
+Tools like Autospy and Foremost help you recover and analyze data from
+digital devices.
+This can be crucial for understanding data breaches and Investigating cybercrimes
+
+Download Virtual-Box
+Install MobaXterm
+Select Bridge Adapter
+systemctl status ssh.service
+ip addr
+Open MobaXterm Enter Broadcast-IP
+echo '12345' | openssl passwd -1 stdin > password.txt #To Encrypt Password
+cat password.txt
+john password.txt
+john --show password.txt
+echo '12345Password@2345' | openssl passwd -1 stdin > password.txt #Complecated Password
+ 
+Topic-9
+-------
+Frequently Used LINUX COMMANDS IN A JOB
+->File & Directory Management
+->Network Commands
+->Process Management Commands
+->User Management Commands
+->System Management Commands
+->System Control Commands
+->Application Management Commands
+->Environment Variables Commands
+->Console and Output Management Commands
+
+File & Directory Management:
+----------------------------
+cd,cp,less,more,vi,cat,mkdir,rm,mv,pwd,ls,find,grep,tar,gzip,gunzip
+
+Network Commands:
+-----------------
+curl,wget,ip/config,netstat,ssh,ftp,ping,telnet
+
+Process Management Commands:
+----------------------------
+ps,kill
+
+User Management Commands:
+-------------------------
+id,whoami,passwd,su
+
+System Management Commands:
+---------------------------
+
+
+System Control Commands:
+-------------------------
+
+
+Application Management Commands:
+---------------------------------
+which,apt,yum,systemctl,service
+
+Environment Variables Commands:
+-------------------------------
+env,printenv,export,source
+
+Console and Output Management Commands:
+---------------------------------------
+cat,clear,echo
+
+Some Others useful commands:
+----------------------------
+systemctl,df,du,free,chmod,awk,cut,sed,ln,nohup,crontab
+ 
+Topic-10
+--------
+A
+awk: A Powerful Programming language used for Pattern scanning and 
+Processing.
+alias,apt,at
+B
+bg: Puts a job in the background.
+bc: binary calculator
+bash: The Bourne Again Shell, a widely used command Interpreter.
+C
+chmod: Changes the file mode (Permissions).
+chown,chgrp,cp,cal
+D
+df: Shows disk space usage.
+du, diff, date
+E
+env: Displays the environment variables.
+echo,export
+F
+find: Searches for files in a directory hierarchy.
+file,fg,free
+G
+grep: Searches files for a specified Pattern.
+gzip,groupadd
+H
+history: Shows the command history.
+head, hostname
+I
+ifconfig: Configures or displays network interface parameters.
+ip,id,iptables
+J
+jobs: Lists the current jobs
+K
+kill: Sends a signal to a Process
+L
+ls: Lists Directory contents.
+less,ln,locate
+M
+mkdir: Creates Directories.
+mv,more
+N
+netstat: Prints N/W Connections,Routing tables,interface statistics,
+masquerade connections,and multicast memberships.
+nano,nice
+O
+openssl: Toolkit for the Transport Layer Security (TLS) and Secure Sockets
+Layer (SSL) Protocols.
+P
+ps:Reports a snapshot of the current processes.
+printenv, pwd, passwd
+Q
+Quata: Displays the disk usage and limits for a user or group
+R
+rsync: Fast and versatile file copying tool.
+rm,rmdir,reboot
+S
+sudo: Allows a Permitted user to execute a command as the supeuser
+or another use.
+sed, sort, sytemctl
+T
+top: Displays Linux tasks.
+tail, tar, tee, touch, telent
+U
+uniq: to get the unique values
+useradd, umask, usermod, umount
+
+V
+vi, or vim: Text editor.
+W
+wget: Non-interactive network Downloader
+wc, whoami, which
+X
+xxd: Creates a hex dump of a given file or standard input.
+
+Y
+yum: Interactive, rpm-based package manager (used in Red Hat-based systems).
+yes
+
+Zzip: Package and compress (archive) files.
+
+Topic-11
+--------
+ls
+vim myfile
+press i
+ESC
+Shift + :wq
+cat myfile
+Shift +:q #To Quit Without save
+vim test.csv
+
+Shift + G # Last Line
+gg # To first line
+/Candy #To Search Candy Or any Word
+n # n for next
+Ctrl + g # For last line
+?word #Bottom to first word
+Shift + * #To Search clicked character or word
+Shift + # #Reverse Searching
+
+Shift + :%s/doctor/ABC/g #To Replace Doctor to ABC and g for Global
+ENTER
+
+u #Undo comes for Original file
+Ctrl + r #Redo for Custom file
+o # To Start in next line
+Shift + o #To start editing on line above the cursor
+Shift + I #To start editing from start of the line
+
+x #To delete a single character where cursor is present type multiple to delete letter each
+r #To replace a single character
+
+dd #To delete press multiple d for two times its actually cut command
+Shift + :e! #To undo all the changes
+press number and write dd to delete Multiple lines
+
+p #To paste the cut/copied text
+Shift + p #To paste above the cursor
+
+v #To select single Character
+Shift + v #To Select Whole Line
+y #To copy the selected text
+p #To paste the cut/copied text
+
+dd #To delete press multiple d for two times its actually cut command
+p #To paste the cut/copied text
+
+
+Shift + :set nu #To Print the Line numbers in File
+Shift + :set nonu #To Remove the Line Number
+
+Shift + :syntax on/off #To turn on/off the color coding
+
+:100 #To search Specific Number to go Line
+
+vim -o file1 file1 #To Read multiple files at once
+vim -o 1_if_else.sh myfile
+
+Ctrl + w #Click two times To Change the file selected
+We can go for copy paste with the help Of Ctrl + w
+Shift + :q!
+ENTER
+
+vim -d myfile myfile #To see Difference
+
+Topic-12
+--------
+cat myfile
+nano myfile #To edit in nano
+CTRL + x
+You Can Create New File Without touching old File.
+ls ltr
+
+Topic-13
+--------
+Using uniq,tail,wc,more,head,sort,less,tee,args,grep
+
+Pipes are used to redirect a stream from one program to another
+Program.
+The Output of one command redirect it to the input of another.
+
+Pipe Syntax
+-----------
+We use '|' symbol to separate two commands.
+Output of first command passed/redirected to second command
+$command1 | command2
+
+ps -ef
+ps -ef | grep httpd
+
+ls
+ls -1 
+ls -1 | wc -l
+
+cat file1 file2
+cat file1 file2 | sort
+
+cat name.txt | sort | uniq
+
+cat data.txt
+cat data.txt | head -38
+cat data.txt | head -38 | tail -7
+
+netstat | more
+netstat | less
+You Can Search to use forward searching and Backward Searching t
+to use Shift + /
+
+TEE Command
+-----------
+Tee Reads standard input and copies it both to stdOutout and a file.
+We can see the Information going through Pipeline.
+ 
+ls | tee files.txt #To Print and Then Write Files
+ls > test.txt # Not Showing in Terminal
+ls ltr
+clear
+ls | tee text.txt #Showing in Terminal
+ls > text.txt | wc -1
+
+xargs: It Covert the stdInput into command line argument
+-----
+ls | echo
+ls | xargs echo "hi"
+
+cat filenames.txt
+cat filenames.txt | xargs touch
+ls -ltr
+
+Topic-14
+--------
+1. To Ignore Upper and Lower case While Searching
+2. To search everything except given Pattern/Keyword
+3. To Print How many times (count) given keyword present in file
+4. To search exact match of given keyword in a file
+5. To Print the Line No. of matches of given keyword in a file
+6. To Search a given keyword in multiple files
+7. To Suppress file names while search a given keyword in multiples files.
+8. To search multiple keywords in a file.
+9. To search Multiple keywords in multiple file.
+10.To Only Print File Names which matches given keywords.
+11.To get Keywords/pattern from a file and match with a another file.
+12.To Print the matching line which start with given keyword
+13.To Print the matching line which end with given keyword.
+14.Suppose we have 100 Files in a Directory (dirA) and we need to search a keyword in all files.
+15.We can use egrep command for the multiple keywords search
+16.If you just wanna search but don't want to print on terminal or If you want to suppress error message.
+
+Grep Command:
+-------------
+"Global Regular Expression Print"
+Grep Command search for  Particular String/Keyword from a file and print lines matching a pattern.
+
+It Check line by line and print lines matching given pattern.
+We can use grep anywhere like with files, searching for file directories etc
+
+Grep command syntax
+-------------------
+grep[OPTION].. Pattern [File]..
+
+ls 
+less users.csv
+grep kara users.csv
+
+Case 1: To Ignore the Upper and Lower case while searching
+grep -i "keyword" file
+grep -i kara users.csv # -i is Ignore
+
+Case 2:To Search everything except given pattern/keyword
+grep -v "keyword" file
+grep -v kara users.csv #We Can use Multiple Words
+
+Case 3:To print how many times (count) given keyword present in file  
+grep -c "keyword" file
+
+grep -c doctor users.csv #-c represent count
+
+Case 4:To Search for exact match of given keyword in a file
+grep -w "keyword" file
+
+grep -i kar users.csv
+grep -iw kar users.csv #-w means exact match, If not match data not represent
+
+Case 5:To print the line no. of matches of given keyword in a file
+grep -n "keyword" file
+
+grep -in karly users.csv # -n Matches Data and to find line number
+less users.csv
+
+Case 6:To search a given keyword in multiple files
+grep "keyword" file1 file2...
+
+Note: By Default result of multiple files shows file name in output.
+grep -i karly merry users.csv file.txt file1.txt
+
+Case 7:To Suppress file names which search a given keyword in multiple files
+grep -h "keyword" file1 file2...
+grep -ih merry condempt users.csv file.txt file1.txt #To Suppressing multiple file
+
+
+Case 8:To Search multiple keywords in a file
+grep -e "keyword1" -e "keyword2" file
+
+grep -ie merry -e goodday -e kara users.csv #To Search multiple words
+egrep "Kara|Merry" users.csv
+egrep "Kara|Merry" users.csv file.txt #Multiple Keywords and Multiple Files Both are Possible
+
+Case 9:To Only print file names which matches given keyword
+grep -l "keyword" file1 file2
+grep -l Merry users.csv file.txt #Word Find out in both files
+
+Case 10:To get keywords/pattern from a file and match with a another file.
+grep -f keyword.txt file
+
+grep -f keyword.txt users.csv file.txt file1.txt #To Search keyword.txt from multiple files
+grep-f keywords.txt * #* Represents Current Directory to search them
+
+Case 11: To Print the matching line which start with given keyword.
+grep "^keyword" file
+
+less users.csv
+grep ^100 users.csv #Line Start With Number Which user is Given
+
+Case 12:To Print the matching line which end with given keyword.
+grep "keyword$" file
+grep er$ 100$ users.csv #Line END With Number Which user is Given
+
+Case 13:Suppose we have 100 files in a directory (dirA) and we need to search a
+keyword in all the files.
+grep -R "keyword" dirA/
+grep "Raju" grep/
+grep -R "Raju" grep/ #To search grep Directory
+grep -R "Raju" grep/*#To search grep all Directory
+
+Case:14 We can egrep command for the multiple keywords search
+egrep "key1|key2|key3" file
+
+Case:15 If you just wanna search but don't want to print on terminal
+grep -q "keyword" file
+grep -q Kara users.csv
+echo $?
+grep -q Kara users.csv
+1 #Unsuccessful
+ls | grep -i file
+If you want to suppress error message
+grep -s "keyword" file
+
+Topic 15: What is Linux pgrep, fgrep,zgrep, pdfgrep, grep, zgrep, 
+
+less users.csv
+grep Sara users.csv
+
+egrep "Shivam|Goenka|Lucky|Hain" users.csv # Multiple Words in One Time
+
+ps -ef | grep nginx #pgrep for Process
+pgrep nging
+
+grep hello.buddy example.txt #Dot Represent Regula Expressions to show multiple data
+fgrep hello.buddy example.txt #To Represent exact match data
+grep hello*buddy example.txt #Star Represent Regula Expressions to show multiple data
+grep -f hello*buddy example.txt
+
+cat users.csv
+grep Sara users.csv.gz
+zgrep Sara users.csv.gz #To Search Zipped or Compressed Old File Opening
+
+ls -ltr
+epdf
+cat dummy.pdf
+less dummy.pdf #Nothing is readable and searchable
+pdfgrep "Dummy" dummy.pdf
+
+Topic 16: Cases Of Find Command
+
+1.How to search a file based on their size?
+2.How to find only file or directory in a given path?
+3.How to search a file based on it's name?
+4.How to Ignore upper & Lower case in File name while searching?
+5.How to search file with given users only?
+6.How to search a file based on inode no.?
+7.How to search a file based on no. of links?
+8.How to search a file based on their permissions?
+9.How to search all the files which start with letter a?
+10.How to search all the files  Which are created after last.txt file?
+11.How to search all the empty files in a given Directory?
+12.How to search all the empty files and delete them?
+13.How to search all the files whose size are between 1-50 MB
+
+find command syntax:
+--------------------
+find [option][path...][expression]
+find /path/ -name <file_name>
+find . -name a123
+
+Case 1:How to search a file based on their size?
+find /path/ -size 50M
+M for MB, k for KB, G for GB, c for bytes
+find . -size 48M
+ls -lh
+
+Case 2:How to find only file or only directory in a given path?
+find /path/ -type f
+f for file,d for directory,l for symbolic link,b for block device
+find . -type l
+find . -type d
+
+Case 3:How to search a file based on it's name?
+find /path/ -name <file_name>
+find . -name a123
+
+Case 4:How to Ignore upper & Lower case in file name while searching files?
+find /path/ -iname <file_name>
+find . -iname A123456
+
+Case 5:How to search files for a file a given user only?
+find /path/ -user root
+find . -user root
+ls -ltr
+
+Case 6:How to search a file based on the inode no.?
+find /path/ -inum <inode_no._of_file>
+ls -li
+find . -inum 33652705
+
+Case 7:How to search a file based on the no. of links?
+find /path/ -links <no._of_link>
+find . -links 3
+
+Case 8:How to search a file based in their permissions?
+find /path/ -perm /u=r
+find /path/ -perm 777
+find . -perm 777
+find . -perm /u=x #u for user x for executable 
+ls -ltr
+
+Case 9:How to search all the files which start with letter a?
+find /path/ -iname a*
+find . -iname h*
+
+Case 10:How to search all the files which are modified/created after last.txt file?
+find /path/ -newer last.txt
+find . -newer a123
+
+Case 11:How to search all the empty files in a given directory?
+find /path/ -empty
+find . -empty
+
+Case 12:How to search all the empty files in a given directory and at the same time delete them?
+find /path/ -empty -exec rm {} \;
+ls -ltr
+touch empty-file
+file . -name emp*
+find . -name emp* -exec rm {} \;
+ls -ltr
+
+Case 13:How to search all the files whose size are between 1-50 MB?
+find /path/ -size +1M -size -50M
+find . -size +1M -size -50M
+ls -lh
+
+
+Case 14:How to search 15 days old files?
+find /path/ -mtime 15
+ls -ltr
+find . -mtime 2 #-mtime means modified time digit mentioned his days
+find tutorials/find_command/ -name a1233
+find . -mtime 2
+
+Topic :17
+---------
+Case 1: Tab for Completion
+Suppose you want to go directory cd /home/paul/tutorials
+we can tab for autocompletion which will speed up your task and reduce chances of error
+cd /home/paul
+cd /pa #Click tab
+ls
+cat file1
+
+Case 2:Switch to the last working directory.
+cd /etc/nginx/
+cd - #cd - shows last working directory
+
+Case 3:Running multiple commands
+whoami; hostnamee; pwd; ls
+
+Case 4:To Read big files cat is not a good option, better to use less
+cat csv
+less csv, we can easily search and navigate, go to top and end of the file
+cat hhd.csv
+less ddgf.csv # navigate arrow key,end for shift key, p for first line, search for forward slash and put name
+
+Case 5:
+Empty a file without deleting it: >filename
+testfile
+If we need to Empty this file we can use the above method.
+less dhd.csv
+> testfile
+cat testfile
+less testfile
+
+Case 6:tail -f | grep "eror" for live monitoring file with given text
+we can give with sudo tail -f
+less /var/log/messages
+tail -f /var/log/messages
+Ctrl + c
+tail -f /var/log/messages | grep paul
+
+Case 7: To record all the commands executed in a script
+$script -> then perform all the tasks -> ctrl + D to stop the script
+If your trainer, boss, collegue teach you a process then we can record it using this 
+script commands.txt
+ls
+ctrl + d
+ls -ltr
+cat commands.txt
+
+Case 8: Terminal as calculator
+bc -l
+bc
+Ctrl +c #exit
+
+Case 9: Ctrl + a: to move cursor to the start
+Ctrl + e: to move the cursor to end
+ls -ltr | grep error | wc-1 | sort |uniq and press ctrl + a and ctrl + e
+
+Case 10: Ctrl + u: To clear the terminal
+Ctrl + y: To redo commands in the terminal
+ctrl + u #To Clean terminal
+ctrl + y #To Restore deleted commands
+
+Case 11: Ctrl + r: Reverse search for the commands we ever used
+ctrl + r 
+ps
+grep
+
+Case 12: Ctrl + l: Clear screen
+ctrl + l #To clear screen
+
+Case 13: Ctrl + d: To delete one character at a time from starting (opp of backspace)
+Ctrl + d #To Delete one by one character
+
+Case 14: cd ~ :Switch the path to home directory
+cd ~ #To go home directory
+pwd
+cp shivam ~
+cd
+ls -ltr
+Case 15: History Command to see all the commands executed frequently.
+history #To Show all commands which user type
+
+Topic 18:
+---------
+What are WildCarsds?
+Wildcards are special characters that represent one or more characters in
+filenames or commands, allowing users to select multiple files at once.
+
+1. Asterisk ('*'): Matches any number of characters, including none.
+-> Example: '*.txt' matches all files ending with '.text'.
+2. Question Mark ('?'): Matches exactly one character.
+-> Example: 'file?.txt' matches 'file1.txt','file2.txt',etc.
+3. Square Brackets ('[]'): Matches any one of the enclosed characters.
+-> Example:'file[12].txt' matches 'file1.txt' and 'file2.txt',etc
+4. Braces ('{}'): Matches a group of patterns.
+-> Example: 'file{1,2}.txt' matches 'file1.txt' and 'file2.txt'.
+5. Carpet ('^'): Matches the start of a line
+-> Example: '^Hello' matches any line starting with "Hello".
+grep ^R users.csv
+6. Dollar Sign ('$'): Matches the end of a line
+-> Example: 'world$' matches any line ending with "world".
+grep .com$ users.csv
+* How to file all the XML files in a Directory
+ls *.jpg
+    
+* Create 20 Files like file1 file2...file20
+touch file{1..100}
+ls
+ls file*
+ls file{1..10}
+ls file{1..100}
+rm file{1..100}
+* Find all the files with name _123 (where_can be any character)
+ls ?123
+ls *123
+
+* Find all the files whose name is exactly 4 characters example a123, test...
+ls -1
+touch abcd test
+ls ????
+ls ?????
+
+* Find files whose name start with a,b or c
+ls [abc]*
+ls [abcd]*
+ls [bcd]*
+
+* Find files whose name included numeric value
+ls *[1-9]*
+touch 12345
+ls
+ls *[a-z]*
+ls *[A-Z]*
+* Find all files that start with "test" and have exactly 6 characters in their name (eg.,test01,test99)
+ls test*
+ls test??
+
+* Find all files that have at least one underscore in their name
+ls *_*
+
+* List all files that do not contain the letter "e" in their name
+ls | grep -v 'e' #-v for reverse condition putting
+
+* Find all files that start with a capital letter [A-Z]
+touch Shivam
+ls [A-Z]*
+Questions:
+1.How Would you list all files that start with the letter "a" and end with .sh in the current directory?
+ls a*.sh
+
+2.What command would you see to move all files with a .jpg extension to the images directory?
+ls
+ls *.jpg
+mv *.jpg im 
+mv *.jpg images/ #To all jpg files in one folder
+ls
+ls -ld images/
+ls images/
+3.How can you delete all files that have "backup" somewhere in their filename?
+ls *backup*
+rm *backup*
+4. How would you use grep to find lines that start with "Warning" in a log file?
+5. What regex pattern would you use with grep to find all lines containing an email address in a text file?
+6. Write a grep command to find lines that contain a date in the format YYYY-MM-DD in a file?
+grep -E '\b[0-9]{4}-[0-9]{2}-[0-9]{2}\b' dates.txt
+
+Topic 19: Linux Redirection
+---------
+UseCases: 
+Merging multiple files into a single file
+ls 
+cat data1
+cat data2
+cat data1 data2
+cat data1 data2 > data3
+cat data3
+
+Split a big file into a small file with relevant data.
+ls 
+less users.csv
+grep doctors users.csv
+grep doctors users.csv > doctor_data
+less doctor_data
+
+Types Of Redirection:
+->Standard Input (stdin)
+->Standard Output (stdout)
+->Standard Error (stderr)
+
+File Descriptors:
+In Linux, a File Descriptor is an Integer that represents an open file. There are three standard file descriptors:
+1.Standard Input (stdin): File Descriptor 0
+2.Standard Output (stderr): File Descriptor 1
+3.Standard Error (stderr): File Descriptor 2
+These Descriptors help the system understand where to send or receive data.
+	Input(stdin-0)
+->Input is used when feeding file contents to a file
+ex:
+->cat <file_name
+->cat<<EOF	
+cat data1
+cat < data1
+	
+	Output (stdout -1)
+-> Output Of a command is shown in terminal
+-> To route output in file using>
+   -> hostname>file_name
+-> To append output in existing file using >>
+   -> pwd>>file_name
+ls
+ls > files.txt
+ls
+cat files.txt
+pwd
+pwd > files.txt #Old Data Overwrite
+ls >> files.txt
+cat files.txt
+
+cat myfile
+echo "Hello" > myfile
+cat myfile
+echo "Buddy" >> myfile
+cat myfile
+
+	Error (stderr-2)
+->If any command gives you error then it is considered as stderr-2
+->We can redirect the error to a file:
+Ex: cd /root/2>error_file
+->To redirect both standard output and error to a file:
+Ex: cd /root/>error_file2>&1
+
+ls
+cd /root/
+cd /root/ > error.txt
+cat error.txt
+cd /root/ 2> error.txt
+cat error.txt
+
+ls 2>> error.txt 
+ls &>> error.txt
+cat error.txt
+ls hghdghfgg &>> error.txt
+cat error.txt
+
+Topic 20: Used In Debian,CentOS
+---------
+What is File Compression
+->File Compression reduces the size of files by encoding their data more efficiently.
+->This is especially useful for backup,storage,and file transfer.
+
+#Compressing a file
+gzip filename.txt
+
+ls 
+ls -lh
+gzip data.txt
+ls -lh
+ls backup/
+gzip backup/ #Used only file not Directory
+
+#Decompressing a file
+gunzip filename.txt.gz
+
+
+gunzip data.txt.gz
+ls -lh
+
+#Creating a tar archive
+tar -cvf archive_name.tar file1.txt file2.txt
+
+gzip backup/ #Used only file not Directory
+tar -cvf backup.tar backup/
+ls -ltr 
+gzip backup.tar
+ls
+ls -ltr
+mkdir test
+cp backup.tar.gz test/
+cd test/
+ls
+
+
+#Compressing the tar archive with gzip
+tar -czvf archive_name.tar.gz file1.txt file2.txt
+tar -czvf backup.tar.gz backup/
+ls
+tar -xzvf backup.tar.gz backup/
+ls
+rm -rf backup 
+tar -czvf backup.tar.gz backup/
+ls
+#Decompressing a tar.gz archive
+tar -xzvf archive_name.tar.gz
+
+tar -xvf backup.tar.gz
+ls
+ls -ltr
+ls backup
+#Decompressing a tar.bz2 archive
+tar -xjvf archive_name.tar.bz2
+
+#Compressing multiple files
+zip archive_name.zip file1.txt file2.txt
+
+zip files.zip file1 file2
+ls -ltr
+
+#Decompressing a zip archive
+unzip archive_name.zip
+
+rm file1 file2
+ls
+unzip files.zip
+ls
+gzip file1 file2
+ls
+
+tar -tzvf backup.tar.gz
+
+cat file1.gz
+zcat file1.gz
+ls
+
+zipinfo files.zip
+unzip -l files.zip
+
+Topic 21:
+---------
+What are links?
+A connection between a file name and actual data on the disk we can
+call it a shortcut.
+
+ls
+cat multi/dir1/dir2/myfile.txt
+ln -s multi/dir1/dir2/myfile.txt myfile_s #s for soft link myfile_s is shortcut
+ls
+cat myfile_s
+
+ln -s multi/dir1/dir2/myfile.txt
+ls
+cat myfile.txt
+ls -ltr
+
+Types OF Links
+--------------
+* Hard Link
+* Soft Link
+Soft Link-> Link Will be removed if Original file is deleted or removed
+ln -s myfile myfile_link
+rm myfile.txt
+ls
+cat myfile_s
+vi myfile_s #You can edit new characters
+cat myfile_s
+ls -li # To View Inode Number
+ls -li ln -s multi/dir1/dir2/myfile.txt 
+rm multi/dir1/dir2/myfile.txt 
+ls
+ls -ltr
+rm myfile_s
+
+Hard Link->Deleting, renaming or removing the original file will not
+effect the link.
+ln myfile myfile_hard_link
+
+touch multi/dir1/dir2/dir3/myfile.txt
+ln multi/dir1/dir2/dir3/myfile.txt myfile_hl
+ls
+ls -ltr
+ls -li
+ls -li multi/dir1/dir2/dir3/myfile.txt
+cat myfile_hl
+cat multi/dir1/dir2/dir3/myfile.txt
+vi myfile_hl #Edit Characters
+cat myfile_hl
+cat multi/dir1/dir2/dir3/myfile.txt
+rm multi/dir1/dir2/dir3/myfile.txt
+ls -ltr
+cat myfile_hl
+ls -li
+
+Topic 22:
+---------
+What are Environment Variable?
+Allows you to store data in memory that can be easily accessed by any program or script running from the shell.
+
+VAR_NAME=VALUE #key=value
+
+How to see the existing env variables?
+*printenv
+*env
+printenv
+env
+#Both printenv and env are same
+
+printenv HOME
+echo $HOME
+echo $HOMENAME
+cat /tmp/print_username.sh
+echo $USER
+/tmp/print_username.sh
+su - Alex
+/tmp/print_username.sh 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

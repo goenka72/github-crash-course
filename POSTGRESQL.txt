@@ -1,0 +1,21 @@
+Databases
+=========
+\l
+CREATE DATABASE test;
+SELECT dataname FROM pg_database;
+\c instadb;
+drop database test;
+
+CRUD OPERATIONS: CREATE , READ, UPDATE, DELETE
+=============== 
+A Table is a Collection Of related data held in a table format with in a Database.
+
+QUERY
+=====
+instadb=# \c persondb; #table name
+\d person; #Defining 
+Storing data
+------------
+SELECT * FROM <table_name>
+SELECT <coulumn_name> FROM students
+

@@ -1,0 +1,13 @@
+Ansible is a IT Configuration Management tool. It aims to provide
+Large Productivity gains to a wide Variety Automation Images.
+
+Ansible History->  Michael Dehaan Developed Ansible and The Ansible 
+Project began in Feb 2012
+->Redhat Acquired the Ansible tool in 2015.
+->Ansible is Available for RHEL, Devian, CentOS, Oracle, Linux
+->Ansible Developed in Backend make Python.
+->On Premises and Cloud Preferred
+->Infrastructure as a Code
+
+
+

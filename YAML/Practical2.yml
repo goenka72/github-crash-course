@@ -1,0 +1,14 @@
+"apple": "I am a red Fruit"
+1: "Hi...."
+
+--- # YAML 3 DOCUMENTS 
+ # lists
+ - ck
+
+---
+cities:   #Block
+  -new delhi  
+  -bhhfbvhb
+  ... # Document Finished
+
+  

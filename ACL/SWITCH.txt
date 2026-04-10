@@ -1,0 +1,21 @@
+SWITCH CONFIGURATION
+---------------------
+Switch>en
+Password: 
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#hostname shivam
+shivam(config)#exit
+shivam#
+------------------------------------------------------------------------
+shivam>en
+Password: 
+shivam#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+shivam(config)#enable password gaurav
+shivam(config)#exit
+shivam#conf t
+shivam(config)#vlan 10
+shivam(config)#name sales
+shivam(config)#exit
+shivam#

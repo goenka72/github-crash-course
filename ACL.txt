@@ -1,0 +1,161 @@
+TFTP
+-------
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#int g0/0/0
+Router(config-if)#ip add 10.0.0.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface GigabitEthernet0/0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to up
+
+Router(config-if)#end
+Router#
+%SYS-5-CONFIG_I: Configured from console by console
+
+Router#copy running-config tftp
+Address or name of remote host []? 10.0.0.2
+Destination filename [Router-confg]? shivam
+
+Writing running-config....!!
+[OK - 652 bytes]
+
+652 bytes copied in 3.014 secs (216 bytes/sec)
+Router#
+
+
+
+IP TRAFFIC MANAGEMENT WITH ACL
+ACCES CONTROL LIST
+ex:Passport Control
+Network Admin is responsible to create ACL
+To Manage IP Traffic
+CISCO : STANDARD ACL - EXTENDED
+HUAWAI: BASIC ACL - Advance ACL
+ACL is Always Defines in Global Mode in CISCO IOS
+Step-1->
+
+Standard Acl->Known Source IP Address ACL
+Standard ACL:(1-99)
+Source IP Address based ACL:xxx.xxx.xxx.xxx
+
+Extended ACL:(100-199)
+Source IP Address:xxx.xxx.xxx.xxx
+Destination IP Address:xxx.xxx.xxx.xxx
+Destination Protocol/Port-Number:xxxx
+
+Numbered ACL or Name Based ACL
+
+Acl Also Applying in Routing Protocols Such as BGP,EIGRP,OSPF,IS-IS
+Step-2->
+Implementation/Apply
+Intefaces,Lines Process(Routing, Nat/Pat..etc)
+
+Directions:
+Outbound:
+Inbound:
+
+If Inbound and Outbound Policy Both Correct But Directions Wrong then
+Policy Doesn't Work.
+
+Lab->
+show access-lists
+A(config)# access-list ?
+A(config)# access-list 1 deny 192.168.1.8 0.0.0.0
+A(config)#access-list 5 permit any
+Example: access-list 1 deny 192.168.1.8 0.0.0.0
+System Added : access-list 1 deny 0.0.0.0 255.255.255.255(Implicit Deny)
+
+Example: 1----access-list 1 deny 192.168.1.8 0.0.0.0
+	 2----access-list 1 permit 192.168.1.8 0.0.0.0
+Sequence 1 Priority is much in Comparioson Of 2
+Overrite Not Possible Both Lines Added in System
+First Sequece Line Only Execute not Second Line.
+Combinations : 0.0.0.0 255.255.255.255 = any
+Only for single IP address
+192.168.1.8 0.0.0.0 = host 192.168.1.8 Both is Similar
+A(config)#access-list 5 permit any
+-------------------------------
+Global Mode - access-list
+Interface - access-group
+line vty or aux- access-class
+--------------------------------
+All Defines Range
+Direction : in or out
+A(config)#int s0/0/0
+A(config)#ip access-group 5 out
+If echo not going to host then Destination host unreachable
+If echo going to host then reply not come then request time out
+A(config)#show access-lists
+---------------------------------------
+ACL BREIFING->
+Standard Or Extended
+Standard Source IP Address Based 
+Extended Source IP Based and Destination IP Based Or Destination Protocol
+In Number Standard(1-99), Extended(100-199)
+System Self Understand in Number Prospectus
+ACL Applying Line, Interfaces, Processes
+Direction Also Mattered Either Inbound or OutBound
+Wrong Direction cause to Wrong ACL
+One Interface One Line and One Process Multiple ACL is Possible
+One Interface One Direction One time One ACL Only Possible Not two ACL
+One Interface Multiple ACL is Possible in Inbound and OutBound If Direction Mentioned Maximum two If Inbound and Outbound Available
+One ACL and Multiple Interface is Definitely Possible
+One ACL Multiple Direction is Possible Either Process OR Line 
+------------------------------------------------------------------------------------
+Privilage Mode : A# 
+A#sh access-lists
+Global Mode :conf t A(config)#
+A(config)#!Name Based ACL -> nacl
+A(config)#ip access-list ?
+A(config)#ip access-list standard Shivam
+A(config-std-nacl)#deny 192.168.1.8 0.0.0.0
+OR
+A(config-std-nacl)#deny host 192.168.1.8
+A(config-std-nacl)#permit any
+A(config-std-nacl)#int FastEthernet0/0
+A(config-if)#ip access-group Shivam in
+A#show access-lists
+----------------------------
+PC0->ping->1.1.1.1
+ping ->192.168.1.1
+-------------------------------------------------
+Extended ACL->MULTIPLE ID
+_________________________________________________________
+A(config)#no ip access-list stand Shivam
+A(config)#no access-list 1
+A#sh run
+
+-----------------------
+B>en
+B#sh run
+PC0->telnet 1.1.1.2
+--------------------
+How to Configure Number Extended ACL
+A#(config)#access-list 100 deny tcp 192.168.1.8 0.0.0.0 1.1.1.2 0.0.0.0 eq telnet OR 23
+#Source IP Wildcard IP Wildcard 
+A#(config)#access-list 100 deny host 192.168.1.8 host 192.168.2.6 eq 80 OR 443
+A#(config)#access-list 100 permit ip any any
+---------------------------------------------------------------
+#How to configure name based extended ACL
+A#(config)#ip access-list extended Kashif
+A#(config-ext-nacl)#access-list 100 deny tcp 192.168.1.8 0.0.0.0 1.1.1.2 0.0.0.0 eq telnet OR 23
+A#(config-ext-nacl)#access-list 100 deny host 192.168.1.8 host 192.168.2.6 eq 80
+A#(config-ext-nacl)#permit ip any any
+A#(config-ext-nacl)#end
+A#show access-lists
+A#conf t
+A(config)#
+A(config)#int a0/0/0
+A(config-if)#ip access-group 100/Kashif out
+A# show access-lists
+----------------------------------------------------------------
+PC0-> 192.168.2.6 12 Attemps (default)
+PC0-> telnet 1.1.1.2 12 Attemps (default)
+PC0-> telnet 192.168.2.1 ...open
+PC1-> 192.168.2.6 12 Attemps (default)
+A# sh run
+----------------------------------------

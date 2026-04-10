@@ -1,0 +1,9 @@
+YAML = YAML a int markup language
++ Data Format used to Exchange
++ Similar to XML & JSON
++ YAML , you can store only data, and not commands.
++ Data Deserialization :
++ Data Serialization
++ YAML is Case Sensitive
++ Indentation is Important
+Examples :

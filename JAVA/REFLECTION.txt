@@ -1,0 +1,22 @@
+-To facilate to analysis On Runtime
+-To Run runtime is called Reflection.
+-JVM is a Part of reflection.
+-Private Method moved via reflection api.
+-single variable Overriding via reflection.
+-User also see data of constructor, method via runtime reflection api.
+-javap is tool of Reflection.
+-Facilate to create new Dcompiler.
+-Mainly use Backend.
+-class duplicate copy is known as class class form.
+-class class form of a part of reflection api
+-When ever class loaded in memory and giving outcome of reflected copy is known as class object.
+-staticly dynamic and direct to obtain class class object
+-Every class is the instance of class class.
+-Static and dynamic loading in JVM Memory
+-The Reflected copy of any classes nothing but a class class object. #Static Pattern
+-Method,Field,Constructor 
+
+
+
+
+ 
