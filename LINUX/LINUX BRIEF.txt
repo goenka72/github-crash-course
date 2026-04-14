@@ -1017,6 +1017,361 @@ echo $USER
 su - Alex
 /tmp/print_username.sh 
 
+There are two environment variable types in the bash shell:
+* Global Variables
+* Local Variables
+
+Local Variable
+--------------
+echo $MYVAR
+MYVAR=hello
+echo $MYVAR
+MYVAR=hi
+echo $MYVAR
+MYVAR=hello world
+MYVAR="hello world"
+echo $MYVAR
+env | grep MYVAR
+echo $MYVAR
+#Open New Terminal type
+echo $MYVAR
+#No Value found in case of Local Variable
+
+unset MYVAR
+echo $MYVAR
+export MYVAR="hello world"
+env | grep MYVAR
+
+#Open New terminal finding values
+printenv MYVAR
+
+How to create local user-defined variables that are visible within your shell process
+* MY_VAR=Hello
+* echo $MY_VAR
+
+How to Set env variable permanent for a user
+* Edit ~/.profile (ubuntu)
+* Edit ~/.bash_profile (centos)
+
+	And Set Variables
+        -----------------
+* export MYVAR=VALUE
+* source ~/.profile (to apply immediately)
+
+echo $NEWVAR
+ls -lt ~/.bash_profile
+vi ~/.bash_profile
+#Edit inside User Specific data
+export NEWVAR=LINUX
+:wq
+cat ~/.bash_profile
+echo $NEWVAR
+
+#Open new Terminal
+ssh shivam@xxxxx
+echo $NEWVAR
+
+#Previous shell
+source ~/.bash_profile
+echo $NEWVAR
+env | grep NEWVAR
+su - Alex
+echo $NEWVAR
+exit
+echo $NEWVAR
+
+#Open New tab
+echo $NEWVAR
+ls -lt ~/.bashrc
+vi ~/.bashrc
+#Edit Last
+export NEWVAR=LINUX
+:wq
+source ~/.bashrc
+
+#Open New tab
+echo $NEWVAR
+
+Set Env Permanent for all users
+-------------------------------
+* Edit/etc/profile/
+	And Set Variables
+        -----------------
+* export MYVAR=VALUE
+* source /etc/profile/
+
+echo $GVAR
+sudo vi /etc/profile
+#Edit last
+#Global variables
+export GVAR=GLOBALVALUE
+:wq
+echo $GVAR
+source /etc/profile
+echo $GVAR
+su - Alex
+echo $GVAR
+
+Topic 23:
+---------
+* Alias Temporary Logged In When Server is Open
+tar -czvf backup.tar.gz /dir1/dir2/logs #Manual Method
+
+Short-cut Method
+#backup
+
+What is Alias?
+* A custom shortcut that represents
+- A longer command or
+- Series of commands
+
+syntax:-
+alias short_name="your command"
+ex: alias l="ls"
+
+ls
+l #l not found
+alias l="ls -ltr"
+alias list="ls -ltr"
+list
+alias -p #To view list
+alias ll="ls -l"
+ll
+
+* Customizing commands
+* Shortening Lengthy Commands
+* Navigating Directories
+* Personalizing Commands
+
+tar -czvf backup.tar.gz /dir1/dir2/logs #Manual Method
+
+alias backup="tar -cvzf"
+backup backup2.tar.gz java/
+ls
+
+cd tutorials/scripts/
+pwd
+alias myscript="cd /home/shivam/tutorials/scripts"
+cd
+pwd
+myscript
+pwd
+
+ls
+rm backup1.tar.gz
+rm -i backup2.tar.gz
+n
+ls
+alias rm="rm -i"
+rm backup2.tar.gz
+ls -la #To view hidden file
+vi .bashrc
+# USER specific aliases and fuctions
+alias l="ls -ltr"
+:wq
+source .bashrc #To Permanent make alias 
+l
+
+less /etc/bashrc
+vi /etc/bashrc #To add alias Globally
+
+Benifits to Using Alias
+-----------------------
+* Saves time and efforts
+* Increase Productivity
+* Reduce Risk Of Errors
+* Improved Readability
+
+Topic 24: About Linux File System
+---------
+OS Store and manage data on disk or partitions using a structure called FileSystem
+
+FileSystem includes files, directories and its related permissions.
+
+cd /
+Docker             boot  home  lib.usr-is-merged  media  proc  sbin                srv  usr
+bin                dev   init  lib64              mnt    root  sbin.usr-is-merged  sys  var
+bin.usr-is-merged  etc   lib   lost+found         opt    run   snap                tmp
+
+Typesof File System
+-------------------
+* ext3
+* ext4
+* XFS [Ubuntu, Debian,Fedora, CentOS, RedHat]
+* BtrFS (B-tree FS)
+	[openSUSE and SUSE Linux Enterprise Server]
+* FAT
+How to check your linux File System?
+* lsblk -f
+* df -Th
+* cat /etc/fstab
+
+df -Th
+#Main is ext4 in Ubuntu
+
+XFS vs EXT4
+* XFS-> Optimized for large files and volumes, offering supeior
+  Performance and Scalability.
+* EXT4-> Performs well across various file sizes but less efficient with
+  extremely large files.
+For High-throughput and extensive parallel processing capabilities, XFS is typically more effective than ext4
+
+What is inode ?
+An Inode in Linux is a data structure that stores metadata about a file or directory.
+
+The filesystem uses the inode number to locate the inode, whch than contains pointers to the data blocks
+where the actual file data is stored.
+
+ls 
+ls -l
+ls -li
+cat file_1
+
+File System Directory ->
+---------------------
+/ (root) Directory ->The Linux filesystem starts at the root directory, denoted by a
+single slash (/), from which all other files and directories branch out.
+
+* /bin: Contains essential user binaries (executables), such as common commands like ls,cp, etc.
+* /etc: Holds System Configuration files.
+* /home: Contains the Personal directories of all users.
+* /root: The Home directory for the root user (Administrator).
+* /var: Where variable data such as logs and Databases are stored.
+* /tmp: Temporary files created by system and users.
+* /mnt: Similar to /media, this is a traditional mount point where system
+  Administrators can mount temporary filesystems while using or
+  configuring them.
+* /opt: Intended for the installation of add-on application software packages. Large Software Packages that are not part of the default installation can
+  be placed here to avoid cluttering the system directories.
+* /proc: A Virtual and Dynamic as it only exists in Memory. It does not 
+  use disk space. It contains information about system resources, hardware,and running
+  Processes.It's a pseudo-filesystem that provides an interface to kernel data structures.
+* /run: A temporary filesystem that stores transient state files, like
+  process IDs or lock files, since it is cleared and recreated at every boot.
+* /sbin: Contains binary (executable) files are mostly needed by the system Administrator. These Include System Management Commands like fdisk,shutdown,ip,etc.
+* /srv: Contains data which servers hosted on the system may need,such as web pages served by a WebServer.
+* /sys: Similar to /poc, This is another virtual filesystem that provides an Interface to
+  the Kernel. It Contains Information and settings about the system's devices,drivers,and some kernel features.
+* /usr: Considered the secondary heirarchy becauseit contains all user applications and a variety of other things for day-to-day operations, including
+  libraries, documentation, and much more.Subdirectories include /usr/bin, /usr/sbin, and /usr/share, among others.
+* /boot: Holds files needed for system boot-up,including the linux
+  Kernel, an initial RAM disk image,Bootloader configuration (like GRUB).
+* /dev: This Directory contains device files which represent and provide
+  access to hardware devices such as hard drives, sound devices etc.
+* /lib, /lib64: These Directories contain essential shares libraries and kernel modules that are needed to boot the system and run the commands
+  in the root filesystem. The /lib64 directory exists on systems that support 64-bit applications.
+* /media: This is the mount point for removable media such as USB
+  drives, CD-ROMs, etc. When these devices are mounted, typically, 
+  directories corresponding to their mount points are created within
+  /media.
+
+
+
+
+
+
+/bin: Binary Execcutable Files
+cd bin
+ls
+ls | grep cd
+
+/etc:Configuration files
+less /etc/passwd
+less /etc/resolv.conf
+
+/home:Created Users
+cd /home/
+ls
+
+/root: Super User All Access Of Home users
+ls
+cd /
+ls
+
+/var: Logs and Troubleshoot Data
+ls
+cd /var/
+ls
+cd log
+less messages
+
+/dev:
+df -h
+
+/lib,lib64:Shared Libraries and Kernel Modules
+
+/media:USB,CD-ROM Media folder recognized.
+
+/proc: 
+cat proc/cpuinfo
+cat proc/meminfo
+
+:/sbin:
+ls
+ls sbin/ | grep fdisk
+ls bin/ | grep fdisk
+
+/sys:
+cat /sys/class/block/sda
+cat /sys/class/block/sda/size
+
+/usr:
+cd usr/
+
+Topic 25:
+---------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
