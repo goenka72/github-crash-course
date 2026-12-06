@@ -1,0 +1,37 @@
+Single Doccument
+{
+ "maker":"Tata".
+ "model":"Nexon",
+ "transmission":"Automatic",
+ "engine":{
+   "type":"Turbocharged",  
+   "cc":1199,
+   "torque":"170 Nm"
+},
+"features":[
+  "Touchscreen",
+  "Reverse Camera",
+  "Bluetooth Connectivity"
+],
+"sunroof":false,
+"airbags":2
+}
+
+Many Documents
+---------------
+[
+{
+"maker":"Hyundai",
+"model":"Creta",
+"engine":{
+"type":"Naturally Aspirated",
+"cc":1963,
+},
+"fuel_type":"Diesel"
+},
+{
+"maker":"Hyundai",
+"model":"Creta",
+"fuel_type":"Petrol"
+}
+]

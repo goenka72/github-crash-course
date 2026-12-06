@@ -1,0 +1,236 @@
+ServletWrappers
+===============
+
+=> A Wrapper is layer around existing item... So we can existing item facilities and Wrapper facilities through Wrapper
+
+- Watch Figure
+
+=> ServletWrappers are given to develop Custom obj and custom response obj as wrappers
+on the ServletContainer created request, response objects.
+
+=> We can use request object and custom response object to customize the functionalities of certain
+methods..and using logics for other methods.
+
+Need Of Customer Request Object
+===============================
+email id : sh@gmail.com
+
+=> If write @gmail.com in the mail id it should take it as it is 
+If we do not write it should @gmail.com automatically
+
+email Id : nit @gmail.com
+
+=> It takes email id by appearing @gmail.com (overall it is nit @gmail.com)
+=> The ready made req.getParameter(-) does not have the capability.. So we need to develop custom logic for
+req.getParameter(-)method internally using already available logic.
+
+- Watch Figure
+
+Need of CustomResponse Object
+============================
+=> If we want to add signature(additional content) to every response.. we need to write
+our choice logics for res.getWritter() method where we create our choice stream object writting
+out choice destination, So that we can take that written content to modify it or to add signature 
+content at end 
+
+- Watch Figure
+
+=> After creating these custom request and custom response objects to by using container created
+request, response objects to pass to servlet component we need to take support of Filter by calling
+chain.doFilter(-,-)with custom req, custom response objects
+
+
+- Watch Figure
+
+=> Developing Custom Request and CustomResponse classes becomes easy if we making them extending
+Request, Response Wrapper classes because they come with container created req,res objects..So whatever
+methods we not redefining they will executed directly on container created req,res object.
+
+
+problem 1:
+==========
+  public class CustomRequest implements HttpServletRequest{
+    //Need to Implements all the Methods
+   --
+   -- 
+   -- 
+   --
+   --
+}
+
+public class CustomResponse implements HttpServletResponse{
+    //Need to Implements all the Methods
+   --
+   -- 
+   -- 
+   --
+   --
+}
+
+Different Ready made Wrapper classes
+====================================
+=> Contains Defination for all methods Internally calling same on container created 
+req, res objects
+- ServletRequestWrapper
+- ServletResponseWrapper
+- HttpServletRequestWrapper
+- HttpServletResponseWrapper
+
+Solve
+=====
+public class CustomRequest extends HttpServletRequestWrapper{
+
+--
+-- //Override only those in which u r interested 
+}
+
+public class CustomReaponse extends HttpServletResponseWrapper{
+
+--
+-- //Override only those in which u r interested 
+}
+
+login.html
+==========
+<h1 style="color:redtext-align:center">Login Page</h1>
+<form action="loginurl" method="POST">
+	<table align="center" bgcolor="cyan">
+          <tr>
+          <td> email Id::</td>
+          <td> <input type="text" name="uname">@gmail.com</td>
+        </tr>
+        <tr>
+           <td> password::</td>
+             <td> <input type="text" name="uname"></td>
+         </tr>
+         <tr>
+           <td> <input type="submit" name="login"> </td>
+           <td> <input type="reset" name="cancel"> </td>
+           </tr>
+        </table>
+</form>
+-----------------------------------
+- com.ss.servlet
+- LoginServlet
+@WebSevlet("/loginurl")
+public class LoginServlet extends HttpServlet{
+
+@Override
+protected void doGet(HttpServletRequest req, HttpServletResponse resp)throws ServletException, IOException{
+ System.out.println("LoginServletdoGet(-,-)");
+ //
+ PrintWriter pw=rs.getWriter();
+ res.setContentType("text/html");
+ String mail=req.getParameter("email");
+ String pwd=req.getParameter("pwd");
+ Sysytem.out.println(mail+"  "+pwd);
+ if(mail.equalsIgnoreCase("raja@gmail.com")&& pwd.equalsIgnoreCase("rani")){
+ pw.println();
+}
+else {
+pw.println("<h1 style='color:green;text-align:center'>Invalid credentials </h1>");
+}
+// add home hyperlink
+pw.println("<br><a href='login.html'>home</a>");
+//close stream
+pw.close();
+}
+
+@Override
+protected void doPost(HttpServletRequest req, HttpServletResponse resp)throws ServletException, IOException{
+ //
+ System.out.println("LoginServlet.doPost(-,-)")
+  doPost(req,resp);
+}
+---------------------------
+- com.ss.wrapper
+- CustomRequest
+public class CustomRequest extends HttpRequestWrapper{
+ private HttpServletRequest request;
+ public CustomRequest(HttpServletRequest request){
+  super(request);
+  System.out.println("ConstructorRequest.1-param constructor");
+  this.request=request;
+ }
+@Override
+ public String getParameter(String name){
+ String paramVal=request.getParameter(name);
+ if(name.equals("emails")){
+    if(!paramValue.endsWith("@gmail.com"))
+       paramVal=paramVal+"@gmail.com";
+  }
+return paramVal;
+}
+}
+-----------------------
+- com.ss.filter
+- LoginFilter
+
+@WebFilter("/loginurl")
+public class LoginFilter extends HttpFilter
+{
+@Override
+protected void doFilter(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)throws ServletException, IOException{
+System.out.println(LoginServlet.doGet(-,-)");
+System.out.println("req obj type::" +req.getClass()+"" res.getClass());
+PrintWriter pw=res.getWriter();
+res.setContentType("text/html");
+String mail=req.getParameter("email");
+String pwd=req.getParameter("pwd");
+CustomRequest creq=new CustomRequest(req);
+chain.doFilter(creq,res); //calls next filter or destination component
+//collect content from custom response object
+String output=cres.toString();
+//Modify the content
+output=output+"<br><b>Naresh IT</b>";
+//get PrintWriter pointing to container created response object
+PrintWriter pw=res.getWriter();
+pw.println(output); //writes container created response object --> container --> server --> browser window
+
+//close stream
+pw.close();
+}
+}
+-------------------------------------------------------------------
+- com.ss.wrapper
+- CustomResponse
+public class CustomResponse extends HttpServletResponseWrapper{
+ private HttpServletResponse response;
+ private CharArrayWriter writer;
+ public CustomResponse(HttpServletResponse response){
+ super(response);
+ System.out.println("CustomResponse:: 1-param constructor");
+ this.response=response;
+ writer=new CharArrayWritter(); //Internally Create Buffer and takes it Destination
+}
+@Override
+public PrintWriter()throws IOException{
+ PrintWriter pw=new PrintWriter(writer); //Here indirectly PrintWriter stream is taking buffer as detination
+ return pw;
+
+}
+@Override
+public String toString(){
+  return writer.toString();
+
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

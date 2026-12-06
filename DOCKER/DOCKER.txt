@@ -231,9 +231,9 @@ docker pull shivam/project1
 docker images
 docker rm $(docker ps -a -q)
 docker rmi -f $(docker images -q)
+docker pull redhat/ubi9-init:latest-source
 
-
-
+cb5af63163884446853a9aac51eea518
 
 
 

@@ -1,0 +1,1859 @@
+-> What is System?
+
+System is a group of elements or components which work
+together to accomplisha common task.
+
+-> What is System Analysis & Design?
+
+In Very simple words, system analysis and design is
+a study in which we learn how to analyze an existing
+system and create a better one.
+
+-> Why we need it?
+ 
+Creating a new one
+Updating the existing one
+
+-> System Analysis & Design
+ - System Analysis
+ - System Design
+
+SYSTEM ANALYSIS
+---------------
+System analysis is a process of studying and observing a system
+to know how it works and to identify its goal and purposes.
+
+System analysis is conducted for the purpose of studying a 
+System or its parts in order to identity its objectives.
+
+It specifies "what the system should do"
+
+SYSTEM DESIGN
+-------------
+It is a process of planning a new or replacing an existing system.
+
+It is done by defining its components or modules to satisfy the specific requirements.
+
+It focuses "how to accomplish the objective of the system".
+
+PROPERTIES / CHARACTERSTICS OF A SYSTEM
+---------------------------------------
+-> A System must have following properties / characterstics:
+ - Organization
+ - Integration
+ - Interaction
+ - Interdependence
+ - Central Objective
+
+Organization
+------------
+It Implies Structure and Order
+
+Elements should be well arranged in order to achieve predetermined Objective.
+
+Integration
+------------
+It Implies how components of a system and tied together.
+
+The Parts of the system must work together within the system even though each part performs a unique function.
+
+Interaction
+-----------
+It Implies manner in which the components operate with each other.
+
+Interdependence
+---------------
+It Implies how components of a system depend on one another.
+
+The components must be well linked and they must coordinate with each other for proper functioning
+
+Interdependence is important because the output of one subsystem
+may be required by other subsystem as input.
+
+Central Objective
+-----------------
+The objective of the system must be central
+
+It means, the user must know the main objective of the system in the early phase successful design and conversion.
+
+ELEMENTS OF A SYSTEM
+--------------------
+There are 6 elements in a System
+ - Inputs and Outputs
+ - Processor
+ - Control
+ - Feedback
+ - Boundaries & Interface
+ - Environment
+
+Inputs and Outputs
+------------------
+The Information that enters in a system is treated as Input
+
+Output is the outcome of input after processing
+
+The main aim of a system is to produce an output which is useful for its users.
+
+Processor
+---------
+It transforms the input into useful output.
+
+It is an Operational element.
+
+It may modify the input either totally or partially, depending on the output specification.
+
+
+Control
+-------
+This element guides the system.
+
+It is a decsion making element that controls the pattern of activities
+governing input, processing and output.
+
+Feedback
+--------
+The Output is checked with the desired output set then necessary
+steps are taken for achieving the output as per the standards.
+
+Positive feedback encourages the performance of the system.
+
+Negative feedback is Informational in nature.
+
+Boundaries & Interface
+----------------------
+The Boundaries are the limits under which the components ofa system interact with each other.
+
+Each system has boundaries that determine its sphere of influence and cntrol.
+
+The Interconnection and the interaction between the sub-system is known as the Interface.
+
+Environment
+-----------
+The things outside the boundary of the system are known as environment.
+
+It is the source of external elements that strike on the system.
+
+Change in the environment affects the working of the system.
+
+TYPES OF A SYSTEM
+------------------
+-> A System can Divided into following types:
+ - Physical or Abstract System
+ - Open or Closed System
+ - Adaptive and Non-Adaptive System
+ - Permanent or Temporary System
+
+Phsical
+-------
+ - Phsical Systems are tangible entities.
+ - It may be static or dynamic in nature.
+ - The Physical parts of the computer center are desks, and chairs that
+   facilitate Operation Of the Computer are static. A Computer is a Dynamic
+   system in which programs, data, and applications can change according to the user's needs.
+
+Abstract
+--------
+ - Abstract systems are non-physical entities or conceptual that may be
+   Formulas, representation or model of a real system.
+
+Open
+----
+ - An Open system must interact with its Environment.
+ - It recieves inputs and delivers outputs to the outside
+  of the system
+ - It must adapt to the changing demands of the users.
+
+Closed
+------
+ - A Closed system is Isolated from Environment influences
+ - A Completely closed system is rare.
+
+Adaptive
+--------
+ - Adaptive System responds to the change in the environment in a way to 
+   improve their performance and to survive.
+ - For example: human beings, animals.
+
+Non-Adaptive
+------------
+ - Non Adaptive System is the system ehich does not respond to the Environment.
+ - For example, machines.
+
+Temporary
+---------
+ - Temporary System is made for specified time and after that they are demolished.
+ - For Example: A DJ system is set up for a Program and it is dissembles after the Program.
+
+Permanent
+---------
+ - Permanent System persists for long time.
+ - For example, business policies.
+
+Natural 
+-------
+ - Natural systems are created by the nature.
+ - For exaple, Solar system, seasonal system
+
+Manufactured
+------------
+ - Manufactured System is the man-made system.
+ - For example, Rockets,dams,trains.
+
+
+-> Who is System Analyst ?
+-> Role and Responsibilities of System Analyst
+-> What System Analyst is also known as ?
+-> Qualities/Attributes of a System Analyst
+
+System Analyst
+--------------
+A systems analyst is a person who uses System Analysis and Design
+techniques to solve system/business problems.
+
+A system analyst analyzes, designs and impliments system to fullfill organizational needs.
+
+System Analyst conducts system syudy,identifies requirements & 
+determines the procedures to achieve system objectives.
+
+System Analyst designs and impliments the system to suit organizational
+requirements for effective results.
+
+System Analyst carry the responsibilities of researching problems, finding
+solutions, recommending courses of actions and coordinating with other members in order to meet specified requirements.
+
+In the IT industry, System Analyst figures out how to solve a problem by
+linking different computers and by specifying what platform, protocols, 
+software, hardware and communications medium can be used to solve a 
+problem.
+
+System Analyst is responsible for the system from its birth to death.
+
+Role And Responsibilities of System Analyst
+-------------------------------------------
+ - Research and Evaluate new technologies
+ - Identify the organizational needs
+ - Analyze costs and Benifits
+ - Add new functionality to systems
+ - System Analysis
+ - System Design
+ - System Upgradation
+ - System Implementation
+ - System Maintenance
+
+System Analyst is also a
+------------------------
+
+Change Agent
+------------
+System Analyst Evaluates the Current system and as well as researchers
+for new future updates for better System Development.
+
+Architect
+---------
+System Analyst is the architect of the system.
+
+Motivator
+---------
+System Analyst is a motivator who motivates his team to work properly
+and do their best.
+
+Monitor
+-------
+System Analyst monitors the complete system.
+
+ 
+-> Qualities/Attributes of System Analyst
+ - Knowledle of computer hardware and software
+ - Problem-solving and critical thinking
+ - Analytical skills
+ - Motivator Skill
+ - Good understanding, communication and teaching abilities.
+
+-> What is SDLC ?
+-> Pharses Of SDLC 
+
+SDLC
+----
+SDLC stands for "Softwre Development Life Cycle".
+
+SDLC is a Collection of processes which are followed to develop a software.
+
+SDLC is a Methodology that defines some processes which are followed to develop a high-quality software.
+
+It Covers the detailed plan for building, deploying and maintaining the software.
+
+The main aim of SDLC is to define all the tasks required for developing and Maintaining Software.
+
+It is followed for a Software project within a Software developing Organization.
+
+PHASES OF SDLC
+---------------
+ - Phase 1: Requirement Analysis
+ - Phase 2: Feasibility Study
+ - Phase 3: Design
+ - Phase 4: Coding
+ - Phase 5: Testing
+ - Phase 6: Deployment
+ - Phase 7: Maintenance
+
+Phase 1: Requirement Analysis
+-----------------------------
+It is the first od SDLC in Which all the necessary information is collected from the
+Customer to develop the software as per their expectation.
+
+Some important questions like: what is the need of software, who will be the end-user, what 
+is the future scope of that software etc. are Discussed.
+
+The main aim of the phase is to collect the details of each requirement of the customer so
+that the developers will clearly understood what they are developing and how to fulfill the
+customer's requirements.
+
+
+Phase 2: Feasibility Study
+--------------------------
+It is the second phase SDLC in which an organization discusses about the cost and benifits of the Software.
+
+It is an important phase because profit from the Software plays an important role as if cost
+is very high then company may face loss.
+
+After the feasibility study, the project may be accepted, accepted with modifications or rejected.
+
+It measures how much benificial the product is for the organization.
+
+
+Phase 3: Design
+---------------
+It is third phase in which architects start working on logical designing of the Software.
+
+In this phase a SRS (System Requirement Specification) document is created which contains
+all logical details like how the software will look like, which language will be used, database
+design, modular designs etc.
+
+This phase provides a prototype of the final product.
+
+Basically, all it includes is design of everything has to be coded.
+
+
+Phase 4: Coding
+---------------
+When the designing of the Software is completed, then, a group of Developers starts Coding
+Of the Design using a Programming language.
+
+The interface of the Softwareand all its internal working according to design phase is 
+implimented in coding phase.
+
+A Number of Developers code the modules and then all modules are arranged together to
+work efficiently.
+
+It is longest phase of SDLC.
+
+
+Phase 5: Testing
+----------------
+Once the Software Development is Completed, then it is sent to the testers. The testing team
+Starts testing the functionality of the entire System.
+
+In the Phase, The Software is Checked for bugs or errors.
+
+Whenever a bug is found, then the Software is resent to the coders to fix it and then overall
+Software is re-tested.
+
+This is done to verify that the Entire application works according to the customer requirement.
+
+
+Phase 6: Deployment
+-------------------
+After overall testing of the software and after checking that is bug free, then the Software
+is re-evaulated by the Maintenance team and then it is re-deployed with a new version.
+
+
+Phase 7: Maintenance
+--------------------
+The Maintenance team look over the Software usage and user's feedbacks.
+
+Maintenance is necessary to eliminate errors in the system during its working life and to tune the Software.
+
+The Bug fixing, upgrade and enhancement of the Software is looked over by the Maintenance team.
+
+-> What is Feasibility Study ?
+-> Types of Feasibility Study ?
+-> Importance of Feasibility Study ?
+
+-> What is Feasibility Study
+
+As the name Suggests, feasibility study is a study to reveal whether a project is
+Feasible or not.
+ 
+It is conducted in order to find answers to the following questions:
+ - Do we have requires resources and technologies to build the project
+ - Do we recieve profit from the project
+
+It tells whether a project is worth the investment.
+
+After the Feasibilty study, the project may be accepted, with modifications or rejected.
+
+TYPES OF FEASIBILITY STUDY
+--------------------------
+-> There are five types of feasibility study:
+
+ - Technical Feasibility
+ - Economic Feasibility
+ - Legal Feasibility
+ - Operational Feasibility
+ - Scheduling Feasibility
+
+Technical Feasibility
+---------------------
+In technical feasibility, we check we have required resources (like hardware and software) to develop the project.
+
+This Feasibilty study also analyzes technical skills and capabilities team, existing
+technology can be used or not,maintenance and up-gradation is easy or not for chosen technology etc.
+
+Economical Feasibility
+----------------------
+
+In Economic Feasibility study, cost and benifit of thr project is Analyzed.
+
+In this feasibility study, a detail analysis is carried out to know what will be cost of the project
+Incliding hardware and Software resource required,design and Development cost and so on.
+
+It is also Analyzed whether project will be benificial for organization or not.
+
+Legal Feasibility
+-----------------
+In Legal Feasibility study we investigate whether the project is legal or not.
+
+Operational Feasibility
+-----------------------
+In operational feasibility study, we examine whether the project satisfies the requirements identified in the requirement analysis phase.
+
+Scheduling Feasibility
+----------------------
+In scheduling feasibility study, we estimate the time necessary to complete the project.
+
+We also consider the organization's capabilities and determine whether that amount of time is available or not.
+
+IMPORTANT OF FEASIBILITY STUDY
+------------------------------
+Get a clear-cut idea of whether the project is likely to be successful, before
+allocating budjet, manpower, and time.
+
+Improves project teams focus
+
+Provides valuable information for "go/no-go" decision
+
+Identifies a valid reason to undertake the project
+
+Diagonoses errors and aids in troubleshooting them
+
+Enhances the success rate by evaluating multiple parameters
+
+-> What is SRS (System Requirement Specification) ?
+
+SRS stands for "System Requirement Specification".
+
+A SRS is a detailed description of a software system to be developed with its 
+Functional and non-functional requirements.
+
+SRS document contains all logical details like how the software will look like,
+which language will be used, database design, modular designs etc.
+
+SRS is a formal report, which acts a representation of the software.
+
+A Good SRS defines the how Software System will interact with all internal
+modules, hardware, communication with other programs etc.
+
+SRS allows the customers to review whether all their requirements are fulfilled
+by the software or not.
+
+SRS serves two main purposes:
+
+- It is used to defines the need and exception of the users.
+- It serves as a contract document between customers and company.
+
+FEATURES / CHARACTERSTICS OF A GOOD SRS
+--------------------------------------
+
+Correctness
+-----------
+SRS is said to be correct if it covers all the requirements that are actually eaxpected from the system.
+
+Completeness
+------------
+SRS is complete if it includes all esential requirements of the user and a detailed representation of
+every module to be developed by the user.
+
+Consistency
+-----------
+SRS is consistent If it has no conflicts between any sets of requirements.
+
+Unambiguousness
+---------------
+Sometimes in SRS, some words have more than one meaning and this might confuse developers in 
+getting the exact references. It is advisable to check for such ambiguous words and make the meaning clear for better understanding.
+
+Ranking For importance and stability
+------------------------------------
+Typically, all requirements are not equally important. Some may be essential and some may not. There 
+Should a criterion to classify the requirements as less or more important. An identifier mark can be
+used with every requirement to indicate its rank or stability.
+
+Modifiability
+-------------
+SRS should be made as modifiable as possible and should be capable of easy accepting changes to 
+the system to some extent.
+
+Design Independence
+-------------------
+There should be an option to choose from multiple design alternatives for the final system
+
+Understandable By the Customer
+------------------------------
+The language used in SRS should be kept easy understandable.
+
+-> What is Structures Analysis ?
+-> Structured Analysis Tools ?
+-> What is Structured Design ?
+
+-> What is Structures Analysis
+
+Structured Analysis is a technique tht uses graphical diagrams to develop and portray
+System Spaecifications that are easily understood by users.
+
+Structured Analysis is a Development method that allows tha analyast to understand the system and its activities in a logical way.
+
+It is systematic approach, which uses graphical tools that analyze and refine
+the objectives of an existing system and develop a new system specification
+which can be easily understood by user.
+
+The basic goal of SA/SD is to improve quality and reduce the risk of System failure.
+
+-> Structured Analysis Tools
+
+- DFD (Data Flow Diagram)
+- Data Dictionary
+- Structured English
+- Pseudo Code
+- Decision Tree
+- Decision Table
+
+-> What is Structured Design
+
+Structured design is a concept of decomposing problem into several well-organized elements of solution.
+
+It gives betterunderstanding of how the problem is being solved.
+
+Structured design also makes it simpler for designer to concentrate on the problem more accurately.
+
+Structured design is mostly on 'Divide and Conquer' strategy,where a 
+problem is broken into several small problems and each small problem is
+individually solved until the whole problem is solved.
+
+The small pieces of problem are solved by means of solution modules.
+Structured design emphasis that these modules be well organized in order to achieve precise solution.
+
+-> DFD (DAta Flow Diagram)
+-> Basic Elements of DFD / Components of DFD
+-> TYpes of DFD
+-> Levels of DFD
+
+-> What is DFD
+
+DFD stands for "Data Flow Diagram " also known as "Bubble Chart".
+
+DFD show the flow of the data Between various Elements of a System in Graphical Form.
+
+It also Express the Requirement of the system and shows how the current system is Implemented
+
+It gives an Overview of what data a system processes, what transformations are being performed, what data are stored, what results are produced and where they flow.
+
+Its graphical nature makes it a good communication tool between user and system designer (System Analyst).
+
+DFD is easy to understand and quite effective tool for communication (Between user and System Analyst) when the required design is not clear.
+
+It requires a large number of iterations for obtaining the most accurate and complete solution.
+
+-> Basic Elements of DFD / Components of DFD
+ - Representing in Snapshot go and Open Snap
+
+-> Types Of DFD
+
+Logical DFD
+-----------
+It shows how data flows in a system.
+
+It describe what data is moved from one entity to another.
+
+It's Implementation Independent.
+
+Physical DFD
+------------
+It shows how data flow is actually implimented in the system.
+
+It Describes how data is moved from one entity to another.
+
+It shows how the current system opertes and how a system will be implemented.
+
+It's Implementation Dependent.
+
+-> Levels of DFD
+-> There are mainly 3 Levels in DFD:
+ - 0-level DFD
+ - 1-level DFD
+ - 2-level DFD
+
+0-Level DFD
+------------
+It shows the system as a single process with its relationship to external entities.
+
+It represents the entire system as a single process with input and output data indicated by incoming/outgoing arrows.
+
+It is also known as fundamental system model or context diagram.
+
+It shows as abstract view.
+
+1-Level DFD
+-----------
+In Level 1 DFD, we decompose the context level DFD (0-level DFD) into multiple components and define each component in detail.
+
+2-Level DFD
+-----------
+In level 2 DFD, we decompose the 1-level DFD into more detail and define each necessary detail about system funcioning properly.
+
+-> What is Data Dictionary
+-> Types of DAta Dictionary
+-> Advantages of DAta Dictionary
+
+
+-> What is Data Dictionary
+A Data Dictionary contains metadata i.e data about the Database.
+
+It Contains information such as what is in the Database, who is allowed to
+access it, where is the Database Physically stored etc.
+
+It plays an important role in Building a Database.
+
+-> The DAta Dictionary in General contains information about the following:
+ - Names of all tables in the Database.
+ - Names Of each Field in the tables of the Database.
+ - Constraints defined in tables.
+ - Physical information about tables like their storage location, storage method, etc.
+
+The Users of the database normally don't interact with the data Dictionary, It is 
+Only handled by the Database Administrator.
+
+A Data Dictionary is also called a Metedata Repository.
+
+-> Types of DAta Dictionary
+
+Active
+------
+It may happen that the structure of the Hardware of the Database has to be Changed, like adding new attributes or 
+Removing older ones. If those changes are updated Automatically in the data dictionary by the DBMS, then
+the Data Dictionary is an active one.
+
+It is also known as integrated Data Dictionary.
+
+Passive
+-------
+When the DBMS maintains the data dictionary separetely and it has to be updated manually, then the data dictionary is an passive one.
+
+It is also known as non-Integrated Data Dictionary.
+
+In this Case, there is a chance of mismatch with the Database Objects and the data Dictionary.
+
+It gives the well Structured and clear Information about the Database.
+
+One can analyze the Requirement, any redundancy like duplicate columns, tables etc.
+
+It is very helpful for the Administrator or any new DBA to understand the
+Database. Since it has all the Information about the Databse, DBA can easily
+able to track any chaos in the Database.
+
+Since Database is a Very Large huge, and will have lots of tables, views, constraints,
+indexes etc, it will be Difficult for anyone to remember. Data Dictionary helps
+user by providing all the details in it.
+
+It is valuable reference in any organization Because it provides Documentation.
+
+-> What is ER - Model
+-> What is ERD (Entity Relationship Diagram)
+ - Entity
+ - Attribute
+ - Relatioship
+-> Importance and uses of ERD 
+-> Entity types: Strong and Weak entity
+-> Attribute types: Simple, composite, derived etc.
+ 
+-> What is ER - Model
+ 
+ER-Model stands for "Entity Relationship Model".
+
+It is a Graphical approach for designing a Database.
+
+It is a database modeling technique that generates an abstract diagram of
+system's data and that diagram is used in designing a relational database.
+
+It was developed by Peter Chen in 1976.
+
+-> What is ERD (Entity Relationship Diagram)
+
+ERD stands for "Entity Relationship Diagram"
+
+The Diagram generated by ER-Model is known as ERD.
+
+ERD shows the relationship of different entities stored in the database.
+
+ER Diagram explains the logical structure of database.
+
+At last, an ERD is implemented as a Database.
+
+It helps us to analyze data requirements systematically to produce a well-designed database.
+
+It is considered as a best practice to complete ER modeling 
+before implementing your database.
+
+ER diagrams are based on three basic concepts: entities, attributes and relationships.
+
+-> Entity
+An Entity is a real world object or concept about which you want to store information.
+An Entity can be place, person, object or a concept etc.
+
+Example
+- Person: student,employee,patient
+- Place: building,store
+- Concept: course
+
+It is represented using rectangle shape.
+
+-> Attributes:
+An Attribute are the properties or characterstics of an entity.
+
+It describes an entity.
+
+It is represented using oval shape.
+
+-> Relationship:
+It specifies how entities are associated with each other.
+
+It is represented using diamond shape.
+
+
+-> Importance and uses of ERD 
+Database Design
+
+Database Debugging
+
+Problem in requirement gathering
+
+-> Entity types
+There are two types of Entities
+
+Strong Entity: An Entity which does not depends on any other entity to exist is called Strong Entity.
+Example: Employee
+
+Weak Entity: An Entity which depends on other entity to exist is called weak entity.
+Example: loan
+
+-> Attribute Types
+Single-value attribute
+
+Multi-value attribute
+
+Simple attribute
+
+Composite Attribute
+
+Derived Attribute
+
+Key Attribute
+
+SDLC MODELS
+-----------
+-> What is SDLC
+-> Phases of SDLC
+-> Waterfall Model
+ - Phases
+ - When to use
+ - Advantages
+ - Disadvantages
+
+-> What is SDLC
+SDLC stands for "Software Development Life Cycle".
+
+SDLC is a Methodology that defines some processes which are followed to develop a high-quality software.
+
+It is followed for a Software project within a Software developing organization.
+
+It covers the detailed plan for building, deploying and maintaining the Software.
+
+PHASES OF SDLC
+---------------
+ - Phase 1: Requirement Analysis
+ - Phase 2: Feasibility Study
+ - Phase 3: Design
+ - Phase 4: Coding
+ - Phase 5: Testing
+ - Phase 6: Deployment
+ - Phase 7: Maintenance
+
+-> SDLC Models
+Using the cocept of basic SDLC some models were created to ensure success in the process of software development.
+
+Every Developed software is different and it requires a suitable SDLC approach to be followed based on the internal and external factors.
+
+Some most important and popular SDLC Models are:
+ - Waterfall Model
+
+The Waterfall Model was the first SDLC Model to be introduced.
+
+It is besed on thebasic concept of SDLC.
+
+In watefall model, each phase must be completed before the next phase can begin and there is no overlapping in the phases.
+
+-> Waterfall Model
+The waterfall Model illustrates the software development in a linear sequential flow.
+It means that every phase in the development process begins only if the previous phase is completed.
+
+It is also known as linear-sequential life cycle model.
+
+In this SDLC model, the outcome of one phase acts as the input for the next phase sequentially.
+
+-> When to use Waterfall Model
+Requirements are very clear and fixed.
+
+No ambigous Requirements.
+
+Tools and Technology used is consistent and is not changing
+
+Resources are well prepared and are available to use.
+
+A project is short.
+
+Risk is Minimum.
+
+-> Advantages of Waterfall Model
+Simple and Easy to undrstand and use
+
+Works well for projects where requirements are well understood and fixed.
+
+Easy to Manage due and completed one at a time
+
+Phases are processed and completed one at a time.
+
+Clearly defined stages.
+
+Easy to classify and prioritize tasks.
+
+Process and results are well documented.
+
+-> Disadvantages of Waterfall Model
+Not the Best choice for complex and large projects.
+
+Not suitable for the projects where requirements are at a Moderate to high risk of changing
+
+Adjusting scope during the life cycle can end project
+
+No working software is produced until late during the life cycle.
+
+-> What is Iterative Model
+ - Its Phases
+ - When to use
+ - Advantages
+ - Disadvantages
+
+-> Iterative Model
+In the Iterative model, the softwre development is Initiated with small sets of Requirements
+and then the Software is iteratively enhanced, until the complete system is Implemented and
+ready to be deployed.
+
+In this model,Software development is not attempted to be started with a full specifiction
+of requirements.
+
+Instead, development begins by specifying just some part of the software of the software, which is then
+reviewed to identify the software for bugs and evolution.
+
+Enhancing of software is repeated and reviewed by the developers and hence results in 
+producing a new version of that software at the end of each iteration of the model.
+
+This model focuses on an initial, simplified implementation, which then progressively gains more complexity and broader features until the final system
+is completed.
+
+The basic concept behind this method is to develop a software through repeated
+cycles (iteration) and in smaller portions at a time (incremental).
+
+For rapid or Fast development iterative model has become a generally accepted 
+SDLC model over the traditional waterfall model.
+
+-> When to use Iterative Model
+Major requirement of the project are clearly defined
+
+Some features or enhancements may be added with time
+
+The project is large
+
+Resources with needed skill sets are nit available and are planned to be used
+on contract basis.
+
+High-risk features and Goals which may change in the future
+
+A new technology is being used is being learnt by the development team
+while working on the project.
+
+-> Advantages of Iterative Model
+Bugs and errors in the software can be identified early
+
+Software is produced early which facilitates customer evelution and feedback
+
+It is easily adaptable to the ever changing needs of the client
+
+The end-user can give their feedback quickly
+
+Parallel development can be planned
+
+Risks are identified and resolved during iteration
+
+Less time is spent on docummentation and more time is given for development
+
+Progress can be measured
+
+-> Disdvantages of Iterative Model
+Requirements changes, again and again , can cause budget and over time
+
+Not Suitable for smaller projects
+
+Projects completion data prediction is a problem because the software is
+changing again and again in iterations
+
+More resources may be required
+
+More Management attention is required
+
+Design can be changed again and again because of imperfect requirements
+
+-> What is Prototype Model
+-> Prototype Model
+ - Its phases
+ - When to use
+ - Advantages
+ - Disadvantages
+
+-> Prototype Model
+Prototype model is a software development model in which a prototype(i.e., an early sample
+of the final product) is built and evaluated. And then rework is done on it as per client
+requirements, until a final acceptable product is achieved.
+
+A prototype is a working model of software with some limited functionality.
+
+Aprototype does not always hold the exact logic used in the actual software application.
+
+It helps get valuabl feedback from the customers and helps software designers and
+developers to understand about what exactly is expected from the product under
+development.
+
+-> When to use Prototype Model
+When requirements are not clear
+
+Mid - Large project
+
+Client can communicate without delays
+
+-> Advantages of Prototype Model
+Client feedback is recieved quickly which speeds up the Development process
+
+Developed prototypes can be used later for any similar projects
+
+Missing fuctionalities and errors can be detected early
+
+Software designers and developers understand about what exactly is expected from the product
+
+-> Disdvantages of Prototype Model
+Prototyping may be a slower and time taking process
+
+Risky for fresh developers
+
+Poor Documentation due to changes in the requirements
+
+Regular meetings are vital to keep the project on time
+
+-> Sprial Model
+ - Its Phases
+ - When to use
+ - Advantages
+ - Disadvantages
+
+-> Spiral Model
+Spiral Model is arisk handling software development model.
+
+It is a combination of iterative nature of prototyping with the controlled and systematic
+aspects of waterfall model.
+
+There are some phases that are connected in one iteration (spiral) and the output is a small
+prototype of the large software. Then the same iteration is repeated until the entire
+software is built.
+
+-> Phases of Spiral Model
+The entire process of development is divided into four different stages which keep on
+repeating intil the entire project is completed. These stages are
+ - Determining objectives and alternate solutions.
+ - Identifyning and resolving risks.
+ - Development of product
+ - Review and Plan for the next phase
+
+The Spiral model is also called "Meta-Model" as it includes all the other SDLC Models.
+
+It is a risk-driven model, i.e., the overall success of a project highly depends on the risk analysis phase.
+
+-> When to use Spiral Model
+This model is best used for large projects which involve continous enhancements.
+
+It is used where the requirements are of developing a full-fledged, large, complex system
+with a lot of features and facilities from scratch.
+
+It may used when experimenting on technology, trying out new skills, or where the user is
+not able to offer requirements clearly.
+
+-> Advantages of Spiral Model
+Bulky and complex system can be made easily because of the risk management factor.
+
+Changing requirements can be Accommodated.
+
+Users see the system early
+
+-> Disadvantages of Spiral Model
+Managemant is more complex
+
+End of the project may not be known early
+
+Not suitable for small or low risk projects and could be expensive for small projects
+
+The successful completion of the project is very much dependent on Risk Analysis
+
+Time estimation is very difficult
+
+-> What is nformation Gathering
+-> Information Gathering Tools/ Techniques
+ - Document Observation
+ - On-site Observation
+ - Interviewing
+ - Quetionnaires
+
+-> What is Information Gathering
+Information gathering is an and science of collecting and science of collecting information regarding the present
+system.
+
+It is done by system analyst so that so that the existing systen can be Upgraded easily without any
+errors and fulfills user requirements.
+
+It also helps the system analyst to prepare a precise SRS Documnet.
+
+-> Information Gathering Tools/ Techniques
+It is not simpler and easier for system analyst to collect information regarding the system, 
+that's why information gathering tools/techniques are used.
+
+-> These tools/techniques are:
+ - Document Observation
+ - In-site Observation
+ - Intevieviewing
+ - Questionnaires
+
+-> Document Observation
+This term is also called "Review of Records, Procedures, and Forms".
+
+Document Observation refers to seek existing records of the system which helps to
+understand the system throughly, i.e. it will describe the current system functionalities and
+capabilities.
+
+Within a short period of time, the procedure mannuals and forms describe the format and
+functions of present system.
+
+It can provide a clear understanding about the operations that are handled in the 
+Organization, identifying input for processing, and evaluating performance.
+
+-> On-site Observation
+On-site observation refers to the visit of system analyst in the organization in order to
+observe the working of the current system.
+
+In this method, Information gathering is done by noticing and observing the people, events, and objects in the Organization.
+
+It is a direct method for gathering Information.
+
+It is useful in situation when the data collected is in question or prevents clear explanation
+by end-users.
+
+-> Interviewing
+Interviewing refers to the face-to-face communication between systems analyst and users
+to gather information about the problem.
+
+The Interview can be formal or informal, as the success of an interview depends on the skill 
+of analyst as an interviewer.
+
+It is the oldest and most often used tool to gather information because it is the best source
+for gathering Qualitative Information.
+
+It can handle the complex subjects and bridges the gaps in the areas of Misunderstandings and Minimizes future problems.
+
+-> Types Of Interview:
+ - un-structured Interview:
+   In this type of Interview,Question-answer session are conducted to acquire 
+   basic information of the system.
+
+ - Structured Interview:
+   This type of Interview has standard questions which user needs to respond in
+   either close (objective) or open (descriptive) format.
+
+-> Quetionnaires
+Quetionnaires refers to the gathering of Information from a large audience in the form of survey.
+
+This method is used to analyst to gather information about various issues of system from
+large number of people because interview is not possible when the target audience is large.
+
+It is useful in situation to know what proportion of a given group approves or disapproves
+of a particular feature of the proposed system.
+
+It is very effective in surveying interests, attitudes, feelings, and beliefs of users.
+
+-> Types of Quetionnaires:
+ - Open-ended:
+   Quetionnaires that allow the target audience to voice their feeling and emotions freely
+   are called open-ended Quetionnaires. These Questions are not based upon pre-determined
+  
+ - Close-ended:
+   Quetionnaires that have multiple options as answer and allow respondents to select a single option from among are called close-ended Quetionnaires.
+ 
+-> Cost-Benifits Analysis
+-> How to perform Cost-Benifit Analysis
+
+-> Cost-Benifits Analysis
+It is a part of economical feasibility study.
+
+It is an analysis for estimating cost in the development of a part of a project and the possible profit to be derived from it.
+
+It works on a simple rule, i.e., Identifying the benifits from the proposal and associated costs,
+and subtracting the costs from benifits.
+
+It helps us to assign value to a proposal, calculate the future cash flow and measure the financial wothiness of it.
+
+-> How to perform Cost-Benifit Analysis
+Indentify cocts and Benifits from the system
+
+Assign Values to the costs and Benifits
+
+Determine the total cash flow
+
+Determine the project's Economic value
+ - Return On Investment (ROI)
+ - Break-Even Point (BEP)
+ - Net Present Value (NPV)
+
+-> Decision Tree
+ - Examples
+-> Decision Table
+ - Components of decision table
+ - Examples
+
+-> Decision Tree
+Decision Tree is a graph which users a branching method in order to display all the possible
+outcomes of any decision.
+
+It helps in processing logic involved in decision making and corresponding actions taken.
+
+It is a diagram that shows conditions and their alternative actions within horizontal tree framework.
+
+It helps alalyst to consider the sequence of decision and identifies the accurate decision that must be made.
+
+Decision Table is just a tabular representation of all conditions and actions.
+
+It is used for describing the complax problem in a preciese manner which is easily understandable.
+
+We can derive decision table decision tree.
+
+It helps testers to search the effects of combinatons of different inputs and other software
+states that must correctly implement business rules.
+
+-> Components of Decision Table:
+ - Condition stub: It is the upper left quadrant which lists all the condition to be checked.
+ - Action Stub: It is the lower left Quadrant which lists all the action to be carried out to meet such condition.
+ - Condition Entry: It is the upper right quadrant which provides answers to questions askey in 
+   condition stub quadrant.
+ - Action Entry: It is the lower right quadrant which provides thw approximate action resulting from the
+   answers to the conditions in the condition entry quadrant.s
+
+
+-> Software Testing
+-> Need of Software testing
+-> Importance of software testing
+
+-> Software Testing
+Software testing is a method to check whether the actual software product fulfils the expecte requiremants and to ensure that software product is defect free.
+
+It involves execution of software components using manual or automated tools to evaluate
+whether it is bug free or not.
+
+The Primary Purpose Of Software testing is to identify errors, gaps or missing requirements
+in comparison to actual requirements.
+
+The testing team executes the software with an intention of finding error in it and a 
+successful test is one that finds errors.
+
+-> Need of Software testing
+Find bugs or errors in the developed software.
+
+Resolve bugs before delivery of software.
+
+Save your money for the long term as if bugs are caught in the earlier stage of software
+testing then it costs less to fix.
+
+Security and Satisfication after deployment.
+
+-> Types Of Software Testing
+ - White Box Testing
+ - Black Box Testing
+ - Grey Box Testing
+
+-> White Box Testing
+It is a software testing technique in which internal structure, design and coding of software are tested.
+
+It is done to verify the flow of input-output in the software and to improve design, usability
+and security.
+
+In this testing, programming skills are required to design test cases.
+
+In white box testing, code is visible to testers so it is also
+called clear box testing, open testing, transparent box
+testing, and glass box testing.
+
+-> If focuses on checking of predefined inputs against expected and desired outputs.
+
+-> In white box testing various tests are performed, like:
+ - Path testing
+ - Loop testing
+ - Condition testing
+ - Memory consumption testing
+ - Performance Testing
+
+-> Black Box Testing
+It is a software testing technique in which the functionalities of software are tested without
+having knowledge of internal code structure, implementation details and internal paths.
+
+It is entirely based on software requirements and specifications and mainly focuses on 
+input and output of software.
+
+For Example, we use an Operating System, a website, or our own custom application and we
+can perform black box testing by just focusing on the inputs  and outputs without knowing
+the internal code / implementation.
+
+It is also known as behavioral testing or specification based testing.
+
+-> Grey Box Testing
+It is combination of black box and white box testing.
+
+In this technique, the tester tests the software with partial knowledge of the internal
+working structure.
+
+This type of testing is minly used in web-based applications as if any error is caught by
+the tester, then it is resolved in real-time.
+
+It helps to test both presentation layer and as well as internal
+coding structure of a software.
+
+-> Types of software testing
+ - Functional Testing
+   - Unit Testing
+   - Integration Testing
+   - System Testing
+   - Regression Testing
+   - User acceptance Testing
+ - Non-Functional Testing
+   - Performance testing: load, stress, scalability etc.
+   - Usability Testing
+   - Compatibility Testing
+
+-> Functional Testing
+It is a type of black box testing in which the testers identify what an application is
+supposed to do and runs a series of tests to make sure that the software performs as expected.
+
+The tester will check all the components systematically against requirement specifications.
+It involves testing of user interface, APIs, Database, Security, Client/Server communication etc.
+
+The testing can be done either manually or using automation.
+
+Functional testing is executed before non-functional testing.
+
+Functional testing Basically involves (Levels of functional testing):
+ - Unit testing
+ - Integration testing
+ - System Testing
+ - Regression Testing
+ - User Acceptance Testing
+
+-> Unit Testing
+ - In this testing, the tester tests every individual unit or module of the software.
+ - It is carried out during the coding phase of software development.
+ - It is typically done by the Developer.
+ - It is done to ensure each module is working correctly.
+
+-> Integration Testing
+ - It is the second level of functional testing is done after the unit testing.
+ - During the Development of the Software, two or more modules are Integrated with each
+   other to work together as a group. So, In integration testing we test this group of modules as a whole.
+
+ - It is done to test the data flow Between Dependent Modules
+   or Interaction Between two features / Modules.
+ 
+-> System Testing
+ - It is the third level of functional testing and is done after Integration testing.
+ - In system testing, the tester validates the complete and fully integrated software product.
+ - The Purpose of a system test is to evaluate the end-to-end system specifications.
+
+-> Regression Testing
+ - Whenever any change in software is made, it may be possible that other areas within the software have been 
+   affected by this change.
+ - In Regression testing the tester verifies that a fixed bug has not adversely affected the existing features of software.
+
+-> User Acceptance Testing
+ - It is the last level of functional testing.
+ - It verifies whether the software is fulfilling the initial goals according to the requirements.
+ - It performed by the end user or the client to verify / accept the software before the deployment of software for producion.
+
+-> Non-Functional Testing
+In this testing , the tester tests the software for non-functional apsects like security,
+
+It is performed to optimize the software for client / users before production.
+
+It helps to improve the product behavior and technology used.
+
+-> Performance Testing
+Performance testing refers to look out performance symptoms and issues of the software
+like slow response, long load time, easy overloading, poor scalability, high CPU and disk
+usage etc.
+
+We also test the software with work load in order to measure performance as the work load Increases.
+
+-> Usability Testing
+Usability Testing is also as User Experience TEsting and is a Method to measure how
+easy and user-friendly a software is.
+
+A few number of target users use the software to expose usability defects.
+
+It mainly focuses on user's ease of using the software, flexibility of software and ability of
+software to meet its objective.
+
+-> Compatibility Testing
+In Compatibility Testing, we check the functinality of software on different Hardware
+Platforms, Networks, and Browsers to find out whether it is working as expected or not.
+
+The software must be adaptive for all kind of the users irrespective of what device they use,
+that is what we test in compatibility testing.
+
+-> Software Design
+-> Objective of Software Design
+-> Software Design Principles
+ - Problem Partitioning / Decompisiton
+ - Abstraction
+ - Modularity
+ - Top-down & Bottom Approach
+
+-> Software Design
+Software Design is the process of designing the elements of a software such as the
+architecture, modules and components, different interfaces of those components and the data that goes into it.
+
+In Software Designing we transform user requirements into some suitable form, which helps
+the programmer in software coding and Implementation.
+
+In software deign, the development is divided into
+several sub-activities, which coordinate with each other to achieve
+the main objective of software Development.
+
+-> Software Design Principles
+There are some principles for good system design:
+ - Problem partitioning / Decomposition:
+   It refers to break down a complex system into components or smaller sub-system.
+ - Abstraction: 
+   It means to describe the external behaviour of that component without
+   bothering with the Internal details that produce the behavior.
+
+ - Modularity:
+   It means the division of software into separate modules which are different addressed and are integrated later on in
+   to obtain the complete functional software.
+
+ - Top-down & Bottom-up approach:
+   The top-down approach starts with the identification of the main components
+   and then decomposing them into more details sub-components.
+   The Bottom-up approach begins with the lower details and moves towards upward to form one main component.   
+
+-> Coupling
+-> Cohesion
+
+-> Coupling
+Coupling is the degree of interdependence Between software Modules.
+
+Coupling shows the relationship between Modules.
+
+Modules that are tightly coupled are strongly dependent on each other.
+
+Modules that are loosely coupled are not dependent on each other.
+
+Uncoupled modules have no interdependence at all within them.
+
+While creating a software, you should aim for low coupling, i.e. , dependency among
+modules should be less.
+
+-> Cohesion
+Cohesion is the measure of the strength of relationship between different functionalities
+within a module.
+
+It is a measure of functional strength of a module.
+
+In cohesion, the module focuses on a single thing.
+
+-> Important Point
+A Modules having low coupling and high cohesion are said to be functionally independent.
+It means that a cohesive module performs a single function or task and has very little
+interaction with other modules of the software.
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

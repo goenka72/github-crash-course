@@ -8,6 +8,656 @@ Project began in Feb 2012
 ->Ansible Developed in Backend make Python.
 ->On Premises and Cloud Preferred
 ->Infrastructure as a Code
+-> Its a push based Mechaminism
+->Can we this tool whether your servers are in on-premises or in the cloud
+->It turns your code into infrastructure 
+->Example-> Your computing environment has
+some of the same attributes as your Application
+
+Advantages
+---------
+->Ansible is free to use by everyone
+->Ansible is very consistent and Light Weight and no Constraints
+regarding the OS or Underlying hardware are present.
+->It is Very secureue to its agentless capabilities and open ssh security features
+->Ansible does notneedany special system administrator skills to install and use it>
+->Push Mechanism
+
+Disadvantages
+-------------
+->Insufficient user Interface, through Ansible tower is GUI, but it is Still in Development stages
+->Cannot achieve full Automation by ansible.
+->New to the Market, therefore limited support and document is available.
+
+Terms Used in Ansible
+----------------------
+Ansible Server-> The Machine Where ansible is Installed and from which all tasks and playbooks will be run.
+
+Module-> Basically, A Module is a Command or set of similar commands meant to be executed on the Client-Side
+
+Task-> Atask is a Section that consists of a single procedure to be Completed
+
+Role-> A way Of Organising tasks and Related files to be later Called in a Playbook
+ 
+Fact->Information fetched from the Client system from the global
+Variables with the gather facts operation
+
+Inventory-> File Containing data about the ansible Client Servers.
+
+Play-> Execution of a Playbook
+
+Handler-> Task which is called only if a notifier is present
+
+Notifier-> Section attributed to a task which calls a handler if the Output is Changed.
+
+Playbooks-> It consist Code in YAML format, Which describes tasks to be executed
+
+Host-> Nodes, which are automated by ansible.
+
+Topic 2: Ansible Inventory Host Pattern
+--------
+
+-> Go to AWS Account -> Create EC2 Instances
+->wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+ls
+yum install epel-release-latest.7.noarch.rpm -y
+yum update -y
+# Install all Instances
+yum install git python python-level python-pip openssl ansible -y
+sudo apt install cowsay   python3-aioquic  python3-httpcore  python3-trio  python-netaddr-docs
+sshpass  python3-h2       python3-httpx     ipython3 filters  cowsay-off  python-aioquic-doc  python-pylsqpack-doc  python-sortedcontainers-doc
+-> Ansible server contains two files which one is hosts and second one is ansible.cfg first configure these two files
+-> Now to go host file from server Instance and Paste Private IP of Node1 and Node2
+vi /etc/ansible/hosts
+->Now the host file is only working after updating ansible.cfg file
+vi etc/ansible/ansible.cfg
+-> Create if not available ansible.cfg
+ansible-config init --disabled -t all > ansible.cfg
+# Uncommented  
+inventory = /etc/ansible/hosts
+sudo-user = root
+:wq!
+
+->Now Create One user,In all the three instances
+adduser ansible
+pawwsd ansible
+su - ansible
+->type this command in all instances
+visudo
+root ALL=(ALL) ALL
+ansible ALL=(ALL) NOPASSWD: ALL
+:wq!
+->type command in all three Instances
+sudo yum install httpd -y
+-> Do this command in all Instances
+vi /etc/ssh/sshd_congig
+PermitRootLogin yes
+PasswordAuthentication yes
+#PasswordAuthentication no
+:wq!
+-> Do this command in all Instances
+service sshd restart
+su-ansible
+ssh xxxxxx
+-> Do this command in Server Instance
+vi /etc/ansible/hosts
+#Ex 1:
+[demo]  #Groups
+xxxxxxxx #Copy Node 1 Private IP
+xxxxxxxx #Copy Node 2 Private IP
+:wq!
+-> Configure ansible configuration file in server Instance
+vi /etc/ansible/ansible.cfg
+#uncommented Inventory
+#sudo_user = root
+:wq!
+adduser ansible 
+passwd ansible
+#Changed Password
+#Re-type Password
+-> Configure creation of user and password for remaining Instances
+adduser ansible
+passwd ansible
+#Changed Password
+#Re-type Password
+-> Switch to ansible user in all Instances reached root and configure visudo to all Instances
+su - ansible
+exit
+visudo
+# Allow root to run any commands anywhere
+# Add 
+ansible ALL=(ALL) NOPASSWD: ALL
+:wq!
+-> Switch to ansible user to all Instances and try to install services
+su - anssible
+sudo yum install httpd
+-> Do this command in all Instances
+vi /etc/ssh/sshd_config
+PermitRootLogin yes
+PasswordAuthentication yes
+#PasswordAuthentication no
+:wq!
+service sshd restart
+su - ansible
+ssh xxx.xxx.xxx.xx
+-> try to create a file from touch command to feel own adventure       
+-> Now go to ansible server and create keys
+-> Exit root
+su - ansible
+ssh-keygen
+ls -a
+cd .ssh/
+ls
+ctrl + l
+ssh-copy-id ansible@xxx.x.xx..x #copy to node 2
+#copy to same command in node 2
+cd ..
+ssh xxx.xxx.xxx.xx #No need to password
+-> to delete ssh
+rm -rf ~/ .ssh
+
+Host Patterns
+-------------
+-> "all" pattern refers to all the machines is an inventory
+-> ansible all --list-hosts
+-> ansible <groupname> --list-hosts
+-> groupname[0] -> picks fachine of group 
+-> groupname[-1] -> pick last machine of group
+-> groupname[1,4] -> pick first two machines in the group
+
+sudo su - ansible
+ansible all --list-hosts
+ansible demo --list-hosts
+ansible demo[0] --list-hosts
+ansible demo[1] --list-hosts
+ansible demo[3] --list-hosts
+ansible demo[-1] --list-hosts
+ansible demo[0:1] --list-hosts
+
+Topic 3: Ad-hoc Commands, Modules & Playbook
+--------
+* Ad-hoc Command are Commands which 
+  can be run individually to perform
+  Quick functions.
+* These as-hoc commands are not used for Configuration
+  Management and Deployment , because the commands are of One time usage.
+* The ansible ad-hoc commands uses the /usr/bin/ansible Command
+  Line tool to automate a Single task.
+-> Go to ansible server
+ansible demo -a "ls"
+ansible all -a "ls"
+ansible all -a "touch rajputfile"
+ls
+ansible all -a "touch rajputfile"
+ansible demo -a "ls -al"
+ansible demo -a "sudo yum install httpd -y"
+which httpd
+# Go to Node 2 and type
+which httpd
+ansible demo -ba "yum remove httpd -y"
+ansible demo -a "touch shivamfile"
+
+Ansible Modules
+---------------
+-> Ansible ships with a number of modules (Called 'module library')that can be
+   executed directly on remote hosts or through playbooks
+-> Your library of modules can reside on any machine, and there are no of servers, daemons, or databases required
+
+Q-> Where ansible modules are stored?
+Ans. The default location for the Inventory file is /etc/ansible/hosts
+
+-> Ansible Modules Commands
+-> All Nodes Server Applying these below Commands
+which httpd
+ansible demo -b -m -yum -a "pkg=httpd state=present"
+ansible demo -b -m -yum -a "pkg=httpd state=present"
+ansible demo -b -m -yum -a "pkg=httpd state=latest"
+ansible demo -b -m -yum -a "pkg=httpd state=absent"
+which httpd 
+ansible demo -b -m -yum -a "pkg=httpd state=present"
+which httpd
+sudo service httpd status
+ansible demo -b -m service -a "name=httpd state=started"
+sudo service httpd status
+ansible demo -b -m user -a "name=shivam"
+su - ansible
+cat /etc/passwd
+ls
+touch copiedforserver
+ls
+ansible demo[-1] -b -m copy -a "src=copiedforserver dest=/tmp"
+ansible demo[-1] -b -m copy -a "src=copiedforserver dest=/tmp"
+ls /tmp/
+touch goenkashivam
+ansible demo -b -m copy -a "src=goenkashivam dest=/tmp" #-b denotes yum
+
+Ansible Module Setup
+--------------------
+-> Run On Server Instance
+ansible demo -m setup
+ansible demo -m setup -a "filter=*ipv4*"
+
+Topic 4: Ansible Playbook, Variables, Handler & Loops
+--------
+-> Playbook in ansible are written in YAML format
+-> It is human readable data Serialization language
+-> It is Commonly used for Configuration files.
+-> Playbook is like a file where you write codes
+   consist ofVars,tasks, handlers, files, templates and roles
+-> Each Playbook is composed of one or more 'modules' in a list
+   Module is a collection of configuration files.
+-> Playbooks are divided into many sections like-
+
+-> Target Section: Defines the host against which playbooks task to be executed.
+-> Task Section: List of all modules that we need to run in an Order.
+-> For Ansible, nearlyevery YAML files starts with a list.
+-> Each Item in the list  is a list of key-value pairs commonly called a dictionary.
+-> All YAML files have to began with "---" and end with "..."
+-> All Members of a list must begin with same indentation level starting with "-"
+     For Ex:
+            --- # A list of Fruits
+                   fruits:
+                   - Mango
+                   - Banana
+            ...
+-> A dictionary is Represented in a simple key: values
+   form
+          For Ex: 
+                  ---
+                     customer:
+                     name: Shivam
+                     job: Webserver Admin
+                  ... 
+-> Extension  for playbook files is .yml
+Note : They Should be space between : and Value
+-> Go to ansible server
+-> Now Create  One Playbook
+vi target.yml
+
+--- 
+- hosts: demo
+  user: Ansible
+  becomes: yes
+  connection: ssh
+  gather_facts: yes
+:wq!
+-> Now to create the playbook
+ansible-playbook target.yml
+
+vi task.yml
+---
+- hosts: demo
+  users: ansible
+  become: yes
+  connection: ssh
+  tasks:
+           - name: install httpd on Linux
+             action: yum name=httpd state=installed
+:wq!
+ansible-playbook task.yml
+               
+Variables:
+----------
+-> Ansible uses variables which are defined previously
+to enable more flexibility in playbooks and roles
+they can be used to loop through a set of given Values, access various Information like the 
+host name of a system and replace certain strings in templates with specific Values.
+
+->Put variable section above tasks so
+that we define it first & use it later.
+vi variable.yml
+---
+- hosts: demo
+  user: ansible
+  become: yes
+  connection: ssh
+  vars:    
+           pkgname: httpd
+           tasks:
+                   - name: install HTTPD server on centos 7
+                     action: yum name='{{pkgname}}' state=installed
+:wq!
+ansible-playbook variable.yml
+which httpd
+
+Handler
+-------
+->A handler is exactly the same as a task, but it will when called by another task
+        OR
+->Handlers are just like regular tasks in a ansible
+playbook, but only run if the
+tak contains a notify directive and also 
+indicates that it changed something
+
+DRYRUN: ansible-playbook handlers.yml --check
+------
+vi handlers.yml
+--- # MY PLAYBOOK FOR HANDLERS
+- hosts: demo
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+         - name: install HTTPD server on centos 7
+           action: yum name=httpd state=installed
+           notify: restart httpd
+  handlers:  
+           - name: restart httpd
+             action: service name=httpd state=restarted
+
+:wq!
+ansible-playbook handlers.yml --check
+sudo service httpd status
+
+LOOPS
+-----
+->Sometimes you want to repeat a task multiple
+times. In computer programming, this is called loops
+common Ansible loops include changing Ownership on
+Several files and/or directories
+with the file module, Creating multiple users with the User 
+Module, and repeating
+a polling step untill certain result is reached
+vi loops.yml
+--- # MY PLAYBOOK FOR HANDLERS
+- hosts: demo
+  user: ansible
+  become: yes
+  connection: ssh
+  tasks:
+         - name: add list of users in my nodes
+           user: name='{{item}}' state=present
+           with_items:
+                   - Shivam
+                   - Goenka
+:wq!
+ansible-playbook loops.yml
+cat /etc/passwd
+
+Topic 5: What is Conditions, Ansible vault and ansible roles
+--------
+Conditions:
+----------
+-> Whenever we have different senarios we put conditions according to the Scenario
+
+When Statement
+--------------
+Sometime you want to skip a particular command on a particular node
+
+vi conditions.yml
+---# CONDITIONAL PLAYBOOK
+- hosts: demo
+  user: ansible
+  becomes: yes
+  connection: ssh
+  tasks: 
+         - name: Install apache server for debian family
+           command: apt-get -y install apache2
+           when: ansible_os_family =="Debian"
+         - name: install apache servrr for redhat family
+           command: yum -y install httpd
+           when: ansible_os_family == "RedHat"
+:wq!
+which httpd
+sudo yum remove httpd -y 
+ansible-playbook conditions.yml
+
+VAULT:
+-----
+-> Ansible allows Keeping Sensitive data such as passwords or keys In encryted files, rather than a plaintext in your playbooks
+-> Encryption Algorithm is AES256
+
+-> Creating a new encrypted playbook
+   ansible-vault Create vault.yml # In place of vault.yml use any logical words
+-> Edit the encryption playbook
+   ansible-vault edit vault.yml
+-> To Change the password
+   ansible-vault rekey vault.yml
+-> To encrypt an existing playbook
+   ansible-vault encrypt target.yml
+-> To Decrypt an encrypted playbook
+   ansible-vault decrypt target.yml
+
+LAB:
+----
+ansible-vault create vault.yml
+password:
+Confirm Password:
+
+vi vault.yml
+---# CONDITIONAL PLAYBOOK
+- hosts: demo
+  user: ansible
+  becomes: yes
+  connection: ssh
+  tasks: 
+         - name: Install apache server for debian family
+           command: apt-get -y install apache2
+           when: ansible_os_family =="Debian"
+         - name: install apache servrr for redhat family
+           command: yum -y install httpd
+           when: ansible_os_family == "RedHat"
+:wq!
+
+ansible-playbook vault.yml
+vi vault.yml
+ansible-playbook edit vault.yml #To Open File
+Password:
+ansible-vault rekey vault.yml
+Vault password:
+New Vault password:
+Confirm New password:
+ls
+
+ansible-vault encrypt handlers.yml
+
+ansible-vault decrypt handlers.yml
+
+ROLES :
+------
+-> We Can use two techniques for reusing a set of tasks includes and roles
+-> Roles are good for Organising tasks and encapsulating data needed to accomplish those tasks
+
+Ansible Roles: Default,files, Handlers,Meta,Templates,Tasks,Vars
+-------------
+-> We can Organise playbooks into a directory structure called roles.
+->Adding more and more it difficult to maintain in a single file.
+
+Default: It stores the data about role/application default eg:-> If you want to run
+--------
+to run to port 80 or 8080 then variablesneeds to define in this path.
+
+files: It contains files need to be transfered to the remote VM (Static files)
+------
+Handlers: They are triggers or task We can segregate all the handlers required in playbook
+---------
+Meta: This directory contain files that establish roles dependencies eg- Author Name, Supported platform, Dependencies if any
+-----
+
+Tasks : It Contains all the tasks that is Normally in the playbook eg-> Installing packages and copies files etc.
+-------
+
+VARS:Variables for the role can be specified in this directory and used in your configuration files Both
+-----
+Vars and default stores variables.
+
+LAB:
+----
+sudo yum install tree -y
+tree
+mkdir -p playbook/roles/webserver/tasks
+tree
+cd playbook/
+tree
+touch roles/webserver/tasks/main.yml
+ls
+tree
+touch master.yml
+tree
+vi roles/webserver/tasks/main.yml
+---
+- name: install apache on RedHat
+  yum: pkg=httpd state=latest
+:wq!
+which httpd
+ansible-playbook roles.yml
+
+vi master.yml
+--- # MASTER PLAYBOOKS FOR WEBSERVERS
+- hosts: demo
+  user: ansible
+  become: yes
+  connection: ssh
+  roles:  
+          - webserver
+:wq!
+ansible-playbook master.yml
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+             
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

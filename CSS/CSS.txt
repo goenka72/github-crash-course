@@ -1,0 +1,840 @@
+Why Learn CSS ?
+
+- Styling the HTML tags
+- Responsive Website
+- Animation on webpage
+- 2D and 3D Transformation of HTML Elements
+- Website Development process fast.
+
+-> Software Requirement
+ - CSS Editor
+ - Browser
+
+-> HTML Editor
+ - Notepad
+ - Notepad++
+ - VS Code
+ - Sublime
+ - Dreamweaver
+ 
+-> 3 Ways to Implement CSS
+ - Inline Style
+ - Inpage Style Tag
+ - External Style Sheet
+---------------------------------------------
+Example:
+--------
+<h1 style="color:green;font-size:15px;">
+  Welcome To Yahoo Website
+</h1>
+
+Example:
+--------
+<html>
+  <head>
+       <style>
+         h1{
+           color:green; 
+           }
+  </head>
+ <body>
+    <h1>Yahoo Baba</h1>
+ </body>
+</html>
+
+Example:  Create style.css
+--------
+<head>
+   <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+-------------------------------------------------
+<span>
+Purpose Of Span tag is used to Highlight in Paragraph through background color test based 
+styling change
+-------------------------------------------------
+-> 3 Type Of Basic Selector
+ - By Tag Name
+ - Class
+ - Id
+ - Descendant Selector
+-----------------------------------------------
+-> CSS Border Properties
+
+ - Border-Width
+ - Border-Style
+ - Border-Color
+* border-width: 2px;
+* border-style: solid;
+* border-color: red;
+-> Short hand : border: 2px solid red  
+
+-> CSS Border Style
+ - Solid
+ - Dotted
+ - Dashed
+ - Double
+ - Groove
+ - Ridge
+ - Inset
+ - Outset
+ - Outset
+ - None
+
+-> CSS Border Side
+ - Border-top
+ - Border-right
+ - Border-bottom
+ - Border-left
+-----------------------------------------------
+-> CSS Outline Properties
+
+ - Outline-Width
+ - Outline-Style
+ - Outline-Color
+ - Outline-offset
+
+
+-> CSS Outline Style
+
+ - Solid
+ - Dotted
+ - Dashed
+ - Double
+ - Groove
+ - Ridge
+ - Inset
+ - Outset
+ - Outset
+ - None
+
+-> CSS Outline Shorthand
+ - Outline-width: 2px;
+ - Outline-style: solid;
+ - Outline-color: red;
+ - Outline-offset: 4px;
+-> Short Hand- Outline: 2px solid red
+-------------------------------------------
+-> CSS Padding Properties
+ - Padding-top
+ - Padding-right
+ - Padding-bottom
+ - Padding-left
+
+-> CSS Padding Shorthand
+ - Padding-top: 10px;
+ - Padding-right: 10px;
+ - Padding-bottom: 10px;
+ - Padding-left: 10px;
+
+-> All Side Padding Shorthand
+  - Padding: 10px;
+           OR
+Padding: 10px 20px 15px 25px;
+---------------------------------------------------
+-> CSS Margin Properties
+ - Margin-top
+ - Margin-right
+ - Margin-bottom
+ - Margin-left
+
+-> CSS Margin Shorthand
+ - Margin-top: 10px;
+ - Margin-right: 10px;
+ - Margin-bottom: 10px;
+ - Margin-left: 10px;
+
+-> All Side Margin Shorthand
+  - Margin: 10px;
+           OR
+Margin: 10px 20px 15px 25px;
+  
+---------------------------------------------
+-> Height and Width
+ - width: px and percentage;
+ - height: px and percentage;
+-------------------------------------------------
+-> Minimum Height & Maximum Height
+ - min-height: px;
+ - max-height: px;
+--------------------------------------------------
+-> Minimum Width & Maximum Width
+ - min-width: px and percentage;
+ - max-width: px and percentage;
+
+------------------------------------------------------
+-> Box Sizing
+ - box-sizing: bordder-box,content-box;
+ Reducing Border size and width
+-------------------------------------------------------
+> Overflow is used to show visible or hidden and hide cursor
+ - overflow: visible,scroll,hidden,auto;
+ Horizontal - overflow-x: visible,scroll,hidden,auto;
+ Vertical - overflow-y: visible,scroll,hidden,auto;
+----------------------------------------------------------
+> Border Radius
+ - border-radius: 20px 30px 50px 10px
+                  top-l top-r bo-r bo-l
+ - border-radius: %;
+------------------------------------------------------
+> Box Shadow
+ - box-shadow: 2px 2px 5px 10px orange
+             h-offset v-offset blur spread color
+
+------------------------------------------------------
+> Float uses to separate and align div and carrying space with the help of float
+
+ - float-left,right;
+----------------------------------------------------------
+> Clear properties sepating to cause of overflow data then using clear
+ - clear:left,right,both;
+-----------------------------------------------------------
+> CSS Font Properties
+ - Font-size
+ - Font-family
+ - Font-weight
+ - Font-style
+ - Font-varient
+ - Line-height
+> Font-Size Predefine Values
+ - Xx-small
+ - X-small
+ - Small
+ - Smaller
+ - Medium
+ - Large
+ - X-large
+ - Xx-large
+> Font Measunment
+ - font-size: px, %, em;
+> Font-family
+ - font-family: arial;
+ - font-family: arial, Helvetica, verdana;
+ - line-height: em,px; #Using line gap
+--------------------------------------------------------
+ * Text Formatting
+> CSS Test
+ - Test-align: left,right,center,justify;
+ - Text-align-last: right,right-side,richness,reversed,center,start,last,auto;
+ - text-transform: uppercase,lowercase,capitalize,none;
+ - text-indent: 100px; 
+ - word-spacing: 50px;
+ - letter-spacing: 10px; 
+-------------------------------------------------------------------
+> Text Decoration line
+ - Underline
+ - overline
+ - line-through
+ - none
+> Text Decoration Style
+ - Solid
+ - Dotted
+ - Dashed
+ - Double
+ - Wavy
+> text decoration shorthand
+ - text-decoration-line: underline;
+ - text-decoration-color: red;
+ - text-decoration-style:wavy;
+
+  Shorthand
+  ----------
+  text-decoration: underline red wavy;
+--------------------------------------------------------------
+> Box Sizing
+
+Properties: border-box,content-box
+---------------------------------------------------------------
+> Overflow
+
+overflow:hidden, scroll, auto, visible
+
+> 3 Type of Overflow Properties
+
+overflow, overflow-x, overflow-y, 
+
+overflow-x: hidden, scroll, auto, visible
+overflow-y: hidden, scroll, auto, visible
+
+---------------------------------------------------------------
+> Border Radius Properties
+
+* border-top-left-radius
+* border-top-right-radius
+* border-bottom-right-radius
+* border-bottom-left-radius
+
+Shorthand: border-radius: 20px 30px 50px 10px
+  top-left, top-right, bottom-right, bottom-left
+> Mozilla Supported---> --webkit-border-radius: 10px 50px;
+
+Example: border-top-left-radius: 20px
+------------------------------------------------------------------------
+> Box-Shadow
+
+box-shdow : 2px       2px    5px  10px   orange;
+           h-offset v-offset blur spread color
+
+--------------------------------------------------------
+> float
+
+float : left,right,none,inline-end,inline-start
+
+--------------------------------------------------------
+> clear ----> To Reduce Overflow Data We can use Clear
+
+clear: left, right, both
+---------------------------------------
+> Font
+
+Properties
+----------
+font-size  : Xx-small,X-small,Small,Smaller,Medium,Large,X-large,Xx-large,px,em,.em,%
+font-family :arial, Helvetica, verdana;
+Line-height: em, px;
+font-weight : bold , bolder, normal , lighter, 100-900;
+font-style: italic , oblique;
+font-varient: normal, small-caps;
+
+shorthand: font: oblique small-caps normal 1em/35px         arial,Helvetica,verdana
+                 style   varient    weight size/line-height font-family
+
+-----------------------------------------------------------------------------------------
+> css text properties
+
+text-align : left, right, center , justify(left/right equal)
+text-align-last :right,center,start,last,auto
+text-transform: uppercase,lowercase,capitalize,none
+text-indent: 50px; (first line gap)
+word-spacing: 50px;
+letter-spacing: 5px;
+
+-------------------------------------------------------------
+> CSS Text-Decoration
+
+text-decoration-line: underline, overline, line-through, none;
+text-decoration-color: red, black;
+text-decoration-style: solid , dotted, dashed, double, wavy;
+
+shorthand: text-decoration: underline red wavy;
+--------------------------------------------------------------------
+> word-wrap & word-break
+
+word-wrap:break-word,normal (default)
+
+word-break:keep-all(default),break-all
+------------------------------------------------------------------
+> Text-Shadow
+
+text-shadow: 2px 2px 5px orange;
+             h-shadow v-shadow blur-radius color;
+
+----------------------------------------------------------------
+> White space
+
+white-space: normal, nowrap, pre, pre-line, pre-wrap
+
+Example: Text format Some test   and space.....
+-----------------------------------------------------------------
+> text-overflow
+
+text-overflow: clip (default), ellipsis, string, " - ","  etc. ", " [..]  ";
+-----------------------------------------------------------------
+> Writing mode
+
+writing-mode: horizontal-tb (default) , vertical-rl, vertical-lr, sideways-rl, sideways-lr
+
+---------------------------------------------------------------------------------------------
+> column-count
+
+column-count: column-count, column-gap, column-rule, column-rule-width, column-rule-width-style, column-rule-color, column-width, column-fill, column-span, column
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+> @Font-face
+ - You can link from the Internet font which not available in windows
+
+@font-face
+{
+	font-family: openSans;
+        src: url (fonts/OpenSans-Regular-webfont.eot),
+             url (fonts/OpenSans-Regular-webfont.woff);
+}
+Website: www.fontsquirrel.com/fonts/open-sans
+ tick - woff, eot
+-----------------------------------------------------------
+> CSS-Google Fonts
+
+<link href="https://fonts.googleapis.com/css?family=Open+Sans|Oswald" rel="stylesheet">
+
+font-family: 'Oswald', sans-serif;
+----------------------------------------------------------------------
+> List Style
+ - Use these properties in ol , ul
+list-style-image:url(images/right-arrow.png);
+list-style-position: inside, outside
+list-style-type: circle, square, none, upper-alpha, lower-alpha, lower-roman, decimal
+Shorthand: list-style: none inside url(images/right-arrow.png); 
+Website: www.iconfinder.com
+---------------------------------------------------------------
+> background image, repeat, position
+
+background-image: url(imagepath); , url(one.jpg);
+background-repeat:repeat, no-repeat, repeat-x, repeat-y,space, round
+background-position: left top , left center, left bottom, right top, right center, right bottom, center top, center center, center bottom
+ px , percentage
+background-position:40% 10%, 10% 20%;
+background: url(images/flower.jpg) no-repeat right center;
+
+-------------------------------------------------------
+> background-attachment:scroll, fixed;
+
+------------------------------------------
+background-size: auto, length (px) , percentage (%), cover, contain
+
+--------------------------------------------------------------------
+> background origin
+
+background-origin: padding-box, border-box, content-box;
+
+-----------------------------------------------------------
+> background-clip
+
+background-clip: padding-box, border-box, content-box, text(experimental)
+
+--------------------------------------------------------------------------
+> background-blend-mode
+
+background-blend-mode:
+Normal, multiply, screen, overlay , darken, lighten, color-dodge, color-burn, hard-light, 
+soft-light, difference, exclusion, hue, color, saturation, luminosity
+Total (16)
+-----------------------------------------------------------------------------------------------
+> Colors Mode
+
+ - Color name 
+ - Hexadecimal (#rrggbb)
+ - Rgb rgb(255,0,0)
+ - Rgba rgba(255,0,0,0.6)
+
+> color name: Red, Green, Blue, Orange, Yellow, Pink, Magenta, Brown
+              Black, Tomato, Violet, Slateblue
+> #ff0000 (Red) , #0000ff (Blue)
+
+example- rgb(255 , 0  ,  0)
+             red green blue
+example- hsl(255,0,0)
+             hue, saturation, Lightness
+Hue: 0-360  Saturation: 0-100%  Lightness: 0-100%
+
+rgba(255,10,50,0.5);
+               Alpha
+hsla(120,50%,50%,0.5);
+                  Alpha
+
+----------------------------------------------------------------
+> css gradient Backgound
+
+background: linear gradient top to bottom, left to right, right to left, bottom to top
+background: radial gradients center, right bottom, left bottom, left top
+background: repeating linear gradient (red, yellow, green);
+background: repeating radial gradients
+background: radial gradients (circle,red 5%,yellow 15%, green 60%);
+background: repeating radial gradients (red, yellow 50px, green 100);
+
+
+-------------------------------------------------------------------
+> Opacity
+
+opacity:0.5;
+
+filter:alpha(opacity=50); 
+-----------------------------------------------------------
+> background blend mode
+
+background-blend-mode:
+
+normal, multiply, screen, overlay, darken, lighten, color-dodge
+color-burn, hard-light, soft-light, difference, exclusion, hue
+color, saturation, luminosity
+---------------------------------------------------------------
+> CSS Mix Blend
+
+mix-blend-mode:
+
+normal, multiply, screen, overlay, darken, lighten, color-dodge
+color-burn, hard-light, soft-light, difference, exclusion, hue
+color, saturation, luminosity
+--------------------------------------------------------------------
+> Display
+
+display: 
+
+None, Inline, Block, Inline-block, List-item, Flex, Grid, Inline-flex
+Table, Inline-table, Table-row, Table-cell, Table-column, Table-caption
+Table-column-group, Table-row-group, Table-header-group, Table-footer-group, Run-in, Contents
+------------------------------------------------------------------------------
+> Visibility
+ - Uses Mostly uses in ul > li
+visibility:
+
+visible, Hidden, Collapse
+
+Ex: ul{
+
+       visibility:visible;
+     }
+
+--------------------------------------------------------------------
+> Position
+
+static , Relative , Absolute , Fixed , Sticky
+
+> Necessary CSS Properties with Position : Left , Right , Top , Bottom 
+
+Ex: #test{
+          width: 150px
+          height: 150px;
+          border: 1px solid #000;
+          background: pink;
+          position: absolute;
+          top:100px;
+          left: 100px
+          
+        }
+
+
+-----------------------------------------------------------------
+> z-index Working a head of Position Properties
+
+Ex: 
+div{
+    width: 200;
+    height: 200px;
+    position:absolute
+    border: 1px solid #000;
+    font-size: 25px;
+ 
+ }
+
+box1{
+          background: green
+          top:100px;
+          left: 50px;
+          z-index:1;
+
+   }
+
+----------------------------------------------------
+CSS Media Types: 
+
+All , Print , Screen , Speech
+
+viewport Width : 1920, 1440, 1366, 1024, 700-900, 320-480 
+
+@media screen and (max-width: 900px){
+                               Break Point
+  .container{
+   width:50%
+
+}
+
+}
+
+> CSS Media Features
+
+any-hover , any-pointer, aspect-ratio, color, color-gamut, color-index,grid, height, hover
+invented-colors, light-level, max-aspect-ratio, max-color, max-color-index, max-height, max-monochrome, max-resolution, max-width
+min-aspect-ratio, min-color, min-color-index, min-height, min-monochrome, min-resolution, min-width, monochrome, orientation
+overflow-block, overflow-inline, pointer, resolution, scan, scripting, update, width
+
+> CSS Logical Operators
+
+And, Not , Only
+
+Ex: body{
+         background: white;
+         font-family: arial; 
+         font-size: 100px;
+      
+      }
+@media screen and (max-width:100px)
+{
+  body{
+       background: pink;
+       font-size: 100px;
+      }
+
+}
+--------------------------
+> CSS Table Properties
+
+border-spacing, border-collapse, vertical-align : top middle bottom , caption-side, empty-cells, table-layout
+
+table{
+
+      border-collapse:collapse;
+
+}
+
+<body>
+       <table>
+         <tr>
+             <th>Firstname</th>
+         </tr>
+       <tr>
+           <td>Mohan</td>
+       </tr>
+      </table>   
+</body>
+
+-------------------------------------------
+> Resize Property work on overflow
+
+resize: horizontol , vertical, both, none
+
+
+Ex: #box{
+    border:
+    background:
+    text-align: center;
+    width:
+    height:
+    overflow: auto;
+    resize: both
+ 
+}
+-----------------------------------------------------------------
+> CSS Cursor values
+
+auto, default, none, context-menu, help, pointer, progress, wait, cell
+crosshair, text, vertical-text, alias, copy, move, no-drop, not-allowed, e-resize
+n-resize, ne-resize, s-resize, se-resize, sw-resize, w-resize, ew-resize, ns-resize
+nesw-resize, nwse-resize, col-resize, row-resize, all-scroll, zoom-in, zoom-out, grab, grabbing
+
+Ex: #box{
+         border: 
+         background: papayawhip;  
+         text-align: center;
+         width: 300px;
+         height: 300px;
+         cursor: wait;
+ }
+-------------------------------------------------------------
+> CSS Units
+
+px(pixel), %(Percentage), em, rem, vw(viewport width), vh(viewpoert height), vmax(viewport maximum), vmin(viewport minimum)
+
+Absolute Path: cm, mm, in, px, pt(points), pc(picas)
+Relative Path: em, rem(Relative em), ch, ex, vw, vh(viewport height), vmax, vmin(viewport minimum), %Percentage
+-----------------------------------------------------------------------------------------------------------------
+> CSS Variables
+> :root is a sudo global class which is mandatory to start.
+> var is used to call and use via variable name 
+:root{
+      --main-color:red;
+}
+.classA{
+         color: var(--main-color);
+       }
+.classA{
+         background-color: var(--main-color);
+       }
+
+Ex:
+:root{
+--main-font: arial;
+}
+#header{
+font-family: var(--head-font);
+}
+
+Ex: Local Scope
+.classA{
+	--main-color:red;
+	color: var(--main-color);
+}
+-----------------------------------------------------------------------------------
+> CSS calc() function
+
+> Operators: + Addition, - Subtraction, * Multiplication, / Division 
+Ex: .classA{
+		width:calc(100% - 1em);
+
+}
+
+.classB{
+	width:calc(100% / 2);
+}
+.classC{
+	background-image:url(logo.png);
+	background-position:calc(100% - 50px)calc (100% - 20px);
+
+}
+.classD
+{
+	background-color: hsl(180,calc(2*25%),65%);
+
+}
+
+
+Ex:
+#box{
+	border:1px solid black;
+	width: calc(100% - 20px - 20px -px -1px);
+        background: papayawhip;
+	padding: 20px;
+	height: 300px;
+	
+}
+Ex:
+#box{
+	border:1px solid black;
+	width: 500px;
+        background: papayawhip;
+	position: absolute;
+	padding: 20px;
+	height: 300px;
+	left: calc(50% - 150px - 20px - 1px);
+	top: calc(50% - 150px - 20px - 1px);
+	
+}
+
+Ex:
+body{
+	font-family:arial,helvetica;
+	margin:0;
+
+}
+#header{
+	border:0px solid black;
+	background: papayawhip;
+	width: 100%;
+	height: 100px;
+}
+
+#content{
+	border:0px solid black;
+	background: pink;
+	width: 100%;
+	height: calc(100vh - 200px); //height substracting
+}
+#footer{
+	border:0px solid black;
+	background: green;
+	width: 100%;
+	height: 100px;
+}
+-----------------------------------------------------------------------
+> CSS Click-path
+
+Circle , Ellipse, Inset, Polygon
+
+Circle: x-axis, y-axis
+Ellipse: x-axis, y-axis, Horizontal Radius, Vertical Radius
+inset: Top, Right, Bottom, Left //Basically Knows as Square and Rectangle//
+Polygon : X-axis Y-axis,X-axis Y-axis,X-axis Y-axis   //Any Shape Need Three Points
+Ex: body{
+            font-family: arrial,helvetica;
+        }
+    img{
+        clip-path:circle(40% at 50% 50%) //X-axis and Y-axis
+        }
+img{
+        clip-path:inset(5% 20% 15% 10%) //Top ,Right , Bottom, Left
+        }
+img{
+        clip-path:polygon(50% 0%, 0% 100%, 100% 100%) //Top, Left-Bottom, Right-Bottom
+        }
+img{
+        clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) //Top x-axis y-axis, Rightx-axis y-axis, Bottom x-axis y-axis, Left x-axis y-axis
+        }
+
+Ex:
+    #box{
+         width:
+         height:
+         background:
+         clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+       }
+
+<body>
+<div id="box"></div>
+</body>
+//Shape Outside Cover Image Properties
+//www.bennetfeely.com    //For Custom
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

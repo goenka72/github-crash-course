@@ -1,0 +1,869 @@
+Model View Controller (MVC)
+---------------------------
+-> A Spring MVC is sub framework of Spring Framework which is used to build a web application.
+-> It is build on top of Servlet API
+-> It follows the Model-View-Controller Design Pattern
+-> Model Means Data View Means Presentation Controller Means Servlet Or Interface Between Model and View
+-> It Implements all the basic features of a core spring
+   Framework like Inversion Of Control, Dependency Injection.
+
+Why Spring MVC ?
+-----------------
+-> Separate each role Model, View, Controller
+-> Powerful Configuration
+-> It is sub framework Of Spring Framework. Use Of Spring Core Features like IOC etc.
+-> Flexible, Scalable, Loose-Couple
+-> Rapid Application Development
+-> Spring MVC is Flexible, easy to test and much features.
+-> MVC Design Pattern is Way to organize the code in our Application.
+-> Spring MVC Works Client-Server Architecture
+
+WORKING OF SPRING MVC
+---------------------
+-> Client gives request to -> front controller -> front controller delegate the request -> controller (@controller)-> 
+   Controller gives data in the form of object model and view name to delegate rendering of response -> to fron controller ->
+   front controller goes to -> view resolver -> to resolve static or dynamic page in the form of model (View Template) -> return to front controler (DispatcherServlet)
+   Dispatcher Servlet give response to client.
+   
+DOWNLOAD AND CONFIGURE TOMCAT WITH ECLIPSE
+------------------------------------------
+-> First Need Latest Tomcat Server (Software)
+-> 64-bit Windows Zip
+-> Give Location local system to deploy tomcat
+-> Search New Project-> Maven Project-> next -> maven-archtype-webapp 1.0
+-> groupid , artifactid, package
+-> Locate tomcat to resolve error
+-> Goto mvn site copy and paste spring-webmvc Dependencies
+
+CONFIGURE AND CODE OUR SPRING MVC PROJECT
+-----------------------------------------
+-> Configure the dispatcher servlet in web.xml
+-> Create Spring Configuration File
+-> Configure View Resolver (InternalResourseViewResolver)
+-> Create Controller
+-> Create a View to Show (Page)
+
+-> Goto |src -> main -> webapp -> WEB-INF -> web.xml
+ <web-app>
+    <display-name>Archetype Created Web Application</display-name>
+<servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>spring</servlet-name>
+<url-pattern>/</url-pattern>
+</servlet-mapping>
+</web-app>
+
+-> Create spring-servlet.xml inside WEB-INF folder
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+  
+    <context:component-scan
+        base-package="springmvc.controller"/>
+    <bean
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver" name="viewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+</beans>
+
+-> HomeController.java
+package springmvc.controller;
+import org.springframework.steriotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class HomeController{
+	@RequestMapping("/home")
+        public String Home(){
+        System.out.println("this is home url");
+        return "index";
+
+	}
+ }
+-> Create index.jsp inside |src -> WEB-INF -> views -> index.jsp 
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Home page</title>
+</head>
+<body>
+      <h1>This is home page</h1>
+      <h1>Called by home controller</h1>
+      <h1>url /home</h1>
+</body>
+</html>
+SENDING BOTH DATA CONTROLLER TO VIEW AND VIEW TO CONTROLLER
+-----------------------------------------------------------
+Model -> addAttribute(String key, Object value)
+-> Where String represent inside request.getAttribute("")
+-> Where Object represent inside Object ob = 
+ModelAndView -> addObject(String key, Object value) 
+
+
+
+SENDING DATA FROM CONTROLLER TO VIEW 
+-------------------------------------
+-> HomeController.java
+package springmvc.controller;
+import org.springframework.steriotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class HomeController{
+	@RequestMapping("/home")
+        public String Home(Model model){
+        System.out.println("this is home url");
+        model.addAttribute("name", "Ankit Kumar Joshi")
+        model.addAttribute("ID", 1421);
+        List<String> friends = new ArrayList<String>();
+        friends.add("Shivam");
+        friends.add("Goenka");
+        model.addAttribute("f",friends);
+        return "index";
+
+	}
+ }
+
+-> Create index.jsp inside |src -> WEB-INF -> views -> index.jsp 
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Home page</title>
+</head>
+<body>
+      <h1>This is home page</h1>
+      <h1>Called by home controller</h1>
+      <h1>url /home</h1>
+<%
+   String name = (String) request.getAttribute("name");
+   Integer id = (Integer) request.getAttribute("ID");
+   List<String> friends = (List<String>) request.getAttribute("f");
+
+
+%>
+<h1>
+Name is 
+<%=name%></h1>
+
+<h1>
+Name is 
+<%=ID%></h1>
+
+<%
+  for(String s : friends)
+  <h1> <%=s%></h1>
+%>
+ 
+<% 
+
+}
+%>
+</body>
+</html>
+
+-> Goto |src -> main -> webapp -> WEB-INF -> web.xml
+ <web-app>
+    <display-name>Archetype Created Web Application</display-name>
+<servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>spring</servlet-name>
+<url-pattern>/</url-pattern>
+</servlet-mapping>
+</web-app>
+
+-> Create spring-servlet.xml inside WEB-INF folder
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+  
+    <context:component-scan
+        base-package="springmvc.controller"/>
+    <bean
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver" name="viewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+</beans>
+
+SENDING DATA FROM CONTROLLER TO VIEW
+------------------------------------
+-> HomeController.java
+package springmvc.controller;
+import org.springframework.steriotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class HomeController{
+	@RequestMapping("/help")
+        public ModelAndView help(){
+        System.out.println("this is home url");
+        ModelAndView modelAndView - new ModelAndView();
+
+        modelAndView.addObject("name", "Ankit Kumar Joshi")
+        modelAndView.addObject("rollnumber", 1421);
+        LocalDateTime now = LocalDateTime.now();
+        modelAndView.addObject("time", now);
+        
+        modelAndView.setViewName("hrlp");
+       
+        return modelAndView;
+
+	}
+ }
+
+-> Create index.jsp inside |src -> WEB-INF -> views -> index.jsp 
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Home page</title>
+</head>
+<body>
+      <h1>This is home page</h1>
+      <h1>Called by home controller</h1>
+      <h1>url /home</h1>
+<%
+   String name = (String) request.getAttribute("name");
+   Integer id = (Integer) request.getAttribute("rollnumber");
+   LocalDateTime time= (LocalDateTime)request.getAttribute("time");
+
+%>
+<h1>
+Hello My name iss
+<%=name%></h1>
+
+<h1>
+This is Help Page</h1>
+<h1>
+my roll number is 
+<%=rollnumber%>
+
+</h1>
+<h1>
+
+</h1>
+Date And Time is <%= time.toString() %> </h1>
+</body>
+</html>
+
+-> Goto |src -> main -> webapp -> WEB-INF -> web.xml
+ <web-app>
+    <display-name>Archetype Created Web Application</display-name>
+<servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>spring</servlet-name>
+<url-pattern>/</url-pattern>
+</servlet-mapping>
+</web-app>
+
+-> Create spring-servlet.xml inside WEB-INF folder
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans"
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+  
+    <context:component-scan
+        base-package="springmvc.controller"/>
+    <bean
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver" name="viewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+</beans>
+
+JSP EXPRESSION LANGUAGE TO PRINT VALUES IN SPRING MVC VIEWS
+-----------------------------------------------------------
+-> Tag Friendly Framework
+-> HomeController.java
+package springmvc.controller;
+import org.springframework.steriotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class HomeController{
+	@RequestMapping("/help")
+        public ModelAndView help(){
+        System.out.println("this is home url");
+        ModelAndView modelAndView - new ModelAndView();
+
+        modelAndView.addObject("name", "Ankit Kumar Joshi")
+        modelAndView.addObject("rollnumber", 1421);
+        LocalDateTime now = LocalDateTime.now();
+        modelAndView.addObject("time", now);
+        //marks
+        List<Integer> list = new ArrayList<Integer>();
+        list.add(12);
+        list.add(3434);
+        modelAndView.addObject("marks",list);
+        
+        modelAndView.setViewName("help");
+       
+        return modelAndView;
+
+	}
+ }
+
+-> Create index.jsp inside |src -> WEB-INF -> views -> index.jsp 
+-> Add jstl Dependency
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<%@page isELIgnored="false" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Home page</title>
+</head>
+<body>
+      <h1>This is home page</h1>
+      <h1>Called by home controller</h1>
+      <h1>url /home</h1>
+<%
+   String name = (String) request.getAttribute("name");
+   Integer id = (Integer) request.getAttribute("rollnumber");
+   LocalDateTime time= (LocalDateTime)request.getAttribute("time");
+
+%>
+<h1>
+Hello My name iss
+<%-- <%= name %> --%>
+${name}
+
+<h1>
+This is Help Page</h1>
+<h1>
+my roll number is 
+<%-- <%=rollnumber%> --%>
+${rollnumber }
+
+</h1>
+<h1>
+
+</h1>
+Date And Time is <%-- <%= time.toString() %> --%>
+${time }
+</h1>
+<hr>
+<c:forEach var="item" items="${marks}">
+  <%-- <h1>${item}</h1> --%>
+  <h1><c:out value="${item}"></c:out></h1>
+</c:forEach>
+</body>
+</html>
+
+-> Goto |src -> main -> webapp -> WEB-INF -> web.xml
+ <web-app>
+    <display-name>Archetype Created Web Application</display-name>
+<servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>spring</servlet-name>
+<url-pattern>/</url-pattern>
+</servlet-mapping>
+</web-app>
+
+-> Create spring-servlet.xml inside WEB-INF folder
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans"
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.sprongframework.org/schema/context/spring-context.xsd">
+  
+    <context:component-scan
+        base-package="springmvc.controller"/>
+    <bean
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver" name="viewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+</beans>
+
+SENDING DATA FROM VIEW TO CONTROLLER
+------------------------------------
+
+Mapping Requests With @RequestMapping
+-------------------------------------
+You use the @RequestMapping annotation to map URLs such as /appointments onto an entire
+class or a particuler handler method. Typically the class-level annotation maps a specific rewquest
+path )or path pattern) onto a smaller controller, with additional method-level annotations narrowing the primary mapping for a specific HTTP method request method ("GET","POST",etc)or an HTTP request
+parameter condition.
+
+
+-> HomeController.java
+package springmvc.controller;
+import org.springframework.steriotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class HomeController{
+	@RequestMapping(path = "/home", method = RequestMethod.GET)
+        public String Home(Model model){
+        System.out.println("this is home url");
+        
+        model.addAttribute("name", "Ankit Kumar Joshi")
+        model.addAttribute("ID", 1421);
+        
+        List<String> friends = new ArrayList<String>();
+        friends.add("Shivam");
+        friends.add("Goenka");
+         
+        model.addAttribute("f",friends);
+        return "index";
+
+	}
+ }
+
+-> Create index.jsp inside |src -> WEB-INF -> views -> index.jsp 
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Home page</title>
+</head>
+<body>
+      <h1>This is home page</h1>
+      <h1>Called by home controller</h1>
+      <h1>url /home</h1>
+<%
+   String name = (String) request.getAttribute("name");
+   Integer id = (Integer) request.getAttribute("ID");
+   List<String> friends = (List<String>) request.getAttribute("f");
+
+
+%>
+<h1>
+Name is 
+<%=name%></h1>
+
+<h1>
+Name is 
+<%=ID%></h1>
+
+<%
+  for(String s : friends)
+  <h1> <%=s%></h1>
+%>
+ 
+<% 
+
+}
+%>
+</body>
+</html>
+
+-> Goto |src -> main -> webapp -> WEB-INF -> web.xml
+ <web-app>
+    <display-name>Archetype Created Web Application</display-name>
+<servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>spring</servlet-name>
+<url-pattern>/</url-pattern>
+</servlet-mapping>
+</web-app>
+
+-> Create spring-servlet.xml inside WEB-INF folder
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans"
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.sprongframework.org/schema/context/spring-context.xsd">
+  
+    <context:component-scan
+        base-package="springmvc.controller"/>
+    <bean
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver" name="viewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+</beans>
+
+CREATING HTML FORM TO TAKE INPUT FROM USER AND SEND TO CONTROLLER
+-----------------------------------------------------------------
+package springmvc.controller;
+import org.springframework.steriotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class ContactController{
+	@RequestMapping("/contact")
+        public String showForm() {
+           return "contact";
+	}
+
+     //   @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+          public String handleForm(HttpServletRequest request) {
+          
+           String email = request.getParameter("email");
+           System.out.println("user email is " + email);
+           return "";
+    //
+          @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+          public String handleForm(
+          @RequestParam(name = "email", required = false) String userEmail,
+          @RequestParam("userName") String userName, Model model)
+        { 
+          System.out.println("user email is " + userEmail);
+          model.addAttribute("name", username);
+          model.addAttribute("email", userEmail);
+          return "success";
+         }
+
+
+
+}
+
+-> Goto |src -> main -> webapp -> WEB-INF -> web.xml
+ <web-app>
+    <display-name>Archetype Created Web Application</display-name>
+<servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>spring</servlet-name>
+<url-pattern>/</url-pattern>
+</servlet-mapping>
+</web-app>
+
+-> Create spring-servlet.xml inside WEB-INF folder
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans"
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.sprongframework.org/schema/context/spring-context.xsd">
+  
+    <context:component-scan
+        base-package="springmvc.controller"/>
+    <bean
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver" name="viewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+</beans>
+
+-> Create contact.jsp inside |src -> WEB-INF -> views -> index.jsp and -> success.jsp -> processForm -> contact.jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+
+-> Include Bootstrap and create form
+-> getbootstrap.com/docs/4.0/components/forms/
+<form action="/processForm" method="post">
+  <div class="form-group"
+       <label for="exampleInputEmail1">Email address</label>
+          <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter Email" name ="email">
+
+
+<div class="form-group"
+       <label for="userName">User Name</label>
+          <input type="text" class="form-control" id="userName" aria-describedby="emailHelp" placeholder="Enter here" name ="userName">
+
+-> success.jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<%@page isELIgnored="false" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Home page</title>
+</head>
+<body>
+<h1> Welcome , ${name}</h1>
+<h1> Your Email Address is ${email}</h1>
+</body>
+</html>
+
+HANDLING FROM WITH @ModelAttribute ANNOTATION
+---------------------------------------------
+package springmvc.controller;
+import org.springframework.steriotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class ContactController{
+	@RequestMapping("/contact")
+        public String showForm() {
+           return "contact";
+	}
+
+          @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+          public String handleForm(
+          @RequestParam(name = "email", required = false) String userEmail,
+          @RequestParam("userName") String userName, Model model) 
+        
+          
+          System.out.println("user email is " + userEmail); 
+          System.out.println("user name is " + userName);
+
+          model.addAttribute("user name", userName);
+          model.addAttribute("email", userEmail); 
+          
+          return "success";
+        }
+}
+
+                   OR
+
+@Controller
+public class ContactController{
+	@RequestMapping("/contact")
+        public String showForm() {
+           return "contact";
+	}
+          public String handleForm(
+          @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+         
+          @RequestParam(name = "email", required = false) String userEmail,
+          @RequestParam("userName") String userName, Model model) 
+          
+          User user = new User();
+          user.setEmail(userEmail);
+          user.setUserName(userName);
+          System.out.println(user);
+
+          
+
+          model.addAttribute("user", user);
+         
+          
+          return "success";
+        }
+}
+                OR
+@Controller
+public class ContactController{
+	@RequestMapping("/contact")
+        public String showForm() {
+           return "contact";
+	}
+          
+          @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+          public String handleForm(@ModelAttribute User user, Model model)
+          {
+          
+          User user = new User();
+          user.setEmail(userEmail);
+          user.setUserName(userName);
+          System.out.println(user); 
+          model.addAttribute("user",user")
+           return "success";
+        }
+}
+
+OR
+@Controller
+public class ContactController{
+	@RequestMapping("/contact")
+        public String showForm() {
+           return "contact";
+	}
+          
+          @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+          public String handleForm(@ModelAttribute User user, Model model)
+          {
+          
+          
+          System.out.println(user); 
+          
+           return "success";
+        }
+}
+OR
+@Controller
+public class ContactController{
+	@RequestMapping("/contact")
+        public String showForm(Model m) {
+        m.addAttribute("Header","Shivam");  //Create Contact.jsp Write ${Header} and <%@page isELIgnored= "false" %>
+        m.addAttribute("Desc","Programmer"); //Create Contact.jsp Write <p class="text-center">${Desc}</p> and <%@page isELIgnored= "false" %>
+        return "contact";
+	}
+          
+          @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+          public String handleForm(@ModelAttribute User user, Model model)
+          {
+          
+          
+          System.out.println(user); 
+          
+
+          model.addAttribute("Header","Shivam"); //Create success.jsp <h1>${Header}</h1>
+          model.addAttribute("Desc","Programmer");
+          return "success";
+        }
+}
+OR
+@Controller
+public class ContactController{
+    
+      @ModelAttribute
+      public void commonDataForModel(Model m)
+      {
+        m.addAttribute("Header","Shivam");
+        m.addAttribute("Desc","Programmer");
+    
+       }
+	@RequestMapping("/contact")
+        public String showForm(Model m) {
+        
+        return "contact";
+	}
+          
+          @RequestMapping(path = "/processForm", method = RequestMethod.POST)
+          public String handleForm(@ModelAttribute User user, Model model)
+          {
+          
+          
+          System.out.println(user); 
+          return "success";
+        }
+}
+---------------------------
+User.java
+---------
+package springmvc.model;
+public class User {
+	private String email;
+        private String userName;
+         //Genetrate Getters & Setters
+
+}
+
+----------------------
+package springnvc.model;
+public class User{
+	private String email;
+        private String userName;
+      //Generate Getters and Setters
+}
+
+
+------------------------
+-> success.jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<%@page isELIgnored="false" %>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Home page</title>
+</head>
+<body>
+<h1> Welcome , ${user.userName}</h1>
+<h1> Your Email Address is ${user.email}</h1>
+</body>
+</html>
+
+
+
+
+-> Goto |src -> main -> webapp -> WEB-INF -> web.xml
+ <web-app>
+    <display-name>Archetype Created Web Application</display-name>
+<servlet>
+    <servlet-name>spring</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>spring</servlet-name>
+<url-pattern>/</url-pattern>
+</servlet-mapping>
+</web-app>
+
+-> Create spring-servlet.xml inside WEB-INF folder
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:context="http://www.springframework.org/schema/context"
+    xmlns:p="http://www.springframework.org/schema/p"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans"
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.sprongframework.org/schema/context/spring-context.xsd">
+  
+    <context:component-scan
+        base-package="springmvc.controller"/>
+    <bean
+        class="org.springframework.web.servlet.view.InternalResourceViewResolver" name="viewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp"></property>
+    </bean>
+</beans>
+
+-> Create contact.jsp inside |src -> WEB-INF -> views -> index.jsp and -> success.jsp -> processForm -> contact.jsp
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+
+-> Include Bootstrap and create form
+-> getbootstrap.com/docs/4.0/components/forms/
+<form action="/processForm" method="post">
+  <div class="form-group"
+       <label for="exampleInputEmail1">Email address</label>
+          <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter Email" name ="email">
+
+
+<div class="form-group"
+       <label for="userName">User Name</label>
+          <input type="text" class="form-control" id="userName" aria-describedby="emailHelp" placeholder="Enter here" name ="userName">
+
+
+
+
+
+
+
+
+
+
+
+

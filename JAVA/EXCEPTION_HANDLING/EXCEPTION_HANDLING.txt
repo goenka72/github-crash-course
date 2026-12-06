@@ -1,0 +1,1136 @@
+1- Introduction
+2- Runtime Stack Mechanism
+3- Default Exception Handling in Java
+4- Exception Heirarchy
+5- Customized Exception Handling by Using try & Catch
+6- Control flow inside try-catch
+7- Methods to print Exception Information
+8- try with multiple catch blocks
+9- Purpose and speciality of finally block
+10- Difference between final, finally and finalize
+11- Various possible combinations of try-catch- finally
+12- Control flow in try-catch-finally
+13- control flow in Nested try-catch-finally
+14- throw keyword
+15- throws keyword
+16- Exception Handling Keywords Summary
+17- Various possible compile time errors in
+    Exception Handling
+18- Customized or user defined Exceptions
+19- Top 10 Exceptions
+20- 1.7 Version Enhancements
+ 1 try with resources
+ 2 multi-catch block
+
+-> Introduction
+- In Exception handling occurs which disturb normal flow of program is Exception is called Exception
+- Graceful Termination is Purpose to Complete Exception Handling
+- Defining Alternative Way to Continue Rest of the Program normally is nothing but exception handling
+-------------------------------------------------------------------------- 
+-> Runtime Stack Mechanism
+- Suppose t1 is thread and m1() method is in Stack Frame or Called Activation Record in Stack
+- For Every thread t1() JVM will create one stack , Every Method Call Perform by the thread one
+  Entry will be stored in the stack Once the method call execution completes Automatically
+  That Entry will be removed from the stack . Once the stack is Empty All Methods call 
+  Completed Now this Empty Destroyed by JVM
+
+EX:
+class Test
+{
+ public string void main(String[]args)
+ {
+      doStuff();
+ }
+  public string void doStuff()
+   {
+     domoreStuff()
+       }
+  public string void domoreStuff()
+    {
+      System.out.println("Hello");
+   }
+}
+- For Every Main Thread JVM is Responsible to Create Runtime Stack Of Main Thread main()
+- Each Entry is Call Stack Frame and Activation Record
+-----------------------------------------------------------------------------------------------------------------
+-> Default Exception Handling in Java
+EX:
+class Test
+{
+ public string void main(String[]args)
+ {
+      doStuff();
+ }
+  public string void doStuff()
+   {
+     domoreStuff()
+       }
+  public string void domoreStuff()
+    {
+      System.out.println(10/0);
+   }
+}
+ 
+Name: Arithematic Exception
+Description: Divison by Zero
+stackTrace/Location: domoreStuff() doStuff main()
+                              
+- With this Information Exception Object Will be Created HandOver to JVM
+- JVM is Responsible to Handling Exception JVM Assist via Default Exception Handler
+
+- Default Handler is Responsible to print Information Thread main Exception. It is Abnormal 
+  Termination
+EX:
+class Test
+{
+ public string void main(String[]args)
+ {
+      doStuff();
+ }
+  public string void doStuff()
+   {
+     domoreStuff()
+	System.out.println(10/0);
+       }
+  public string void domoreStuff()
+    {
+      System.out.println("Hello");
+   }
+}
+
+EX:
+class Test
+{
+ public string void main(String[]args)
+ {
+      doStuff();
+	System.out.println(10/0);
+ }
+  public string void doStuff()
+   {
+     domoreStuff()
+	System.out.println("Hi");
+       }
+  public string void domoreStuff()
+    {
+      System.out.println("Hello");
+   }
+}
+- Atleast One Termination Occurs Abnormally then All Program Declared Abnormal Termination
+
+-> Exception Hierarchy
+EX: class Test
+{
+  public static void main(String[]args)
+   {
+    System.out.println(10/0);
+    
+   }
+ }
+
+O/P: RE: Exception in thread main Java.lang AE /by Zero
+
+
+- Throwable is main Class for Exception Handling
+- Inside Throwable Multiple subclass 
+  Example :Exception and Errors
+- Inside Exception RuntimeException , IOException ,and SQLException
+- Inside Subclass Of RuntimeException also a Runtime Unchecked Exception Compiler never worry these Acception
+  - ArithmaticException
+  - NullPoinerException
+  - ClassCastException
+  - IndexOutOfBoundException
+    - ArrayIndexOutOfBoundException
+    - StringIndexOutOfBoundException
+- IOException and and Many more except errors is Checked Exception also called Compile Time Exception weather Programmer worry or not
+- All Errors is unchecked exceptions and It's RuntimeException
+ - VMError
+ - LinkageError
+ - AssertionError
+ - StackOverflowError
+ - VerifyError
+ - OutOfMemoryError
+--------------------------------------------
+->Fully Checked & Partally Checked Exceptions
+- Under Throwable and Exception are Partially Checked Exceptions Only
+- IOException is Checked(Fully Checked)
+- Error are Unchecked
+
+EXAMPLES:
+
+1. IOException---> Checked (Fully Checked)
+2. RuntimeException--> Unchecked
+3. InterruptedException---->Checked (Fully Checked)
+4. Error ----> Unchecked
+5. Throwable ----> Checked (Fully Checked)
+6. ArithematicException---> Unchecked
+7. NullPointerException ----> Unchecked
+8. Exception ----> Unchecked
+9. FileNotFoundException ----> Checked (Fully Checked)
+
+-> Customized Exception Handling by using try-catch
+
+  Without Try-Catch
+Example:
+class Test
+{
+  public static void main(String[]args)
+  {
+    System.out.println("Student-1"); //Open DB Connection
+    System.out.println(10/0); //Read Data file
+    System.out.println("Student-3"); //Close db Connection
+   }
+}
+OUTPUT: Student-1
+RE: AE: / by zero
+
+- Abnormal Termination
+
+Syntax:
+try
+{
+Rise Code
+}
+catch (Exception e)
+{
+ Handling Code
+}
+
+Example:
+class Test
+{
+  public static void main(String[]args)
+  {
+    System.out.println(Student-1);   
+    try //Exception Rise
+     {  
+       System.out.println(10/0);    
+   
+       }
+   catch(ArithematicException e)
+    {
+      System.out.println(10/2);
+    }
+    
+    System.out.println(Student-3);
+}
+}
+
+
+
+
+O/P Student-1
+    5
+    Student-3
+- Normal and Graceful Termination
+
+-> Control flow inside try-catch
+EXAMPLE
+try
+ {
+  student-1
+  student-2
+  student-3
+ }
+  catch(xxx e)
+
+  {
+    student-4
+  }
+    student-5
+Case 1: If there is no exception catch is not been executed
+
+Case 2: If an exception raised at student-2
+        and corresponding catch block
+        Matched 1,4,5,Normal Termination
+Case 3: If an exception raised at student-2
+        and corresponding catch block not
+        Matched.
+        1, Abnormal Termination
+
+Case 4: If an exception raised at student-4 or student-5
+        Abnormal Termination
+
+-> Methods to print Exception Information
+
+- 3 Methods e.printStackTrace(), e.toString(), e.getMessage()
+  These are three ways to print information in the console
+- These Methods Available in Throwable Class
+
+EXAMPLE:
+class Test
+{
+ public static void main(String[]args)
+   {
+     try
+      {
+       System.out.println(10/0);
+      }
+       catch(ArithmeticException e)
+        {
+          e.printStackTrace(); //Name Of The Exception: Description Stack Trace
+                               // Internally contain print method to print the messages to the console
+        }
+    }
+ 
+ }
+
+O/P Name of Exception: Description
+    Stack Trace
+java.lang.ArithmeticException: / by zero
+        at Test.main(Test.java:7)
+
+EXAMPLE:
+class Test
+{
+ public static void main(String[]args)
+   {
+     try
+      {
+       System.out.println(10/0);
+      }
+       catch(ArithmeticException e)
+        {
+          System.out.println(e); //Name Of Exception: Description
+          System.out.println(e.toString());
+        }
+    }
+ 
+ }
+
+
+Name of Exception : Description
+java.lang.ArithmeticException: / by zero
+
+
+EXAMPLE:
+class Test
+{
+ public static void main(String[]args)
+   {
+     try
+      {
+       System.out.println(10/0);
+      }
+       catch(ArithmeticException e)
+        {
+          System.out.println(e);
+          System.out.println(e.toString()); //Name Of The Exception: Description
+          System.out.println(e.getMessage()); //Description
+        }
+    }
+ 
+ }
+
+OUTPUT
+java.lang.ArithmeticException: / by zero
+java.lang.ArithmeticException: / by zero
+
+- All These Methods in Throwable Class
+
+-> try with multiple catch blocks
+- Every Exception inside the separate block must be required
+- Order Of Exception Handling must be Compulsory ordered. It's Recommended
+EXAMPLE:
+=======
+
+try{
+ -- AE
+ -- FileNotFountException
+   }
+   catch (Exception e)
+   {
+     --- 
+     ---
+   }
+  Not Recommended
+
+EXAMPLE:
+========
+try {
+      --- 
+    }
+   catch (AE e)
+    //Perform Alternative
+    // Arithmetic Operations
+    }
+    catch (FileNotFoundExcption e)
+    {
+      // Use Local file instead of Remote File
+    }
+    Recommended 
+
+EXAMPLE:
+========
+class Test
+{
+  psvm(String[]args)
+  {
+    try
+    {
+      System.out.println(10/0);
+    }
+    catch (Exception e)
+    {
+     System.out.println("Exception")
+     
+ 
+    }
+     catch (ArithmeticException e)
+     {
+       System.out.println("ArithmeticException")
+     }
+  } 
+}
+    error: exception ArithmeticExcption has already been caught
+
+
+EXAMPLE:
+========
+class Test
+{
+  psvm(String[]args)
+  {
+    try
+    {
+      System.out.println(10/0);
+    }
+      catch (ArithmeticException e)
+     {
+       System.out.println("ArithmeticException")
+     }
+     catch (Exception e)
+    {
+      System.out.println("Exception")
+     }
+  } 
+} 
+      
+O/P : ArithmeticException
+
+EXAMPLE:
+========
+class Test
+{
+  psvm(String[]args)
+  {
+    try
+    {
+      System.out.println(10/0);
+    }
+      catch (ArithmeticException e)
+     {
+       System.out.println("ArithmeticException")
+     }
+     catch (ArithmeticException e)
+    {
+      System.out.println("ArithmeticException")
+     }
+  } 
+} 
+      
+O/P : error: exception ArithmeticException has already been caught 
+         catch (ArithmeticException e)
+         ^ 
+1 error
+
+-> Purpose and speciality of finally block
+
+- Assume Open db connection Read Data and Close connection this activity is dellocation of resource 
+It's calling cleanup code resource
+
+EXAMPLE
+=======
+try{
+        Open db connection      
+        Read Data---------------|
+        Close connecion         |  Finally Maintain to execute if arise previous exception or not
+}                               |  It's a Problem 
+catch (Exception e)             |
+{                               |
+   <--------------------------- |
+ }
+
+Never Recommended
+
+EXAMPLE:
+========
+try{
+    Open db Connection
+    Read Data
+   }
+   catch(Exception e)
+   {
+     handling code
+   }
+    finally 
+     {
+       close db connection //Abnormal Termination Can't effect Execution to Execute Finally Block AnyWay
+     }
+Recommended
+- Weather Exception Rise or Not Rise Weather Exception Handle or Not Handle In any case Finally Block is Executed AnyWay
+
+-> finally block vs return statement 
+
+EXAMPLE:
+========
+class Test
+{
+  public static void main(String[]args)
+ {
+  System.out.println(m1());
+ }
+  public static int m1()
+   {
+     try  
+      {
+        return 777;
+        
+      }
+    catch (Exception e)
+     {
+       return 888;
+      }
+      finally
+       {
+          return 999;
+        }
+    }
+ }
+O/P: 999;
+
+
+-> finally block vs System.exit(0)
+try
+{
+----
+---  <----------System.exit(0) //JVM DOWN FINALLY NOT EXECUTED
+catch(Exception e)      
+{
+-- 
+--
+}
+finally
+{
+--
+--
+}
+
+EXAMPLE:
+========
+class Test
+{
+  public static void main(String[] args)
+  {
+    try
+     {
+        System.out.println("try");
+        System.exit(0); //JVM ITSELF BE DOING SHUTDOWN THEN FINALLY IS NOT POSSIBLE TO EXECUTE
+     }
+     catch (Exception e)
+      {
+        System.out.println("catch");
+      }
+       finally
+        {
+          System.out.println("finally");
+        }
+    }
+}
+O/P: try
+
+- 0 is a Status code JVM Internal Process Non-Zero is Abnormal Termination
+- Programatically Level their is no effect but at logs level or processor log They Can Use to Monitoring
+- System.exit(0) dominates finally Block 
+
+-> Control flow in try-catch-finally
+
+EXAMPLE:
+========
+try
+{
+statement-1;
+statement-2;
+statement-3;
+}
+catch (x e)
+{
+
+ statement-4;
+
+}
+finally
+{
+statement-5;
+}
+statement-6;
+
+Case:1 If an exception raised at statement-2 and corresponding catch block matched
+1,2,3,5,6,Normal Termination
+
+Case:2 If an exception raised at statement-2 and corresponding catch block matched
+1,4,5,6, Normal Termination
+
+Case:3 If an exception raised at statement-2 and corresponding catch block not matched
+1,5,Abnormal Termination
+
+Case:4 If an exception raised at statement-4
+5, Abnormal Termination
+
+Case:5 If an exception raised at statement 5 or statement-6
+ Abnormal Termination
+
+-> Nested try-catch-finally
+
+EXAMPLE:
+========
+- Normal Sensitive We can't use nested try-catch-finally
+- If too much sensitive code We use nested try-catch-finally
+  either inside try catchor finall both 3 inside mentioned nested try-catch-finally
+
+class Test
+{
+  public static void main(String[]args)
+   {
+     try
+     { 
+      System.out.println("Outer Block");
+
+         try
+         {
+         System.out.println("Inner Block");
+         System.out.println(10/0);
+         }
+        catch(ArithmeticException e)
+         {
+           System.out.println("Inner Class Block");
+         }
+       System.out.println("Outside of Inner try-catch");
+     }
+      catch(Exception e)
+         {
+           System.out.println("Outer Catch Block");
+         }
+        finally
+         {
+           System.out.println("Outer finally Block");
+	 }
+    }
+}
+
+
+EXAMPLE:
+========
+try{
+    Statement-1;
+    Statement-2;
+    Statement-3;
+     try
+      {
+        Statement-4;
+        Statement-5;
+        Statement-6;
+      }
+       catch(x e)
+        {
+         Statement-7;
+        }
+       finally
+        {
+         Statement-8;
+        }
+     Statement-9;
+   }
+    catch(y e)
+     {
+      Statement-10;
+     }
+     finally
+      { 
+       Statement-11;
+      }
+       Statement-12;
+
+Case:1 If there no exception
+
+1,2,3,4,5,6,8,9,11,12, Normal Termination
+
+Case:2 If an exception raised at statement-2 and
+corresponding catch block matched
+
+1,10,11,12, NT
+
+Case:3 If an exception raised at statement-2 and
+corresponding catch block not matched
+
+1,10,11, NT
+
+Case:4 If an exception raised at statement-5 and 
+corresponding inner catch block matched
+
+1,2,3,4,7,8,11,12,NT
+
+
+Case:5 If an exception raised at statement-5 and
+inner catch block not matched, but outer catch matched.
+
+1,2,3,4,8,11,12,NT
+
+Case:6 If an exception raised at statement-5 and both
+and outer catch blocks are not matched.
+
+1,2,3,4,8,11,Abnormal Termination
+
+Case:7 If an exception raised at statement-7 and 
+corresponding catch block matched
+
+1,2,3,8,10,11,12,Normal Termination
+
+Case:8 If an exception raised at statement-7 and 
+corresponding catch block not matched
+
+1,2,3,8,11,Abnormal Termination
+
+Case:9 If an exception raised at statement-8 and
+corresponding catch block matched
+
+1,2,3,8,11,Abnormal Termination
+
+Case:10 If anexception raised at statement-8 and
+corresponding catch block not matched
+
+1,2,3,11,Abnormal Termination
+
+Case:11 If an exception raised at statement-9 and
+corresponding catch block matched
+
+1,2,3,8,10,11,12,Normal Termination
+
+Case:12 If an exceptionraised at statement-9 and
+corresponding catch block not matched
+
+1,2,3,11,Abnormal Termination
+
+Case:13 If an exception raised at statement-10
+
+Abnormal Termination, but before that finally
+
+Case:14 If an exception at statement-11 or statement-12
+
+Abnormal Termination
+
+
+-> Various Possible Combinations of try-catch-finally
+
+EXAMPLE:
+========
+try{
+   }
+   catch(x e)
+   {
+   }
+
+:VALID
+
+EXAMPLE:
+========
+try{
+   }
+   catch(x e)
+   {
+   }
+   catch(y e)
+   {
+   }
+
+
+:VALID
+
+EXAMPLE:
+========
+try{
+   }
+   catch(x e)
+   {
+   }
+   catch(x e)
+   {
+   }
+
+CE: exception 'x' has already been caught
+EXAMPLE:
+========
+try{
+   }
+   catch(x e)
+   {
+   }
+   finally
+   {
+   }
+
+:VALID
+
+EXAMPLE:
+========
+try{
+   }
+   catch(x e)
+   {
+   }
+   try
+   {
+   }
+   catch(x e)
+   {
+   }
+:VALID
+
+EXAMPLE:
+========
+try 
+   {
+   }
+   finally
+   {
+   }
+
+:VALID
+
+EXAMPLE:
+========
+try
+  {
+  }
+  
+CE: try without catch or finally
+
+EXAMPLE:
+========
+catch(x e)
+{
+}
+
+:catch without try
+
+EXAMPLE:
+========
+finally
+{
+}
+
+:finally without try
+
+EXAMPLE:
+========
+try
+   {
+   }
+   finally
+   {
+   }
+   catch(x e)
+   {
+   }
+
+CE: catch without try
+
+EXAMPLE:
+========
+try
+   {
+   }
+try
+   { 
+   }
+   catch(x e)
+   {
+   }
+   finally
+   {
+   }
+CE: try without catch or finally
+
+EXAMPLE:
+========
+try
+   {
+   }
+   catch(x e)
+   {
+   }
+   catch(y e)
+   {
+   }
+   finally
+   {
+   }
+:VALID
+
+EXAMPLE:
+========
+try
+   {
+   }
+   catch(x e)
+   {
+   }
+   finally
+   {
+   }
+   finally
+   {
+   }
+CE: finally without try
+
+EXAMPLE:
+========
+try 
+   {
+   }
+   System.out.println("Hello");
+   catch(x e)
+   {
+   }
+
+CE: try without catch or finally
+CE: catch without try
+
+EXAMPLE:
+========
+try 
+   {
+   }
+   catch(x e)
+   {
+   }
+   System.out.println("Hello");
+   catch(y e)
+   {
+   }
+
+CE: catch without try
+
+EXAMPLE:
+========
+try 
+   {
+   }
+   catch(x e)
+   {
+   }
+   System.out.println("Hello");
+   finally
+   {
+   }
+CE: finally without try
+
+EXAMPLE:
+========
+try
+   {
+     try
+        {
+        }
+        catch(x e)
+        {
+        }
+   }
+   catch(y e)
+   {
+   }
+:VALID
+
+
+EXAMPLE:
+========
+try
+   {
+     try
+        {
+        }
+        catch(x e)
+        {
+        }
+   }
+   catch(x e)
+   {
+   }
+
+:VALID
+
+EXAMPLE:
+========
+try
+   {
+     try
+        {
+        }
+        catch(x e)
+        {
+        }
+   }
+   
+CE: try without catch or finally
+
+EXAMPLE:
+========
+try
+   {
+   }
+   catch(x e)
+   {
+     try
+        {
+        }
+        catch(x e)
+        {
+        }
+    }
+:VALID
+
+EXAMPLE:
+========
+try
+   {
+   }
+   catch(x e)
+   {
+   }
+   finally
+   {
+     try
+        {
+         catch(x e)
+         {
+         }
+         finally
+         {
+         }
+    }
+
+:VALID
+
+EXAMPLE:
+========
+try
+   
+   System.out.println("try");
+  catch(x e)
+  {
+   System.out.println("catch");
+  }
+
+:INVALID
+
+EXAMPLE:
+========
+try
+  { 
+  System.out.println("try");
+  catch(x e)
+  
+   System.out.println("catch");
+
+:INVALID
+  
+EXAMPLE:
+========
+try
+  { 
+  }
+  catch(x e)
+  {
+  }
+  finally
+  System.out.println("finally");
+
+:INVALID
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

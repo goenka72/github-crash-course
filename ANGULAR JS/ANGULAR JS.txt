@@ -1,0 +1,12 @@
+A Client side JS framework
+Developed and Being Maintained by Google
+Goals
+ Separate DOM Manipulation from Application Ligic
+ Separation of concerns (using MVC like pattern)
+ Make SPA Development easier
+ 
+ Provide solid foundation for robust/enterprise-scale JS client-side
+ Applications
+
+ Extensibility & Customization
+

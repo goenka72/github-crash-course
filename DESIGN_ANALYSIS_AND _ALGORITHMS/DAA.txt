@@ -1,0 +1,21 @@
+- This is not Elementary Course. You Should Know about Programming Languages
+Prerequisite: Data Structure, Discreate Mathematics
+
+- Approach: Analytical, Build a Mathematical Model of a Computer ,
+Study Properties of algos on this Model , Reason about Algorithms Prove facts about time taken.
+
+Overview :
+- Basic Framework "Fast" =?
+- Techniques for fast Algorithms Optimization, Graph Theory, Geometry
+- Theory Of NP- Completeness
+
+- Problem : Given numbers m & n find their Greatest Common Divisor
+
+Algorithm 1: Simple, School level
+Algorithm 2: Euclid 
+- Simple Factoring Algorithm
+  Input: 2 Integers, m, n
+  Output: Largest Integer that Divides Both
+Algorithm: 1. Factorize m: Find primes m1, m2... M= m1xm2-x...
+           2. Factorize n:
+                     n= n1

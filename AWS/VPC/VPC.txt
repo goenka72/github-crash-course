@@ -1,0 +1,819 @@
+Topic: 1
+--------
+
+A Virtual Private Cloud is a Virtual Network That Closely Resembles a traditional Networking
+that you Operate in your Own data Center, with the Benifits Of Using the Scalable Infra-Structure of AWS.
+
+OR
+VPC is a Virtual Network or Data Center inside AWS for one client.
+
+It is locally Isolated from other Virtual Network in AWS Cloud.
+
+Max 5 VPC Can be Created and 200 Subnets in 1 VPC
+
+We Can Allocate Max 5 Elastic IP
+
+Once we created VPC, DHPC, NACL and Security Group will be Automatically Created
+
+A VPC is Confined to an AWS Region and does not extend Between Regions.
+
+Once the VPC is Created, you cannot change CIDR, Block Range
+
+If you need a different CIDR size, create a New VPC.
+
+The Different Subnets within a VPC Cannot Overlap.
+
+You Can however expand your VPC CIDR By Adding New/Extra IP Address
+Ranges (Except GovCloud & AWS China).
+
+Components Of VPC
+------------------
+CIDR & IP Address Subnets,
+ - Implied Router & Routing Table
+ - Internet Gateway
+ - Security Groups
+ - Network ACL
+ - Virtual Private Gateway
+ - Peering Connections
+ - Elastic IP
+
+Topic: 2 
+--------
+-> Types Of VPC, Public and Private Subnet
+
+VPC Types -> Default VPC, Custom VPC
+
+Default VPC
+-----------
+Created in each AWS Region when an AWS Account is Created.
+
+Has Default CIDR, Security Group, NACL and Route table Settings
+
+Has an Internet Gateway by default
+
+Custom VPC
+----------
+Is a VPC AWS Account Owner Creates
+
+AWS User Creating the Custom VPC Can decide the CIDR
+
+Has its own default Security Group, Network ACL and Route Tables.
+
+Does not have an Internet Gateway by default, One needs to be Created if Needed.
+
+These Four things is Necessary to Start and Begining to Create VPC
+ - Create VPC
+ - Subnet
+ - Internet Gateway
+ - Route Table
+
+-> Public Subnet:
+
+If a Subnet's traffic is Routed to an Internet Gateway, The Subnet is Known as a Public Subnet. If
+You want your instance in a Public Subnet to Communicate with the Internet Over IPv4,
+it must have a public IPv4 Address or an Elastic IP Address.
+
+-> Private Subnet
+If a Subnet does not have a Route to the Internet Gateway, the Subnet is Known as a Private Subnet.
+
+When you Create a VPC, You must specify an IPv4 CIDR Block for the VPC. The Allowed block, Size is Between /16 to /28 Netmask
+
+The first four & Last IP address of Subnet Cannot be assigned
+
+For ex: 10.0.0.0 -> Network Address
+10.0.0.1 -> Reserved by AWS for the VPC Router
+
+10.0.0.2 -> Reserved by AWS the IP Address of DNS Server
+
+10.0.0.255 -> Broadcast Address
+
+Note: AWS do not Support Broadcast in a VPC But Reserve this Address.
+
+Available IP = 65,536-5 = 65,531 IP
+
+Ex: 10.0.0.0/24 = 256-5 = 251 IP
+
+Topic:3
+-------
+-> Implied Router & Route Table
+
+It is the Central Routing Function
+
+It Connects the Different Available Zone (AZ) together and Connects the VPC to the Internet Gateway
+
+You can have upto 200 Route tables per VPC
+
+You Can have upto 50 Routes Enteries per Route Table
+
+Each subnet must be Associated with Only one Route Table at any
+Given time
+
+Id you do not Specify a Subnet to Route table
+Association, the Subnet will be Associated with the default VPC table
+
+You can also edit the Main Route table If you need, but you Cannot delete main route Table.
+
+However you can make a Custom Route table manually become the main Route Table then
+You Can delete the former main, as it is no longer a main Route table.
+
+You Can Associate Multiple Subnets with the Same Route-table
+
+An Internet Gateway is a Virtual Router that Connects a VPC to the Internet
+
+Default VPC is Already attached with an Internet Gateway
+
+If you Create a new VPC then you must attach the Internet Gateway
+in Order to Access the Internet.
+
+Ensure that your Subnet's Route Table Points to the Internet Gateway
+ 
+It performs NAT Between your private and Public IPv4 Address
+
+Its Supports both IPv4 and IPv6 . 
+
+Topic:4 : NAT Gateway, Security, Group, NACL and VPC Peering
+-------
+
+NAT Gateways
+------------
+You can use a Network Address translation Gateway to enable instances in a private
+Subnet to Connect to the Internet on Other AWS Services, But prevent the Internet from
+initaiting a connection with those instances
+
+You are changed for Creating and Using a NAT Gateway in Your Account NAT
+Gateway hourly Usage and data Processing rates apply Amazon EC2 Changes for data transfer also apply.
+
+To Create a NAT Gateway, you nust Specify the public Subnet in Which the NAT Gateway Should Reside.
+
+You must also specify an Elastic IP Address to associate with NAT GAtewaywhen yoy Create it.
+
+No Need to assign public IP Address to your Private Instance.
+
+
+After You have Created a NAT Gateway You Must update the Route Table
+Associated with One or more of Your Private Subnets to point Internet
+Bound traffic to the NAT Gateway. This enables instances in your private
+Subnet to Communicate with the Internet.
+
+Deleting a NAT Gateway, Disassociates its Elastic IP Address, but does not Release the Address from your Account.
+
+
+Security Groups
+---------------
+It is a Virtual Firewall Works at ENI Level
+
+Upto 5 Security Groups per EC2 instance in
+
+Can Only have permit Rules, Can not have deny Rule.
+
+Stateful, Return traffic of allowed inbound traffic is allowed, even if 
+there are no rules to allow it.
+
+NETWORK ACL
+-----------
+It is a function performed on the Implied Router.
+
+NACL is an Optional Layer Of Security for your VPC that acts as a firewall for Controlling traffiic in and Out
+of One or more Subnets.
+
+Your VPC Automatically Comes with a Modifiable default Network ACL By
+default, It allows all inbound and Outbound IPv4 traffic and if Applicable, IPv6 traffic.
+
+You Can Create a custom Network ACL and Associate it with a Subnet
+By default, Each Custom Network ACL denies all inbound and Outbound
+traffic untill you add rules.
+
+Each Subnet in your VPC must be Associated with a Network ACL. If you don't explicitly							
+Associate a Subnet with a Network ACL, the Subnet is Automatically Associated
+with the default Network ACL.
+
+You Can Associate a Network ACL with Multiple Subnet, However a Subnet
+Can be Associated with only One Network ACL at a time. When you Associate a Network
+ACL with a Subnet, the previous Association is Removed.
+
+A Network ACL Contains a Numbered list of Rules that We Evaluate
+in Order, Starting with the Lowest numbered Rule.
+
+Ex: Rule 50, Rule 100 Priority Must be taking Lowest Number.
+
+The highest number that Can use for a Rule is 32766 Recommended that you Start
+by Creating Rules with Rule Numbers that a Multiple of 100, Numbers that you Can insert new Rules Where you need Later.
+
+It functions at the Subnet Level
+
+NACL sre Stateless, Outbound traffic for an Allowed inbound traffic,
+Must be explicitly Allowed too
+
+You Can permit and Deny Rules in a NACL
+
+
+Security Group
+--------------
+Operate at Instance Level
+
+Support allows rules Only
+
+Stateful, Return traffic is Automatically Allowed
+
+Applies to an instance Only
+
+NACL
+----
+Operate at the Subnet Level
+
+It permits allow as well as Deny Rules.
+
+Stateless, Return traffic must be Explicitly allowed by Rules
+
+Applies to all instances in the Subnet.
+
+VPC Peering
+-----------
+A VPC Peering Connection is a Networking Connection
+Between two VPC that Enables you to route traffic Between them Using Private
+IPv4 Addresses or IPv6 Addresses.
+
+Instances in either VPC CAn Communicate with each Other as if they are within the same Network.
+
+You Can Create a VPC Peering Connection Between your Own VPC, or with a VPC in Other AWS Account.
+The VPC Can be in Different Region.
+-------------------------------------------------------------------------------------------------
+
+How to Create VPC (Virtual Private Cloud) in AWS
+
+Goto Services -> Network And Content Delivery -> VPC -> Click Your VPC's
+
+You Can Found Default VPC
+
+Default VPC Resources are:
+VPC's -> 1
+Subnets -> 3
+Route Tables -> 1
+Internet Gateways -> 1
+Network ACL's -> 1
+Security Groups -> 10
+Nat Gateways -> 0
+VPC Peering Connections -> 0
+Customer Gateways -> 0
+Engress-only Internet -> 0
+
+Goto Services -> Network And Content Delivery -> VPC -> Click Your VPC's
+
+Your VPC's -> Create VPC -> Name tag - MyVPC -> IPv4 CIDR block - 10.0.0.0/16 -> Tenancy -> Default OR Dedicated to Pay -> Yes Create
+
+Subnets -> Create subnet -> New tag - SUBNET-NEW -> Select MyVPC -> Avaibility Zone -> custom -> IPv4 CIDR block - 10.0.0.0/24 upto 28 -> create -> close
+
+Internet Gateways -> Name tag - VPC-IGW -> create -> close 
+
+Internet Gateways -> Select custom vpc -> Actions -> Attach to vpc -> MY-VPC -> Attach
+
+Route Tables -> Select route table -> Subnet Associations -> Edit -> Select Subnet -> Save
+
+Routes -> Edit -> Add another route -> 0.0.0.0 -> local igw-xxxxxx -> save
+
+Services -> EC2 -> MS Windows server 2012 r2 -> Select Prefferable Config Which Previous Created -> Review and Launch
+
+Assign tag -> VPC-SERVER -> VPC-SERVER
+
+Create newly security group -> VPC-SECURITY 
+
+Type - RDP -> Protocol - TCP -> Port Range - 3389 -> Source - Anywhere -> Review and Launch
+
+Key pair name -> VPC-PAIR -> Download Key Pair
+
+Open Instance -> cmd -> ping 8.8.8.8
+
+--------------------------------------------------------------------------------------------------------------
+
+-> Access Internet Private Subnet Using NAT Gateway
+
+Create vpc -> Name tag - vpc1 -> 10.0.0.0/16 -> Close
+
+Create Subnet -> Name tag - publicsubnet -> Select vpc -> VPC CIDRs -> 10.0.0.0/16 -> Availibility Zone - No Preference -> 10.0.0.0/24 Create
+
+Create Subnet -> Name tag - privatesubnet -> Select same vpc -> VPC CIDRs -> 10.0.0.0/16 -> Availibility Zone - No Preference -> 10.0.1.0/24 Create
+
+Internet Gateways -> Create Internet Gateway -> Name tag - igwvpc1 -> Create 
+
+Internet Gateways -> Actions -> Attach to VPC
+
+Create Route Table -> Name tag - publicroute -> Select VPC ->  Create 
+
+Create Route Table -> Name tag - privateroute -> Select same VPC -> Create 
+
+Route tables -> publicroute select -> Subnet Associations -> Edit Subnet Associations -> Select subnet-xxx | public -> Create
+
+Route tables -> publicroute select -> Routes -> Add route -> 0.0.0.0/0 -> local - igwxxxxx -> Save routes
+
+Route tables -> privateroute select -> Subnet Associations -> Edit Subnet Associations -> Select subnet-xxx | private -> Create
+
+Route tables -> publicroute select -> Routes -> Edit Routes -> Save routes
+
+Create EC2 -> Winndows Server 2012 r2 -> Auto-assign IP - Disable -> RDP - TCP - 3389 - Anywhere -> HTTP - TCP - 80 - Anywhere -> HTTPS - TCP - 443 - Custom - Anywhere
+
+Create a new key pair -> Key pair name - privatekey -> Download Key Pair -> Launch Instances
+
+
+Create EC2 -> Winndows Server 2012 r2 -> Subnet -> sunet-xxxx | publicsubnet | ap-north -> Auto-assign IP - Enable -> RDP - TCP - 3389 - Anywhere -> HTTP - TCP - 80 - Anywhere -> HTTPS - TCP - 443 - Custom - Anywhere
+
+Create a new key pair -> Key pair name - publickey -> Download Key Pair -> Launch Instances
+
+Both EC2 Intance Created -> Try to Open CMD in Both EC2 Instance -> Open Both CMD and Try in Both ping 8.8.8.8 -t
+
+Services -> VPC -> NAT Gateways -> Create NAT Gateway -> Select Subnet Public -> Elastic IP Allocation ID -> Create New EIP -> Create NAT Gateway -> close
+
+Route Table -> Select privateroute -> routes -> add routes -> Destination - 0.0.0.0/0 -> local - nat-xxx -> Save routes -> close
+
+You Can See in Private EC2 Network Reply is Available that means Private Instance is Moving On With the Help Of NAT Gateways
+---------------------------------------------------------------------------------------------------------------------------------
+
+
+
+-> How to Establish VPC to VPC Peering and Test the Connectivity Between the two VPC
+
+Services -> Network & Content Delivery -> VPC 
+
+Your VPC's -> Create VPC -> Name tag - vpc-1 -> IPv4 CIDR block -10.0.0.0/16 -> No IPv6 Block -> Tenancy -> Default -> Yes, Create 
+
+Subnets -> Create subnet -> Name tag - vpc1-subnet -> select vpc -> VPC CIDRs -> 10.0.0.0/16 -> Avaivility Zone -> ap-northeast-1a -> 10.0.0.0/24 -> Create
+
+Internet Gateways -> Create Internet gateway -> Name tag - vpc1-igw -> Create -> Close
+
+Internet Gateways -> select vpc1-igw -> Actions -> Attach to VPC -> Select Created VPC -> Attach 
+
+Route Tables -> Name tag - vpc1-route -> VPC - select vpc-1 -> Yes, Create
+
+Route Tables -> select vpc1-route -> Routes -> edit -> Destination - 0.0.0.0/0 and 192.168.0.0/16 -> local - select igw-xxxx and pcx-vpc-1vpc-2-> save -> Subnet Associations -> edit -> tick Associate vpc-1 -> Save
+
+Your VPC's -> Create VPC -> Name tag - vpc-2 -> IPv4 CIDR block - 192.168.0.0/16 -> No IPv6 Block -> Tenancy -> Default -> Yes, Create 
+
+Subnets -> Create subnet -> Name tag - vpc2-subnet -> select vpc -> VPC CIDRs -> 192.168.0.0/16 -> Avaivility Zone -> ap-northeast-1a -> 192.168.0.0/24 -> Create -> Close
+
+Internet Gateways -> Create Internet gateway -> Name tag - vpc2-igw -> Create -> Close
+
+Internet Gateways -> select vpc2-igw -> Actions -> Attach to VPC -> Select Created VPC -> Attach 
+
+Route Tables -> Name tag - vpc2-route -> VPC - select vpc-2 -> Yes, Create
+
+Route Tables -> select vpc2-route -> Routes -> edit -> Destination - 0.0.0.0/0 and 10.0.0.0/16 -> local - select igw-xxxx and pcx-vpc-1vpc-2 -> save -> Subnet Associations -> edit -> tick Associate vpc-2 -> Save
+
+Your VPC's -> Select vpc2 -> Peerig Connections -> Create Peering Connection -> peering-vpc1-vpc2 -> vpc (Requester) - vpc-1 -> Account - My Account -> Region - The region (ap-northeast-1) -> VPC (Acceptor) - slectet VPC2 -> Create Peering Connection -> OK
+
+Peering Connections -> Actions -> Accept Request -> Yes Accept
+
+Create Windows Server 2012 R2 -> EC2 2 Instances  and Select Each Vpc 1-2 -> Both Auto asign IP Enable 
+
+Goto Instances -> Description -> Security Groups -> select view inbound rules 
+
+Edit inbound rules -> RDP - TCP - 3389 - custom - 0.0.0.0/0
+All ICMP - 0-65535 - Anywhere - save
+
+---------------------------------------------------------------------------------------------------------
+
+-> How to establish a Connection Between Two VPC in Two Different Regions.
+
+Services -> Network & Content Delivery -> VPC -> Your VPCs -> Create VPC -> vpc-tokyo -> 10.0.0.0/16 -> Tenancy -> Default -> Yes, Create
+
+Subnets -> Create Subnet -> vpc-tokyo-subnet -> VPC - vpc-xxxx-tokyo -> ap-northeast-1a -> 10.0.0.0/24 -> Create
+
+Internet Gateways -> Create Internet Gateway -> Name tag - igw-tokyovpc -> Create -> Close
+
+Internet Gateways -> igw-tokyovpc -> Actions -> Attach to VPC -> VPC - vpc-xxxxx-tokyo -> Attach
+
+Route Tables -> Create Route Table -> Name tag - route-tokyo -> VPC - vpc-xxxxxx-tokyo -> Yes, Create
+
+Route Tables -> Routes -> edit -> Add another rule -> 0.0.0.0/0 and local - igw-xxxxx-tokyovpc -> Save -> Subnet Associations -> Edit -> tick - subnet-xxxxx -> save
+
+Services -> EC2 -> Microsoft Windows Server R2 Base -> select -> General Purpose - t2.micro -> next -> Network - vpc-xxxx-vpc-tokyo -> Auto - Assign Public IP - Enable -> Next -> next -> Add tag -> Key - Name -> Value - ec2-tokyo -> next
+
+Security group name - tokyo-sg -> Description - tokyo to mumbai vpc peering
+
+Type - RDP -> Source - Anywhere 
+Type - AllICMP -> Source - Anywhere 
+
+Review and Launch -> Create a New Key pair -> key pair name - tokyo keypair -> Download Key Pair -> Launch Instances 
+
+Select Mumbai Region in new tab
+Services -> Network & Content Delivery -> VPC -> Your VPCs -> Create VPC -> vpc-mumbai -> 192.168.0.0/16 -> Tenancy -> Default -> Yes, Create
+
+Subnets -> Create Subnet -> vpc-mumbai-subnet -> VPC - vpc-xxxx-mumbai -> ap-northeast-1a -> 192.168.0.0/24 -> Create
+
+Internet Gateways -> Create Internet Gateway -> Name tag - igw-mumbaivpc -> Create -> Close
+
+Internet Gateways -> igw-mumbaivpc -> Actions -> Attach to VPC -> VPC - vpc-xxxxx-mumbai -> Attach
+
+Route Tables -> Create Route Table -> Name tag - vpc-mumbai-route -> VPC - vpc-xxxxxx-mumbai -> Yes, Create
+
+Route Tables -> Routes -> edit -> Add another rule -> 0.0.0.0/0 and local - igw-xxxxx-mumbaivpc -> Save -> Subnet Associations -> Edit -> tick - subnet-xxxxx -> save
+
+Services -> EC2 -> Microsoft Windows Server R2 Base -> select -> General Purpose - t2.micro -> next -> Network - vpc-xxxx-vpc-mumbai -> Auto - Assign Public IP - Enable -> Next -> next -> Add tag -> Key - Name -> Value - ec2-mumbai -> next
+
+Security group name - mumbai-sg -> Description - default
+Type - RDP -> Source - Anywhere 
+Type - All ICMP -> Source - Anywhere 
+
+Review and Launch -> Create a New Key pair -> key pair name - mumbai keypair -> Download Key Pair -> Launch Instances 
+
+Any Region Select to Peering Connections
+
+Select region - tokyo -> Peering Connections -> vpc-tokyo- (Requester)  -> Account - My Account -> Region - Another Region - Mumbai (ap-south-1) -> VPC (Accepter) - vpc-xxxx (Copy From Mumbai Region)
+
+Tokyo Region - Route Tables -> Routes -> 192.168.0.0/16 -> local - pcx-xxxxx -> Save
+
+Mumbai Region - Route Tables -> Routes -> 10.0.0.0/16 -> local - pcx-xxxxx-x -> Save
+-----------------------------------------------------------------------------------------------------------------
+-> Network ACL inside my VPC
+
+Services -> N/W & Content Delivery -> vpc -> Your VPCs -> Create VPC -> Name tag - vpc1 -> IPv4 CIDR block - 10.0.0.0/16 -> IPv4 CIDR block - No IPv6 CIDR Block -> Tenancy - Default -> Create
+
+Subnets -> Create subnet -> Name tag - publicsubnet -> VPC - vpc-xxx -> VPC-CIDR - 10.0.0.0/16 -> Availibility Zone - No Prefrence -> IPv4 CIDR block 10.0.0.0/24 -> Create
+
+Internet Gateways -> Create Internet Gateway -> Name tag - igw1 -> Create
+
+Internet Gateways -> Select igw1 Instance -> Actions - Attach to VPC -> VPC-xxxx -> Attach
+
+Route Tables -> Create route table -> Name tag - publicroute -> VPC -> vpc-xxxxx -> Create -> Close
+
+Route Tables -> Select publicroute -> Subnet Association -> Edit subnet associations -> seclet publicsubnet -> save
+
+Route Tables -> Select publicroute -> Routes -> Edit Routes -> Add route -> Destination - 0.0.0.0/0 -> local - igw1-xxx -> Save Routes -> Close
+
+Nework ACLs -> create network ACL -> Name tag - customacl -> VPC - vpc-xxxx -> Create
+
+Network ACLs -> create network ACL -> Subnet Associations -> Edit Subnet Associations -> subnet-xxx | privatesubnet -> Edit
+
+Network ACLs -> Inbound Rules -> Edit roule -> rule - 100 , 200 -> Type - RDP , Custom TCP Rule -> Port Range - 1024-65535 -> Save 
+
+Network ACLs -> outbound Rules -> Rule - 100 , 200, 250 -> HTTP (80) , Custom TCP Rule, HTTPS -> Port Range - 1024-65535 -> Save
+
+Service -> EC2 -> MS Windows Server 2008 R2 Base -> t2.micro -> Auto-Assign - Enable -> Next -> All Traffic -> AnyWhere -> Review and Launch -> launch -> Download Remote Desktop file
+
+To Delete First Go to Subnet Association -> Delete NACL -> EC2 -> VPC
+------------------------------------------------------------------------------
+-> VPC End-Point
+
+A VPC Endpoiint enables you to privately Connect your VPC to Supported AWS Services Instances 
+in your VPC do not require public IP Addresses to Communicate With resources in the Service. 
+
+Create VPC 10.0.0.0/16 - Myvpc -> Create 
+
+Subnet -> publicsubnet -> us-east-1c -> VPC CIDRs - 10.0.0.0/16 -> IPv4 CIDRs 10.0.0.0/24 -> Create
+
+Subnet -> privatesubnet -> us-east-1c -> VPC CIDRs - 10.0.0.0/16 -> IPv4 CIDRs 10.0.1.0/24 -> Create
+
+Internet Gateway -> Create Internet Gateway -> Name tag - igwvpcxxxx -> Create
+
+Internet Gateway -> Actions -> Attach to VPC -> Select - Myvpc -> Attach
+
+Route Tables -> Create Route Table -> Name tag - route1 -> VPC - Myvpc -> Create
+
+Route Tables -> Routes -> Edit Routes -> 0.0.0.0/0 -> local - igw -> save routes
+
+Route Tables -> Subnet Associations -> Edit subnet associations -> Select public subnet -> save
+
+Services -> EC2 -> Amazon Linux 2 AMI (HVM), SSD Volume Type -> t2.micro -> next -> Private subnet -> Auto Assign Disable -> next -> next -> next -> Securitygroup - newsgforlinux -> 
+
+SSH -> Source - Anywhere -> Review and Launch 
+
+Services -> EC2 -> Amazon Linux 2 AMI (HVM), SSD Volume Type -> t2.micro -> next -> Public subnet -> Auto Assign Enable -> next -> next -> next -> select Old Securitygroup - newsgforlinux -> 
+
+SSH -> Source - Anywhere -> Review and Launch 
+
+Endpoints -> Create Endpoint -> AWS Services -> Select Gateway S3 -> Select Myvpc -> Select - Private Subnet -> Create Endpoints 
+
+Endponts -> Select Endpoint -> Rename - vpcendpoint
+
+
+Open EC2 Public Instance to Putty 
+Putygen -> Load -> Select Gallery -> Select Key -> Save private key to gallery 
+Putty -> Paste public IP -> SSH -> AUTH -> Select Saved Private Key from gallery -> Open -> Yes
+Open EC2 Public Instance Secret Key 
+
+sudo su -
+vi abc.pem
+Paste EC2 Public Secret key
+:wq!
+
+chmod 700 abc.pem
+ssh -i abc.pem ec2-user@10.0.1.180
+yes
+
+user:10-0-1-180 ~]# aws configure
+
+aws s3 ls
+aws s3 mb s3://shivam342
+aws s3 ls
+aws s3 ls
+aws s3 s3://shivam342
+aws s3 ls s3://shivam342
+Delete Bucket From GUI
+aws s3 rb s3://shivam342
+Endpoints -> Actions -> Delete Endpoints 
+aws s3 mb s3://shivam342
+
+-> Creating VPN
+
+Services -> VPC -> Your VPC -> Create VPC -> name tag- vpc-new -> IPv4 CIDR block -> 10.0.0.0/16 -> Yes, Create
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -46,8 +46,16 @@ NoSQL: Efficiently handles unstructured or semi-structured data,which is common 
  
 SQL: Best suited for data Structured data . Handling Unstructured data requires complex transformations or additional systems(eg.,Storing JSON data in columns).
 
+LINUX INSTALLATION:
+-------------------
+sudo usermod -aG docker $USER && newgrp docker
+docker run -d --name mongodb -p 27017:27017 \
+> -e MONGO_INITDB_ROOT_USERNAME=admin \
+> -e MONGO_INITDB_ROOT_PASSWORD=password \
+> -v mongodb_data:/data/db \
+> mongo:8.0
 
-
+docker exec -it mongodb mongosh -u admin -p password
 
 Go to Command Prompt and type mongosh
 Server: mongod
@@ -85,34 +93,37 @@ Without Createing Collection Database not shown.
 >show dbs
 >
 
+PROJECT ARCHITECTURE
+--------------------
+* maker
+* model
+* fuel type
+* engine
+   cc
+   torque
+* features
+   sunroof
+   airbags
+
 CRUD Operations:
 ----------------
-*create: insertOne(),insertMany()
 
-car_dealership> db.cars.insertOne(
-| {
-|  "maker": "Tata"
-| })
-{
-  acknowledged: true,
-  insertedId: ObjectId('69c8922d2006ef50dd11402a')
-}
-
-
-*read:   find(),findOne()
-
-car_dealership> db.cars.find({},{maker:1})
-[ { _id: ObjectId('69c8922d2006ef50dd11402a'), maker: 'Tata' } ]
-car_dealership> db.cars.find({},{},{maker:1})
-[ { _id: ObjectId('69c8922d2006ef50dd11402a'), maker: 'Tata' } ]
-car_dealership> db.cars.find({},{maker:1,_id:0})
-[ { maker: 'Tata' } ]
-*update: updateOne(),updateMany()
+* create: insertOne(),insertMany()
 
 
 
 
-*delete: deleteOne(),deleteMany()
+
+* read:   find(),findOne()
+
+
+
+* update: updateOne(),updateMany()
+
+
+
+
+* delete: deleteOne(),deleteMany()
 
 ->MongoDB stores data in BSON (Binary JSON) format.
 ->BSON includes all JSON datatypes and adds more.
@@ -120,10 +131,16 @@ car_dealership> db.cars.find({},{maker:1,_id:0})
 
 Comparison Operators:
 ----------------------
-$eq=, $lt<, $gt>, $lte<=, $gte>=, $ne!=
+$eq=, $lt<, $gt>, $lte<=, $gte>=, $ne!=, $in, $gte, $gt, $eq
+
 Logical Operators:
 ------------------
 $and, $or, $nor, $not
+
+Element Operator
+----------------
+$exists, $type
+
 
 Array Operators:
 ----------------
@@ -131,7 +148,24 @@ $size:Return all documents that match specified array size.
 db.collection.find({hobbies:{$size:4}})
 
 $all:Return all documents that match the pattern 
+
 ->(all user with hobbies:{$all:["play","read"]}})
+
+Evaluation:
+-----------
+$regex, $text, $where, $mod, $jsonSchema
+
+Fields:
+-------
+$currentDate, $inc, $set, $unset, $rename
+
+Array
+-----
+$addToSet, $pop, $pull, $push, $all, $size, $elemMatch
+
+Comment: Operator:
+------------------
+$comment
 
 CURSORS: How to find no. of records/documents?
 --------

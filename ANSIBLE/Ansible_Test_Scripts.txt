@@ -1,0 +1,1082 @@
+* Simple and easy to use: Ansible uses a simple easy-to-learn language
+  (YAML) to define playbooks, which makes it easy for anyone to use, even those with
+  little or no programming experience.
+
+* Agentless architecture: Ansible does not require any agents to be installes
+  on remote systems, which makes it easy to set up and use.
+* Configuration Management: Ansible can be used to automate configuration management
+  tasks such as provisoning, application deployment, and Infrastructure Management
+
+* Scalability: Ansible can manage a large number of systems simultaneously, making it idal for large-scale deployments.
+* Ansible playbooks can be multiple times without changing the system state.
+
+* Open-source: Ansible is an Open-source tool, which means it is free to use and has a large community of contributors who regularly contribute to its development.
+
+* Integration with other tools: Ansible can be Integrated with other tools such as
+  Docker, Kubernetes, and AWS, whichmakes it versatile and easy to use in a variety of environments.
+* Inventory, PlayBook, Module
+
+Ex:- MODULE
+--- # DICTIONARY OF EMPLOYEES
+employees:
+  john:
+    age: 30
+    department: sales
+  jane:
+    age: 25
+    department: marketing
+
+Ex:- Inventory
+[webservers]
+122.32323.434.43 ansible_user=ubuntu ansible_password=secretpassword
+122.32323.434.42 ansible_user=ubuntu ansible_password=secretpassword
+
+inventory.yml
+
+Ex:- PlayBook #To install webserver on remote server
+
+webserver.yml
+---
+- name: Install Apache web server
+  hosts: webservers
+  become: true
+  tasks: 
+    - name: Install Apache2
+      apt:
+        name: apache2
+        state: present
+* We can add multiple modules in a PlayBook
+* Make Directory
+* Install apache
+* Start webserver
+
+mkdir playbooks
+
+TRUST BUILDING REMOTE SERVER AND MAIN WEBSERVER
+-------------------------------------------
+-> Copy Ip Address From Webserver
+-> Go to Remote Server (Client)
+ssh root@10.211.55.9
+yes
+password:
+-> Go to MAIN WEBSERVER
+ssh-keygen
+y
+ssh-copy-id 10.211.55.9
+password:
+
+
+
+SCRIPTS
+-------
+vi script1.yml
+---
+- name: First Basic PB
+  hosts: localhost
+
+  tasks: 
+  - name: Test Connectivity
+    ping: 
+:wq!
+ls -ltr
+ansible-playbook --syntax-check script1.yml
+ 
+vi script2.yml
+---
+- name: First Basic PB
+  hosts: localhost
+
+  tasks: 
+  - name: Test Connectivity
+    ping:
+  - name: "Print Output" 
+    debug: msg="Alright!!"
+:wq!
+ansible-playbook --syntax-check script2.yml
+
+* PlayBook for Installing and Starting a Package
+
+vi script3.yml
+---
+- name: Install and Start the Service
+  hosts: localhost
+
+  tasks:
+  - name: Installing nginx
+    yum: 
+      name: nginx
+      state: present
+  - name: Starting the nginx service
+    service: nginx
+    state: started
+    enabled: true
+:wq!
+ansible-playbook --syntax-check script3.yml
+systemctl status nginx.service
+     
+Disclaimer:
+-----------
+---
+- name: Install and start Nginx
+  hosts: webservers # Assuming 'webservers' is defined in your Ansible inventory
+  become: true #Tasks should be run with sudo privilages
+  
+  tasks:
+  - name: Install Nginx
+    yum:  #Using the yum module for package manageme module for package
+     name: nginx #Name of the package
+     state: present #Ensure the package is installed
+
+  - name: Start Nginx
+    service: #Using the service module to manage the service
+     name: nginx
+     state: started
+     enabled: true #Ensure Nginx is enabled to start on boot
+-> Go to ansible Modules
+-> Search Manage services
+less hosts
+vi hosts
+10.211.55.5 #Edit
+ansible-inventory --list
+ansible all -m ping 
+cd playbooks/
+
+vi script4.yml
+---
+- name: First Basic PB
+  hosts: all #webservers
+
+  tasks: 
+  - name: Test Connectivity
+    ping:
+  - name: "Print Output" 
+    debug: msg="Alright!!"
+:wq!
+ansible-playbook --syntax-check script4.yml
+
+vi script5.yml
+---
+- name: Install and start Nginx
+  hosts: all # Assuming 'webservers' is defined in your Ansible inventory
+  become: true #Tasks should be run with sudo privilages
+  
+  tasks:
+  - name: Install Nginx
+    yum:  #Using the yum module for package manageme module for package
+     name: nginx #Name of the package
+     state: present #Ensure the package is installed
+
+  - name: Start Nginx
+    service: #Using the service module to manage the service
+     name: nginx
+     state: started
+     enabled: true #Ensure Nginx is enabled to start on boot
+:wq!
+ansible-playbook --syntax-check script5.yml
+-> Copy files on Remote Servers
+vim script6.yml
+---
+- name: Copying files to remote
+  hosts: all
+ 
+  tasks:
+  - name: Copy files
+    copy:
+      src: /root/myfile.txt
+      dest: /tmp/
+:wq!
+cat script6.yml
+touch /root/myfile.txt
+echo Hello> /root/myfile.txt
+ansible-playbook script6.yml
+ls -l myfile.txt
+
+vim script7.yml
+---
+- name: Copying files to remote
+  hosts: all
+ 
+  tasks:
+  - name: Copy files
+    copy:
+      src: /root/myfile.txt
+      dest: /tmp/
+      owner: shivam
+      group: paul
+      mode: 0777 or ugo=rw #Permission
+      backup: true
+:wq!
+ansible-playbook script7.yml
+ls -l myfile.txt
+echo "hello buddy"> /root/myfile.txt
+
+
+Ansible file Module:
+--------------------
+vi script8.yml
+---
+- name: File Module
+  hosts: all
+  tasks:
+  - name: Creating a file
+    file: 
+     path: /tmp/newfile.txt
+#Phase1
+     state: touch
+#Phase 2
+     owner: paul
+     group:paul
+#Phase 3
+     mode: u=rwx,g=rw,o=r
+#Phase4
+  - name: Creating a Directory
+    file:
+      path: /tmp/myfolder
+#Phase5
+      state:directory
+:wq!
+ansible-playbook script8.yml
+ls -ltr
+ls -l newfile.txt
+
+vi script9.yml
+---
+- name: File Module
+  hosts: all
+  tasks:
+  - name: Creating a file
+    file: 
+     path: /tmp/newfile.txt
+#Phase1
+     state: absent
+#Phase 2
+     owner: paul
+     group:paul
+#Phase 3
+     mode: u=rwx,g=rw,o=r
+#Phase4
+  - name: Creating a Directory
+    file:
+      path: /tmp/myfolder
+#Phase5
+      state:directory/absent
+:wq!
+ansible-playbook script9.yml
+
+vi script10.yml
+---
+- name: change permissions
+  hosts: all
+  tasks:
+  - name: change perm
+    file:
+      path: /tmp/myfile.txt
+      mode: u=r,g=rw
+:wq!
+ansible-playbook script10.yml
+ls -l myfile.txt
+
+RUN A SCRIPT ON REMOTE :
+------------------------
+-> Goto remote server
+vi test.sh
+#!bin/bash
+
+echo "Hello Buddy"
+touch /tmp/script/testscriptfile
+:wq!
+chmod u+x test.sh
+ls -ltr
+./test.sh
+ls
+rm testscriptfile
+y
+pwd
+-> Go to webserver Instance
+
+vi script11.yml
+---
+- name: Run a script
+  hosts: all
+  tasks:
+  - name: Run script
+    shell: ./test.sh >> test.log
+    args:
+      chdir: /tmp/script/
+      creates: test.log
+:wq!
+ansible-playbook script11.yml
+-> Goto remote server
+ls
+./test.sh
+cat test.log
+ 
+CREATING CRON JOB ON REMOTE 
+---------------------------
+vi script12.yml
+---
+- name: Cron Setup
+  hosts: all
+  tasks:
+  - name: Add Cron Job
+    cron:
+      minute: 30
+      hour: 18
+      day: 15 
+      month: "*"
+      weekday: "*"
+      user: paul
+      job: /tmp/script/test.sh
+
+
+
+:wq!
+ansible-playbook script12.yml
+-> Go to remote server
+crontab -l
+
+-> Go to webserver Instance
+-> To remove cron job
+vi script13.yml
+---
+- name: Modify Cron
+  hosts: all
+  tasks:
+  - name: Remove Cron Job
+    cron:
+      name: Run Test Script
+      state: absent
+      user: paul
+
+:wq!
+ansible-playbook script13.yml
+-> Go to remote server Instance
+crontab -l
+
+-> Go to webserver Instance
+vi script14.yml
+---
+- name: Cron Setup
+  hosts: all
+  tasks:
+  - name: Add Cron Job
+    cron:
+      minute: 30
+      hour: 20
+      day: 15 
+      month: "*"
+      weekday: "*"
+      user: paul
+      job: /tmp/script/test.sh
+:wq!
+ansible-playbook script14.yml
+-> Go to remote server Instance
+crontab -l
+-> Go to webserver Instance
+vi script15.yml
+---
+- name: Cron Setup
+  hosts: all
+  tasks:
+  - name: Add Cron Job
+    cron:
+      minute: 30
+      hour: 20
+      day: 15 
+      month: "*"
+      weekday: "*"
+      user: paul
+      job: /tmp/script/test.sh
+      disabled: yes
+:wq!
+ansible-playbook script15.yml
+
+-> Go to remote server Instance
+crontab -l
+
+SETTING ENVIRONMENT VARIABLE (ENV) VIA ANSIBLE
+----------------------------------------------
+vi script16.yml
+---
+- name: Modify Cron
+  hosts: all
+
+  tasks:
+  - name: Remove Cron Job
+    cron:
+      name: VAR
+      env: yes
+      user:paul
+      job: /tmp/script/test.sh
+      insertbefore: PATH
+
+:wq!
+ansible-playbook script16.yml
+crontab -l
+
+vi script17.yml
+---
+- name: Modify Cron
+  hosts: all
+
+  tasks:
+  - name: Remove Cron Job
+    cron:
+      name: VARR
+      env: yes
+      user:paul
+      job: /tmp/script/test.sh
+      insertbefore: PATH
+
+:wq!
+ansible-playbook script17.yml
+crontab -l
+
+vi script18.yml
+---
+- name: Modify Cron
+  hosts: all
+
+  tasks:
+  - name: Remove Cron Job
+    cron:
+      name: VARR
+      env: yes
+      user:paul
+      job: /tmp/script/test.sh
+      insertbefore: PATH
+      state: absent
+
+:wq!
+ansible-playbook script18.yml
+crontab -l
+
+CREATING USER ON REMOTE
+------------------------
+-> Go to Webserver
+ls -ltr
+vi script19.yml
+---
+- name: User Management
+  hosts: all
+  
+  tasks:
+  - name: User Creation
+    user:
+      name: nick
+      comment: New user adding for QA Team
+      home: /home/nick # Default
+      shell: /bin/bash
+:wq!
+ansible-playbook script19.yml
+-> Go to remote server 
+id nick
+ls -l /home
+
+-> Go to Remote server
+groupadd QA
+cat /etc/group 
+
+-> Go to Webserver
+ls -ltr
+vi script20.yml
+---
+- name: User Management
+  hosts: all
+  
+  tasks:
+  - name: User Creation
+    user:
+      name: nick
+      comment: New user adding for QA Team
+      home: /home/nick # Default
+      shell: /bin/bash
+      group: QA
+:wq!
+ansible-playbook script20.yml
+-> Go to Remote server
+id nick
+
+-> Go to Webserver
+ls -ltr
+vi script21.yml
+---
+- name: User Management
+  hosts: all
+  
+  tasks:
+  - name: User Creation
+    user:
+      name: nick
+      comment: New user adding for QA Team
+      home: /home/nick # Default
+      shell: /bin/bash
+      groups: QA,nick
+:wq!
+ansible-playbook script21.yml
+
+->Go to Remote server
+id nick
+
+USERS DELETE AND REMOVE
+-----------------------
+-> Goto webserver Instance
+vi script22.yml
+---
+- name: User Management
+  hosts: all
+  
+  tasks:
+  - name: User Creation
+    user:
+      name: nick
+      comment: New user adding for QA Team
+      home: /home/nick # Default
+      shell: /bin/bash
+      groups: QA,nick
+      state: absent #Deleted USER
+      remove: yes #Removed User Data also.
+:wq!
+ansible-playbook script22.yml
+
+->Goto Remote server Instance
+id nick
+ls -l /home
+
+ADD/UPDATE PASSWORD
+-------------------
+vi script23.yml
+---
+- name: Set Password
+  hosts: all
+  
+  tasks: 
+  - name: Set passwd
+    user:
+      name: nick
+      user:
+        name: nick
+        update_password: always
+        password: "{{'abc123' | password_hash('sha512')}}"
+:wq!
+ansible-playbook script23.yml
+
+-> Goto Remote Instance
+su -nick
+Password: abc123
+
+FIND AND STOP PROCESS
+---------------------
+-> Goto Remote Instance
+systemctl status nginx
+pgrep nginx
+pgrep nginx | xargs kill
+pgrep nginx
+systemctl start nginx
+pgrep nginx
+
+vi script24.yml
+---
+- name: Kill a Process
+  hosts: all
+ 
+  tasks:
+  - name: Find a process and kill it
+    ignore_error: yes
+    shell: "pgrep nginx | xargs kill"
+:wq!
+ansible-playbook script24.yml
+pgrep nginx
+ansible-playbook script24.yml
+
+pgrep nginx
+vi script25.yml
+---
+- name: Kill a Process
+  hosts: all
+ 
+  tasks:
+  - name: Find a process and kill it
+    ignore_error: yes
+    shell: "pgrep nginx | xargs kill"
+  - name: Start the service
+    service:
+      name: nginx
+      state: started
+
+:wq!
+ansible-playbook script25.yml
+pgrep nginx
+
+DOWNLOAD FILE FROM INTERNET
+----------------------------
+-> Goto WebServer Instance
+vi script26.yml
+---
+- name: Download Files
+  hosts: all
+ 
+  tasks:
+  - name: Download File
+    get_url:
+      url:https://xxxxxxxxxxxxxxxxxxxxxxxx
+      dest: /tmp/script/
+      owner: paul
+      group: paul
+      mode: 0777
+:wq!
+ansible-playbook script26.yml    
+
+-> Goto Remote Instance
+ls 
+ls -ltr
+
+ENABLE FIREWALL SERVICE OR PORT
+-------------------------------
+-> Goto Remote Instance
+systemctl status nginx
+ifconfig
+#Copy IP
+
+-> Goto Webserver Instance
+
+vi script27.yml
+---
+- name: Firewall changes
+  hosts: all
+ 
+  tasks:
+  - name: Enable a service in firewalld
+    firewalld:
+      port: 80/tcp
+      permanent: true
+      state: enabled
+  - name: Reload the firewalld
+    service:
+      name: firewalld
+      state: reloaded
+:wq!
+ansible-playbook script27.yml
+
+-> Goto Remote Instance
+# Access IP in Web Browser
+firewall-cmd --get-services | grep httpd
+
+RUN PLAYBOOK WITH SUDO USER
+---------------------------
+-> Goto Webserver Instance
+ssh-keygen
+ssh-copy-id paul@xxx.xxx.xxx
+ifconfig
+ansible-playbook script27.yml
+ls -ltr
+cd /tmp/ansible/playbooks/ 
+
+vi script27.yml
+---
+- name: Firewall changes
+  hosts: all
+  become: true #As a SUDO Privillaged
+ 
+  tasks:
+  - name: Enable a service in firewalld
+    firewalld:
+      port: 80/tcp
+      permanent: true
+      state: enabled
+  - name: Reload the firewalld
+    service:
+      name: firewalld
+      state: reloaded
+:wq!
+ansible-playbook --ask-become-pass script27.yml
+BECOME password: 
+
+TASK WITH ANSIBLE COMMANDS
+--------------------------
+* Ansible Ad Hoc Tasks
+syntax: ansible <host-pattern> -a "<module arguments>" -u <username> -b
+
+ansible myserver -m command -a "df-h" #myserver is host or group or IP or all using and -m represent module and command represent module-name -a for argument
+
+-> Goto WebServer Instance
+ansible localhost -m ping
+ansible all -m ping
+ansible paul@xxxx.x.x.x.xx.x -m copy -a "src=/home/paul/paulfile dest=/tmp/script/ mode=0777" -b --ask-become-pass
+ls -ltr
+
+ansible all -m -a "name=nginx state=reloaded"
+ansible all -m shell -a "/tmp/script/test.sh"
+ansible all -m command -a "free -h"
+ansible all -m command -a "df -h"
+ansible all -m yum -a "name=vim state=present"
+
+TAGS IN ANSIBLE
+---------------
+ls -ltr
+
+vi script28.yml
+---
+- name: Install ansd Start the Service
+  hosts: all
+  
+  tasks:
+  - name: Installing nging
+    yum:
+      name: nginx
+      state: present
+    tags: i-nginx
+
+  - name: Starting the nginx service
+    service:
+      name: nginx
+      state: started
+      enables: true
+    tags: ss-nginx
+:wq!
+ansible-playbook script28.yml --list-tags
+ansible-playbook script28.yml -t i-nginx
+ansible-playbook script28.yml --skip-tags ss-nginx #skip nginx tasks
+
+VARIABLES IN ANSIBLE
+--------------------
+vi script29.yml
+---
+- name: Install ansd Start the Service
+  hosts: all
+  vars:
+    - app: nginx  
+ 
+  tasks:
+  - name: Installing nging
+    yum:
+      name: "{{ app }}"
+      state: present
+    tags: i-nginx
+
+  - name: Starting the nginx service
+    service:
+      name: "{{ app }}"
+      state: started
+      enables: true
+    tags: ss-nginx
+:wq!
+ansible-playbook script29.yml
+
+-> Goto Webserver Instance
+less hosts
+vi hosts
+serverA ansible_host=10.xxx.x.x.xx.x #Edit 
+:wq!
+ansible servarA -m ping
+
+HANDLERS
+--------
+
+vi script30.yml
+---
+- name: Firewall changes
+  hosts: all
+  become: true
+ 
+  tasks:
+  - name: Enable a service in firewalld
+    firewalld:
+      port: 80/tcp
+      permanent: true
+      state: disabled
+    notify:
+      - Reload firewalld
+ 
+  handlers:
+  - name: Reload firewalld
+    service:
+      name: firewalld
+      state: reloaded
+:wq!
+ansible-plabook script30.yml
+
+CONDITIONS IN ANSIBLE
+---------------------
+vi script31.yml
+---
+- name: Installing Httpd
+  hosts: all
+  
+  tasks:
+  - name: Install Httpd on RedHat
+    yum:
+      name: httpd
+      state: present
+    when: ansible_os_family == "RedHat"
+
+  - name: Install apache2 on Ubuntu
+    apt:
+      name: apache2
+      state: present
+    when: ansible_os_family == "Ubuntu"
+:wq!
+ansible-playbook script31.yml
+
+Syntax:-ansible localhost -m setup
+-------
+ansible serverA -m setup
+
+ANSIBLE LOOPS:
+-------------
+vi script32.yml
+---
+- name: User Mgm
+  hosts: all
+ 
+  tasks:
+  - name: User Creation
+    user:
+      name: "{{ item }}"
+      comment: new user adding for QA Team
+      shell: /bin/bash
+    loop:
+      - Raju
+      - Sham
+
+:wq!
+ansible-playbook script32.yml
+
+vi script33.yml
+---
+- name: Install and Start the service
+  hosts: all
+  vars:
+    - apps: [yum,httpd,vim,telnet]
+
+  tasks:
+  - name: Insalling nginx
+    yum: 
+      name: "{{ item }}"
+      state: present
+    tags: i-nginx
+    with_items: "{{ apps }}" 
+:wq!
+ansible-playbook script33.yml
+
+ANSIBLE ROLES :
+---------------
+* An Ansible role is a structure way of grouping together various functionalities and making it easier
+  to reuse and share common setup tasks.
+
+USE CASE:
+---------
+* Install apache httpd webserver on remote server
+* Place our custom HTML File to use
+* Start the service
+* Enable service in firewall
+* Reload the Fireewall
+
+Syntax: ansible-galaxy init role_name 
+-------
+ansible-galaxy init httpd_setup
+ls
+cd httpd_setup/
+ls -ltr
+cd tasks/
+ls
+
+vi main.yml
+---
+- name: Install Httpd
+  yum:
+    name: httpd
+    state: present
+  become: true
+
+- name: Place custom HTML file
+  copy:
+    src:
+    dest: /var/www/html/index.html
+  become: true
+:wq!
+cd files/
+ls
+cp /tmp/index.html .
+pwd
+ls
+less index.html
+cd tasks/
+
+vi main.yml
+---
+- name: Install Httpd
+  yum:
+    name: httpd
+    state: present
+  become: true
+
+- name: Place custom HTML file
+  copy:
+    src: index.html
+    dest: /var/www/html/index.html
+  become: true
+
+- name: Start the service
+  service:
+    name: httpd
+    state: started
+    enabled: yes
+  become: true
+
+:wq!
+
+cd vars/
+ls
+vi main.yml
+# vars file for httpd_setup
+
+httpd_package_name: httpd
+html_file_path: /var/www/html/index.html
+:wq!
+cd ../tasks/
+
+vi main.yml
+---
+- name: Install Httpd
+  yum:
+    name: "{{ httpd_package_name }}"
+    state: present
+  become: true
+
+- name: Place custom HTML file
+  copy:
+    src: index.html
+    dest: /var/www/html/index.html
+  become: true
+
+- name: Start the service
+  service:
+    name: "{{ httpd_package_name }}"
+    state: started
+    enabled: yes
+  become: true
+
+:wq!
+cd ..
+cd ..
+ls
+ansible-galaxy init fwd_service
+ls
+cd tasks/
+ls
+
+vi main.yml
+---
+# tasks file for fwd_service
+- name: Enable a service in firewalld
+  firewalld:
+    service: http
+    state: enabled
+    permanent: true
+  become: true
+  when: ansible_os_family == "RedHat"
+:wq!
+cd ../vars/
+vi main.yml
+# vars file for fwd_service
+service_name: http
+:wq!
+cd ../tasks/
+vi main.yml
+---
+# tasks file for fwd_service
+- name: Enable a service in firewalld
+  firewalld:
+    service: "{{ service_name }}"
+    state: enabled
+    permanent: true
+  become: true
+  when: ansible_os_family == "RedHat"
+:wq!
+cd ..
+ls
+cd handlers/
+ls
+vi main.yml
+- name: Reload Firewall
+  service:
+    name: firewalld
+    state: reloaded
+  become: true
+:wq!
+cd ../tasks/
+
+vi main.yml
+---
+# tasks file for fwd_service
+- name: Enable a service in firewalld
+  firewalld:
+    service: "{{ service_name }}"
+    state: enabled
+    permanent: true
+  become: true
+  when: ansible_os_family == "RedHat"
+  notify: Reload Firewall
+:wq!
+cd playbooks/
+
+vi roles_demo.yml
+---
+- name: Install httpd and Firewall changes
+  hosts: all
+  roles: 
+    - httpd_setup
+    - fwd_service
+:wq!
+ansible-playbook roles demo.yml
+-> Goto Remote Instance 
+Pick and Push IP On Browser
+ 
+REDHAT ANSIBLE TOWER
+---------------------
+* A web-based UI
+* Centralized Management
+* Job Scheduling
+* Reporting and Analytics
+* Integrate with ticketing system tool
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

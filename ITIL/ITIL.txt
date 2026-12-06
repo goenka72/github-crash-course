@@ -1,0 +1,1154 @@
+ITIL (IT Infrastructure Library) Provides a framework of Best Practice
+Guidance for IT Service Management and since its creation, ITIL has grown to
+Become the most widely accepted approach to IT Service Management in the World.
+
+
+
+
+
+ITIL Stages->
+-------------
+Service Strategy
+Service Design
+Service Transition
+Service Operation
+Continual Service Improvement 
+
+Service 
+-------
+A Service is a means of deliveling value to customers by facilating outcomes
+Customers want to achieve witout the ownership of specific costs and risks.
+A simple example of a customer outcome that could be facilitated by an IT
+Service might be: "Sales people spending more time interacting with customers"
+facilitated by "a remote access service that enables reliable access to corporate sales systems
+from sales people's laptops".
+
+Why Service Management
+-----------------------
+The outcomes that customers want to achieve are the reason why they
+purchase or use the service. The value of the service to the customer is
+directly dependent on how well it facilitates these outcomes. Service
+Management is what enables a service provider to understand the services
+they are providing, to ensure that the services really do facilitate the
+outcomes their customers want to achieve, to understand the value of the 
+services to their customers, and to understand and manage all of the costs
+and risks Associated with those Services.
+
+Service Management
+-------------------
+
+Service MAnagement is a set of specialized organizational capabilities foe
+providing value to customers in the form of services.
+
+Specialized Organizational Capabilities
+---------------------------------------
+
+These "Specialized Organizational Capabilities" are described in this pocket
+guide. They include all of the processes, Methods, functions, roles and
+activities that a Service Provider uses to enable them to seliver services to
+their customers.
+
+Service Management is Concerned with more than just delivering services.
+Each service, process or infrastructure component has a lifecycle, and service
+management considers the lifecycle from strategy through design and transition to operation and
+continual improvement.
+
+Input Vs Outcomes
+-----------------
+The inputs to service management are the resources and capabilities that
+represent the assets of the service provider. The outputs are the services
+that provide value to the customers.
+
+Service Knowledge Management System
+-----------------------------------
+
+All service solutions and activities should be driven by business
+needs and requirements. Within this context They Must be also reflect
+the strategies and policies of the service provider organization, as 
+indicated in Given Figure.
+
+The Diagram illustrates how the service lifecycle is initiated from a change in requirements in the Business.
+
+These Requirements are identified and agreed within the Service
+Strategy stage within a Service Level Package (SLP) and a defined set
+of business outcomes.
+
+This passes to the Service Design stage where a service solution is
+produced together with a Service Design Package (SDP) containing
+everything Necessary to take this through the remaining
+stages of the lifecycle.
+
+The SDP passes to the Service Transition stage, where the service is
+evaluated, tested and validated, the Service Knowledge Management System (SKMS)
+is updated, and the service is transitioned into the live environment, where it enters the Service
+Operation stage.
+
+Wherever possible, Continual Service Improvement identifies
+Opportunities for the improvement of weaknesses or failures
+anywhere within any of the lifecycle stages.
+
+Purpose Of Service Strategy
+---------------------------
+
+In Service Strategy Service Provider grounded upon fundamental Acknowleggment that Customer is buy
+Service not Product therefore the successful service provider must be percieved by the customer to 
+delivery enough value that customer wants in the form of outcomes.
+
+In service Strategy Service Provider also understands that Service is designed for specific business Unit,
+multiple business Unit or working as external service provider serving multiple external business. The
+started adopted must be provide enough value to customer an all of the provider's stakeholders
+
+Irrespective of the context in which the service provider operates, Its service startegy must also be
+based upon a strong recognition of the existence of competition, an awareness that each side has
+choices, and a view of how that service provider will differentiate itself from the competition. All
+providers need a service strategy..
+
+Key Concept Of Service Strategy
+-------------------------------
+- 4 Ps of Service Strategy
+- Competition and Market Space
+- Service Value
+- Service Provider Types
+- Service Management as strategy Asset
+- Critical Success Factor
+- Service Oriented Accounting
+- Service Provision Model
+- Organizational Design and Development
+
+4 Ps Of Strategy
+----------------
+
+Perspective: 
+------------
+Perspective is your vision and Direction for the services you will provide, and is achieved
+through discussions with your stakeholders.
+
+Position:
+---------
+Position is how you will segregate from your competitors. that is, what us your
+Unique value proposition? As sound position guides you in both what to do and what not to do
+based on your ability to differentiate yourself from the competition.
+
+Plan:
+-----
+Plan Describes how you will achieve the established goals and objectives. It focuses
+on financial budgets, your portfolio of services, new service development, investments in service
+asset and improvement plans.
+
+Pattern:
+--------
+Pattern represents consitent decisions and actions over time; thatis, the
+organizations fundamental way of doing things. It is embedded in the way you do business.
+Management Systems, organization, policies, processes, schedules and budgets all have discernable patterns. Patterns can be
+a source of competitive Advantage.
+
+Competition And Market Space
+-----------------------------
+Every service Provider is subject to competitive forces.
+
+All service providers and customers operate in one or more internal or external market spaces. The
+service provider must strive to achieve a better understanding than its competitors of the dynamics
+of the market space, Its customers within it, and the combination of critical success factors that are
+unique to that market space.
+
+Service Value
+-------------
+Defined in terms of the customer's perceived business outcomes, and describes in terms
+of the combination of two components:
+  
+Service Utility
+---------------
+What the customer gets in terms of outcomes supported and / or constraints removed
+
+Service Warranty
+----------------
+How the service is delivered and its fitness for use, In terms of Availability, capacity,
+continuity and security.
+
+Service Provider Types
+----------------------
+Exists within an organization solely to deliver service to one specific business unit
+
+Services multiple business units in the same organization
+
+Operates as an external service provider serving multiple external customers.
+
+Service Management as strategic Asset
+------------------------------------
+The use of ITIL to transform service Management Capabilities
+into strategic assets, by using Service Management to provide the basis for core competency, distinctive
+performance and durable advantage, and increase the service provider's potential from their resources
+and capabilities.
+
+Resource:
+---------
+The direct inputs for the production of services, e.g. financial, capital, infrastructure, Applications, Information and People.
+
+Capabilities:
+-------------
+The provider's ability (in terms of management, organization, processes, knowledge and people) to coordinate, control and deploy resources.
+
+Critical Success Factor
+-----------------------
+(CFS): The Identification, Measurementand periodic review of CSFs to determine the service assets required to successfully implement
+the sesired service strategy.
+
+Service Oriented Accounting
+---------------------------
+Using financial Management to understand services in terms of consumption and provisioning, and
+achieve translation between coporate finacial systems and service Management.
+
+Service Provisioning Model
+--------------------------
+Categorization and Analysis of the various models that may be selected by 
+customers and used by service providers to source and deliver services, and the financial Management impacts of 
+on-shore, off-shore or near-shore variants:
+
+ Managed Service
+ ---------------
+The Provisioning of multiple services to one or more business units through shared
+Infrastructure and Resources.
+
+ Utility:
+ --------
+Services are provided on the basis of how much is requires by each customer, how often, and at what times the customer needs them.
+
+Organiztion Design and Development
+----------------------------------
+Achieving an Ongoing shape and structure to the service provider's organization that enables the
+service strategy. Considerations include:
+
+ Organizational Development Stages
+ ---------------------------------
+Delivering services through network, direction, delegation,
+coordination or collaboration depending on the evolutionary state of the organization.
+
+ Sourcing Strategy
+ -----------------
+Making informed decisions on service sourcing in terms of internal services,
+shared services, full service outsourcing, prime consortium or selective outsourcing
+
+ Service Analytics
+ -----------------
+Using technology to help achieve an understanding of the performance of a service
+through Analysis.
+
+ Service Interfaces
+ ------------------
+The Mechanisms by which users and other processes interact with each service
+
+ Risk Management
+ ---------------
+Mapping and Managing the portfolio of risks underlying a service portfolio.
+
+Key Process and Activities Of Service Strategy
+----------------------------------------------
+There are three key Process and Activities involved in Service Strategy.
+ - Financial Management
+ - Service Portfolio Management
+ - Demand Management
+
+Financial Management
+--------------------
+Financial Management is One of the key Process to Management of Budget, Account and charging
+Requirements to IT Service Provider. It Provides the Mapping of IT and Business in finacial terms, of the
+IT Services Value and Assets value underlying the Provisioning of those service and Operational
+forecasting.
+
+IT Finacial Management Responsibilities and Activities do not exit solely within the IT finance and
+Accounting domain. Many parts of the organization interact to generate and use IT financial Information;
+gathering, allotment, sharing, keeping and Maintaining the financial data they need,
+enabling the giving out of information to feed critical decisions and activities.
+
+Service Portfolio Management
+----------------------------
+SPM involves pre-emptive controlling of the investment across the service lifecycle, containing those
+services which are to be designed or under pipeline of transition, as well as live servics defined in the 
+several service catalogues and retired services. SPM is an ongoing process, which includes the following:
+ - Define: Inventory services, ensure Business cases and validate portfolio data
+ - Analyze: Maximize portfolio value, align and prioritize and Balance supply and Demand.
+ - Charter: Communicate Decisions, Allocate resources and charter services.
+
+Demand Management
+-----------------
+Demant MAnagement is a core part of service management. Badly Managed demand is a source of risk
+of service providers because of uncertainty in demand. Excess capacity produces cost without creating
+value that provides a basis for cost recovery.
+
+Demand Management is used to understand and influence customer demand for ervices and the 
+Service Provider is Responsible for provision of capacity to meet these demands. At a strategic level this
+can involve analysis of patterns of business activity and user profiles. At a strategic level it can involve
+use of variance charging to encourage to use IT services at less busy times.
+
+A Service Level Package (SLP) Defines the level of utility and warranty for a Service Package and is 
+designed to meet the needs of a pattern of business activity.
+
+Key Responsibilities Of Service Strategy
+----------------------------------------
+There are Three Roles involves in Service Strategy and have some Associated Responsibilities to executer successful Service Strategy.
+
+ - Business Relationship Manager (BRM)
+ - Product Manager (PM)
+ - Chief Sourcing Officer (CSO)
+
+Business Relationship Manager
+-----------------------------
+BRM's is Responsible for establishing a durable Business Relationship with the client by Understanding
+The customer's Business and their customer outcomes.
+BRM's work closely with the Product Managers to discuss Productive capacity on Behalf of customers.
+
+Product Manager
+---------------
+PM's is responsible for developing and managing services across the life-cycle,
+and productive capacity, service pipeline, and the services, solutions and packages that are presented in
+the service catalogues.
+
+Chief Sourcing Officer
+----------------------
+Chief Sourcing Officer (CSO): The CSO is the Champion of the sourcing strategy within Organization,
+responsible for leading and directing the sourcing office and development of the sourcing startegy in
+close conjunction with the CIO.
+
+Service Design
+--------------
+Service Design is a third stage service lifecycle have core value within the Service Management after
+Service Strategies where Design team collect Service Level Package for Service Strategy team design the
+Service to meet Customer needs and Create a SDP (Service Design Package) which have to hand over to
+Service Transition Process.
+
+Service Design Definition
+-------------------------
+The design of suitable IT services, including their structural design, procedures, plans, policies and
+Documentation, to meet current and upcoming agrees Business Requirements.
+
+Service Design Objectives
+-------------------------
+The Objectives of Service Design are Design services for Business to Meet the targeted outcomes of the Business, where the core elements are
+ - New or Changed Services
+ - Service Management System / Tools
+ - Technology Architecture and Management System
+ - Process, Roles and Capabilities
+ - Measurement Metrics of Designed Serrvices.
+
+4 Ps Of Service Design
+----------------------
+Peoples:
+--------
+Skills and Competencies involved in Provision of Services.
+
+Products:
+---------
+Product is the tool or system which is used to delivering Service
+
+Processes:
+----------
+Process, Roles and Activities involved in Services
+
+Partners:
+---------
+Vendors, Manufatures and Suppliers Assist and Support in Service Provision.
+
+Key Processes Of Service Design
+-------------------------------
+There are 7 given key Processes of Service Design given Below.
+ - Availability Management
+ - Capacity Management
+ - ITSCM (Disaster Recovery)
+ - Service Level Management
+ - Supplier Management
+ - Information Security Management
+ - Service Catalogue Management
+
+Availability Management
+-----------------------
+Availability Management is maintaining the Uptime of Service and in Availability management we focus
+on all availability related issue, relating to service component and resources, and ensure that availability
+is measure and attained in all targeted area according to current and upcoming needs of Business, there
+are two parts of Availability management tightly interconnected.
+
+Reactive Activities
+-------------------
+Reactive Activities are the activies perform after occuring of Event, Incident or Problem.
+
+
+ Proactive Activities
+ --------------------
+Are Activities performed during planning and Designing of Service in Availability 
+Management we focus on the Availability, Maintaining and Service Ability of service.
+
+Capacity Management
+--------------------
+In Capacity Management we focus on business requirement, Service and Component of Capacity Management across service lifestyle
+and on design stage we discuss and manages the key factors to Capacity Management.
+
+The Purpose of Capacity Management is to focus and Management of all capacity and Performance
+related issue, related to Service and resources that are our service and Resources are well matched as
+per agree Business demands.
+
+The Capacity Management Information System (CMIS) is the ketstone of a successful Capacity
+Managemeny process. Information contained within the CMIS is stored and analyzed by all the sub-process of Capacity Management for the
+Provision of technical and management reports, including
+the Capacity Plan.
+
+ITSCM
+-----
+As technology is core component of business and high availability it is critical to the survival of the
+business we can attain this by reducing risk and recovery option.
+
+ITSCM is used to maintain recovey capabilities with in service to match the agrees needs and
+requirements of service baically ITSCM is set activities perform throughout the whole service
+lifecycle to make sure will reaming continue and in case of any outage in services we must have
+a recovery Plan.
+
+Service Level Management
+------------------------
+SLM negotiates, agrees and documents appropriate IT service targets with the Business, and then
+monitors and produces reports on delivery against the agreed level of service.
+
+The purpose of the SLM process is to ensure that all operational services and their performance are
+measured in a consistent, professional manner throughout the IT organization, and that the services
+and the reports produced meet the needs of the business and customers.
+
+The main information provided by the SLM process includes Service Level Agreements (SLA),
+Operational Level Agreements (OLA) and Other Support Agreements, and the production of the Service Impovement Plan (SIP) and the Service Quality Plan.
+
+Supplier Management
+-------------------
+The Supplier Management process is used to ensures that Services and Suppliers are managed to meet IT service targets and business prospects.
+
+The purpose of the Supplier Management process is to obtain value for money from suppliers and to
+ensure that suppliers perform to the targets contained within their contracts and Agreements, while
+conforming to all of the terms and conditions.
+
+The Supplier and Contract Database (SCD) is a vital source of Information on suppliers and contracts and
+should contain all of the information necessary for the management of suppliers, contracts and their
+associated services.
+
+Service Catalogue Management
+----------------------------
+The Service Catalogue provides a central source of information on the IT services delivered to the 
+business by the service provider organiztion, ensuring that business areas can view an accurate,
+consistent picture of the IT services available, their details and status.
+
+The purpose of Service Catalogue Managment (SCM) is to provide a single, consistent source of
+information on all of the agreed services, and ensure that it is widely available to those who are approved to access it.
+
+The key Information within SCM process is that contained within the Service Catalogue. The main
+input for this information comes from the Service Portfolio and the business via either the Business
+Relationship Management or the Service Level MAnagement Processes.
+
+IT Security Management
+-----------------------
+ISM neesa to be considered within the overall corporate governance framework. Corporate governance
+is the set of responsibilities and practices exercised by the board and executive management with the goal of providing
+strategic direction, ensuring that the objectives are achieved, ascertaining that the risks are being managed Appropriately,
+and verifying that the enterprise's resources are used effectively.
+
+The Purpose of the ISM process is to align IT security with Business security and ensure that Information
+security is effectively managed in all service ans Service Management Activities, such that:
+
+Service Design Roles
+--------------------
+Key Roles and Responsibilities The key roles involved within the Service Design avtivities and processes are:
+
+1. Service Design Manager:
+   -----------------------
+Responsible for all overall coordination and deployment of quality solution
+designs for services and processes
+
+2. IT Designer / Architect:
+   ------------------------
+Responsible for all overall Coordination and design of the requires technologies, architectures, strategies, designs and plans
+
+3. Service Catalogue Manager:
+   --------------------------
+Responsible for producing and Maintaining an accurate Service Catalogue.
+
+4. Service Level Manager:
+   ----------------------
+Responsible for ensuring that the service Quality levels are agreed and met Availability Manager is responsible for ensuring
+that all services meet their agreed Availability targets.
+
+5. IT Service Continuity Manager:
+   ------------------------------
+Responsible for ensuring that all services can be recovered in line with their agreed business needs, requirements and timescales
+
+7. Capacity Manager:
+   -----------------
+Responsible for ensuring that IT security is aligned with agreed Business security poicy risks, impacts and requirements.
+
+8. Supplier Manager:
+   -----------------
+Responsible for ensuring that vaue for money is obtained from all IT Suppliers and 
+contracts, and that underpinning contracts and Agreements are aligned with the needs of the Business.
+
+Service Transition
+------------------
+Purpose The role of Service Transition is to deliver services that are required by the Business into
+operational use. Service Transition delivers this by recieving the Service Design Package from the Service
+Design stage and Delivering into the Operational stage every Necessary element required for ongoing
+operation and support of that service. If business circumstances, assumptions or requirements have
+changed since design, then modifications may well be required during the Service Transition stage in
+order to deliver the required service.
+
+Service Transition focuses on implementing all aspects of the service, not just the application and how it
+is used in 'normal' circumstances. It needs to ensure that the service can operate in foreseeable
+extreme or abnormal circumstances, and that support for failiure or errors is Available. This requires
+sufficient understanding of:
+
+ - Potential business value and who it is delivered to/judged by
+ - Identification of all stakeholders within supplier, customer and other areas
+ - Application and adaption of service design, including arranging for modification of the design,
+   where the need is detected during transition.
+
+5 Steps Of Service Transition
+-----------------------------
+ - Build
+ - Deployment
+ - Testing
+ - User Acceptance
+ - Bed-in
+
+Good Service Transition
+-----------------------
+Set customer expectations
+
+Enable release integration
+
+Reduce performance variation
+
+Document and reduce known errors
+
+Minimize risk
+
+Ensure proper use of services
+
+Some things excluded
+ - Swapping failed device
+ - Adding new user
+ - Installing Standard Software
+
+Key Principle Of Service Transition:
+------------------------------------
+Service Transition is Supported by underlying principles that facilitate effective use of
+new / changed services. Key principles include:
+
+Understanding all services, their utility and warranties to transition a service effectively it is
+essential to know its nature and purpose in terms of the outcomes and / or removed business
+constraints (utilities) and the assurances that the utilities will be delivered (warranties).
+
+Establishing a formal Policy and common framework for Implementation of all required changes- consistency
+and comperehensiveness ensuresthat no services, stkeholders, occasions etc. are missed
+out and socause service failures.
+
+Supporting knowledge transfer, decision support and re-use of processes, systems and other
+elements - effective Service Transition is delivered by involving all relevant parties, ensuring
+appropriate knowledge is available and that work done is reusable in future similar circumstances.
+
+Anticipating and managing 'course corrections'- Being proactive andd determining likely course correction
+requirements, and when elements of a service do need to be adjusted, this is undertaken 
+logically and is fully documented.
+
+Ensuring involvement of Service Transition and Service requirements throughout the service lifecycle.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

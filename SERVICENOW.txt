@@ -1,3 +1,4 @@
+------------------------------
 Configure->
 Business Rules:72
 Client Scripts:30
@@ -23,4 +24,189 @@ XML
 JSON
 PDF
 Export Set
--------------------
+--------------------------------
+Topic 1: Introduction
+--------
+ServiceNow is a Company Which Support Ticketing and Communicate Enterprises Applications in IT Sectors.
+
+Course Structure:
+-----------------
+What is ServiceNow
+Release and Personal Development Environment (PDI)
+List & Forms
+Filter & Search
+Condition Builder
+Context Menu
+Modifying List & Forms
+
+Customization :
+---------------
+Server-Side vs Client Side
+UI Policies
+UI Actions
+Business Rules
+Client Scripts
+Data Policies and Script Includes
+Update Sets and Plugins
+
+Table & Fields:
+---------------
+Tables
+Fields and field type
+Table Structure and Schema Map
+Create Table and Fields
+
+User Administration:
+--------------------
+User & Groups
+Roles
+Access Control List (ACL)
+LDAP, SSO & Impersonation
+Client Scripts
+
+Core Applications:
+------------------
+Incident Management
+Service Level Agreement (SLA)
+Problem Management
+Change Management
+Configuration Management
+Service Catalog
+Knowledge Management
+Service Portal
+
+System Administration:
+----------------------
+Configuration & System Properties
+Dashboard & Troubleshooting
+Events & Notifications
+Workflows
+Import Sets
+Reporting
+
+* You Can Build Custom App & Create Chat Bot.
+
+Topic 2:
+--------
+What is ServiceNow ?
+* ServiceNow is an American Software Company based in Santa Clara , California
+* Founded in 2003 by Fred Luddy.
+* It was named as Glidesoft before.
+* 2006 it is named as ServiceNow.
+* It is a SAAS (Software as a Service).
+* Cloud computing platform allows employees to
+  Work the way they want to, not how software\dictates they have to.
+
+IT Service Management:
+----------------------
+Manage Incidents, problems and changes. It has many advanced features, analytics and insights that impacts the speed and delivery of IT.
+
+HR Management:
+--------------
+Leave Management, timesheet management, employee document management, new onboarding management, performance management, etc.
+
+Finance Operation Management:
+-----------------------------
+ServiceNowManages all the activities related to finance close and
+automates the financial processes.
+
+Products:
+---------
+* Overview of Customer Workflows
+* Customer Service Management
+* Field Service Management
+* Telecommunication Service Management
+* Order Management
+* Order Management for Technology Providers
+* Order Management of Telecommunications
+* Technology Provider Service Management
+* Healthcare and Life Sciences Service Management
+* Public Sector Digital Services
+
+Topic3:
+-------
+Servicenow Releases
+--------------------
+* Feature release,patch release and hot-fix
+* 6-8 month release cycle.
+* New UI, new apps, new features.
+Feature Release: Kingston 2018,London 2018,Madrid 2019,New York 2019
+---------------  Orlando 2020,Paris 2020,Quebec 2021,Rome 2021,San Diego 2022, Tokyo 2022 
+
+Topic 4: What are we going learn today?
+--------
+What is a record?
+* A Row in a spreadsheet
+* Which Contains Row and Column
+* Each record has a unique key(sys_id).
+  sys_id-9d385017c611228701d22104cc95c371
+
+What is List view?
+* Multiple records per page
+* Limited Fields
+* Filter & Sort Details
+What is Form view?
+* 1 record per page
+* More fields
+* More Control
+List view vs Form View
+
+Practical-
+---------
+search->incident->all
+search->incident.list
+search->incident.do #To new Table
+
+Topic 5:
+--------
+* Filter & Search
+incident.list
+* Wildcard Search Conditon
+  Syntax-            Search Criteria       Example
+  *[term]              contains            *david
+  !*[term]           does not contain      !*David
+  "*[term]"            equals              "=[David]"
+  !=[term]           does not equal        !=David
+  [term]%              starts with         Hey%
+  %[term]              ends with           %bye
+
+Wildcards->is,is not,is one of, is empty,is not empty,less than,greater than,less than or is,greater than or is, between, is anything, is same, is different
+example - In search Button type *network
+
+
+
+* Condition Builder and Breadcrumbs
+  
+Once you put some condition in search button Condition builder show
+
+Select and or to see breadcrumbs
+You can remove condition to click > sign 
+Breadcrumbs facilate forward and backward conditions.
+
+Topic 6:
+--------
+* List Control Menu
+* Column Options Menu
+* List Field Menu
+* Form Controls Menu
+* Form Field Menu
+* Related list Menu
+Do yourself practical
+
+Topic 7:
+-------- 
+* Personalize List
+  * It is user specific
+  * Add or remove field
+    incident.list
+* Configure List Layout
+  * Administrator contrlled
+  * Applied to the system
+* List Calculation and Control
+  configure->list calculation
+* Personalize Form
+* Configure Form Layout
+* Form Design
+
+
+

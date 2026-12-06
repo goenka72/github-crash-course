@@ -1,0 +1,68 @@
+CRETING A NEW TABLE
+====================
+CREATE TABLE person (
+  int INT,
+  name VARCHAR(100),
+  city VARCHAR(100)
+);
+EXECUTE
+
+ADDING DATA INTO A TABLE
+========================
+INSERT INTO person(id, name, city)
+VALUES (101, 'Raju', 'Delhi');
+	OR
+INSERT INTO students VALUES (101, "Rahul"); // IF COLUMN SEQUENCE IS SAME NOT CHANGE
+
+READING DATA
+=============
+SELECT * FROM PERSON; // * Means all DATA
+SELECT NAME FROM PERSON; // SINGLE COLUMN
+SELECT NAME,CITY FROM PERSON; // MULTIPLE COLUMN
+
+UPDATING DATA
+=============
+UPDATE person
+  SET city='London'
+  WHERE id=2; // KNOWN WHERE CLUASE
+
+DELETING DATA
+=============
+DELETE FROM STUDENTS
+  WHERE name= 'Raju';
+----------------------------------------------------
+CREATE TABLE EMPLOYEES(
+   emp_id SERIAL PRIMARY KEY,
+   fname VARCHAR(50) NOT NULL,
+   lname VARCHAR(50) NOT NULL,
+   email VARCHAR(100) NOT NULL UNIQUE,
+   dept VARCHAR(50),
+   salary DECIMAL(10,2) DEFAULT 30000.00,
+   hire_date NOT NULL  DEFAULT CURRENT_DATE
+);
+\c bank_db;
+\d employees;
+-3:37:58
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

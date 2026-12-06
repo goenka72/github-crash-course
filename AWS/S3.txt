@@ -1,0 +1,385 @@
+TYPES OF STORAGE
+----------------
+- SIMPLE STORAGE S3
+- ELASTIC FILE SYSTEM (EFS)
+- ELASTIC BLOCK STORAGE (EBS)
+- GLACIER (RENAME S3 GLACIER)
+- SNOWBALL
+
+AWS Offers a Complete Range of Cloud Storage Services to 
+Support Both Application and Archival Compliance Requirements.
+Select from Objects, file and Block Storage Services as well as
+Cloud data Migration options to start Designing the foundation of Your cloud IT Environment
+
+                            BLOCK V/S OBJECT STORAGE
+                            ------------------------
+Block Storage is Suitable for transactional databases,
+random read/write Loads and Structures Database Storage
+
+Block Storage Divides the data to be Stored in evently Sized Blocks(Data Chunk) for Instance , a file can be split into evenly sized Blocks Before it is  Stored
+
+Data Blocks Stored in Block Storage  Wouldnot Contain Metadata(Data Created , Data Modified, Content type etc)
+
+Block Storage only Keeps the Address(Index) Where the data Blocks are stored, it does not
+Core what is in that Block, just How to retrieve it when Required
+
+                                  OBJECT STORAGE
+                                  --------------
+Object Storage stores the files as a whole  and does not divide them.
+
+In Object storage, On Object is
+- The file/data itself
+- Its Metadata
+- Object Global Unique ID
+
+The Object Global Unique ID, is a Unique Identifier for the Object (Can be the Object name itself) and if must be Unique such
+that it can be Retrieved Disrgarding where its physical Storage location 
+
+Object storage cannot be mounted as a drive
+
+Example  of Object Storage Solutions:-
+- Dropbox
+- AWS
+- S3
+- Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-> S3 is a storage for the Internet It has a simple WebServices interface 
+   for simple storing & retrieving of any amount of data,
+   anytime from anywhere on the Internet
+
+-> S3 is Object Based Storage 
+-> You Cannot install OS on S3
+-> S3 has a distributed data-store architecture where objects are
+   redundantly Stored in Multiple Locations (Minimum 3 Loacations in same region)
+-> Data is Stored in Bucket
+-> A Bucket is a Flat Container of Objects.
+-> Max Capacity of a Bucket in 5TB
+-> You Can Create folders in your Bucket (Available through Console)
+-> You Cannot Create Nested Buckets
+-> Bucket Ownership is Non-transferable
+-> S3 Bucket is Regin Specific
+-> You Can have upto 100 Buckets per account (May expand on Request)
+
+S3 Buckets- Naming Rules
+------------------------
+-> S3 Bucket names(Keys) areGlobally Unique across all AWS Regions.
+-> Bucket Names Cannot be Change after they are Created
+-> If a Bucket is deleted, its name becomes available again to you or 
+   other account to use.
+-> Bucket names must be atleast 3 and no more than 63 characters log.
+-> Bucket names are part of the URL used access a bucket.
+-> Bucket name must be a Series of one or more labels (xyz bucket)
+-> Bucket names Can Contain lowercase, numbers and hyphen cannot use uppercase letter
+-> Bucket name should not be an IP address (10.xxx.x.x.x)
+-> Each label must start and end with a lowercase letter or a number
+-> By default, Buckets and its Objects are Private By Default, Only Owner can access the bucket
+
+S3 Buckets-Subresources
+-----------------------
+-> Sub-resources for S3 bucket includes
+-> Lifecycle - To Decide on Objects Lifecycle Management
+-> Website - To hold Configurations related to static Website hosted in S3 Buckets
+-> Versoning - Keep Object Versions as it Changes (gets Updated)
+   Access Control List - Bucket Policies
+   Once Create Versioning You Can not Disabled
+-> The name is Simply two parts Bucket regions endpoint / bucketname
+   Example - for S3 bucket named mybucket in Europe West Region
+
+https://S3-eu-west1.amazonaws.com/mybucket
+
+S3-Standard---->S3-IA----->Glacier
+
+S3 OBJECTS
+----------
+-> An Object Size Stored in an S3 Bucket can be 0 Byte to 5TB
+-> Each Object is Stored and Retrieved By a Unique Key (ID or name)
+-> An Object in AWS S3 is Uniquely Identified and Addressed through
+   - Service Endpoint
+   - Bucket Name
+   - Object Key (name)
+   - Optinally Object Version
+-> Object Stored in a S3 Bucket in a Region Will never leave that region
+   unless you Specifically morre then to another Region or CRR
+-> A Bucket Owner can Grant Cross-Account Permissions to another AWS Account (or uses in another Account) to Upload Objects
+-> You can Grant S3 Bucket / Object Permission to
+   - Individual Users
+   - AWS Account
+   - Make the Resource public
+   - or to all Authenticate User
+
+S3 Bucket Versoning
+-------------------
+-> Bucket Versioning is a S3 Bucket Sub-Resource used to protect against accidental Object/data deletion or Overwrites
+-> Versioning Can also be used for data Retention and archive
+-> Once you enable Versioning on a Bucket, it Cannot be disabled, however it Can be Suspended.
+-> When enabled, Bucket Versioning and new objects, and maintains their Versions as they are updated.
+-> Updating Objects refers to PUT, POST, COPY, DELETE actions on Objects.
+-> When Versioning is enabled, and you try to delete an Object, a delete Maker is Placed on the object.
+-> You Can Still View the Object and the delete Maker.
+-> If you Reconsider deleting the Objects, you Can delete the objects, you can delete the "Delete Marker" and the Object will be available again.
+-> You will be Charged for all S3 Storage Cost for all Object Versions Stored.
+
+-> You can use Versioning with S3 Lifecycle policies to delete older Versions, or You can move than to a Cheaper S3 Storage (or Glacier)
+   Bucket Versioning State -
+   - Enabled
+   - Suspended
+-> Versioning applies to all objects in a bucket and not partially applied.
+-> Object Existing before enabling Versioning will have a Version ID or "null"
+
+-> If you have Bucket that is already Versioned, then you suspend Versioning, Existing Objects and their Versions remain as it is
+   However they Will not be Updated/Versioned further with future Updates While the bucket Versioning is Suspended.
+-> New Objects(Uploaded after Suspension) they will have a Version ID "null" 
+   If the same Key(name) is used to Stone another Objects, it will Override the existing one.
+-> An Object deletion in a Suspended Versioning buckets, will only delete the objects with ID "null"
+
+S3 BUCKET VERSIONING MFA DELETE
+-------------------------------
+-> Multifactor Authentication delete is a Versioning Capacity that adds another level of Security in Case your account
+   is Compromised
+-> This adds another Layer of Security for the following:-
+   - Changing your Buckets Versioning State
+   - Permanently deleting an object Version
+-> MFA Delete Requires:-
+   - Your Security Credentials
+   - The Code displayed on an approved Physical or S/W Based Authentication Device.
+
+S3 MULTIPART UPLOAD
+--------------------
+-> It used to upload an object in parts
+-> Parts are uploaded independently and in parallel, in any Order
+-> It is recommended for Objects sizes of 5MB or Larger 5MB
+-> You must use it for objects Larger than 5GB
+-> This is done through S3 Multipart Upload API
+
+COPYING S3 OBJECTS
+------------------
+-> The Copy Operation creates a copy of an object that is already stores in Amazon S3
+-> You Can create a copy of your object upto 5GB in size in a Single atomic Operation
+-> However to copy an object greater than 5GB, you must use the mutipart upload API
+-> In current charges, if copy to another region you will pay 
+-> Use the Copy Operation to :-
+   - Generate additional Copies of the Subject
+   - Renaming Object (Copy to a new name)
+   - changing the Copy's storage class or encrypt it at rest
+-> More object across AWS Location/Region
+-> Change object Metadata
+
+                           STORAGE CLASSES OF AMAZON S3
+                           ----------------------------
+- Amazon S3-Standard
+- Amazon S3 Glacier Deep Archive
+- Amazon Glacier
+- Amazon S3 Standard Infrequesnt Access
+- Amazon S3 One-Zone-IA
+- Amazon S3 Intelligent Tiering
+
+AMAZON S3 STANDARD
+------------------
+S3 Standard Offers high Durability Availibility and Performance Object
+Storage for Frequently Accessed Data.
+
+Durability is 99.999999999%
+
+Designed for 99.99%
+
+Support SSL for Data In-Transist and Encryption of data at Rest
+
+The Storage Cost for the Object is fairly High, But there is Very less Charge for Accessing the Objects.
+
+Largest Object that can be UpLoaded in a Single PUT is 5GB
+
+AMAZON S3-IA
+------------
+
+S3-IA is for Data that is Accessed less frequently , But Required Rapid Access When Needed.
+
+The Storage Cost is much cheaper than S3-Standard, almost half the price But
+you are charged more heavily for accessing your objects.
+
+Durability is 99.999999999%
+
+Resilient against events that impact an entire AZ
+
+Availivility is 99.9% / in Year.
+
+Support SSL for Data in transist and Encryption of data at Rest
+
+Data that is Deleted from S3-IA within 30 Days will be charged for a full 30 days.
+
+Backed with the Amazon S3 Service Legal Agreemet for Availibility.
+
+AMAZON S3 INTELLIGENT TIERING
+-----------------------------
+The S3 Intelligent Tiering Storage Class is Designed to Optimize
+
+Cost By Automatically moving data to the most cost-effective Access-tier
+
+It Works by Storing Objects in to Access tiers
+
+If an Object in the Infrequent Access tier is Accessed, it is Automatically moved back to the
+frequent access tier
+
+There are no Retrieval fees when using the S3-Intelligent Tiering Storage class and no additional 
+Tiering fee when objects are moved between access tiers.
+
+Low Latency and High Performance of S3- Standard
+
+Object less than 128 KB Cannot move to IA
+
+Durability is 99.999999999%
+
+Availibilty is 99.9%
+
+AMAZON ONE-ZONE-IA
+------------------
+S3-One-Zone-IA is for data that is accessed less frequently,but Requires rapid access
+When needed
+
+Data Store in Single AZ
+
+Ideal for those, who want lower Cost Option of IA-Data
+
+It is Good Choice for Storing Secondary Backup Copies of On-Premise data or easily Recreatable Data.
+
+You Can use S3 LifeCycle policies
+
+Durability is 99.999999999%
+
+Availibility is 99.5%
+
+Because S3 One-Zone-IA Stores in this Storage Clss will be lost in the event of AZ Destruction.
+
+AMAZON S3 GLACIER
+-----------------
+S3 Glacier is a Secure, durable, low cost storage class for data Archiving
+
+To Keep Cost low yet Suitable for Varying needs, S3 Glacier Provides three Retrieval
+Options that range from a few Minutes to Hours.
+
+You Can upload Object Directly to Glacier or use LifeCycle Policies
+
+Durability is 99.999999999%
+
+Data is Resilient in the event of one entire AZ destriction
+
+Support SSL for data in transist and Encryption data at Rest.
+
+You Can Retrieve 10 GB of your amazon S3 Glacier data per Month for free with
+free tier Account.
+
+AMAZON S3 GLACIER DEEP ARCHIVE
+------------------------------
+S3 Glacier Deep Archive is Amazon S3 Cheapest Storage
+
+Design to Retain Data for Long Period Eg- 10 Years
+
+All Objects Stored in S3-Glacier Deep Archive are Replicated and Stored Across atleast at three Geographically dispersed AZ
+
+Durability is 99.999999999%
+
+Ideal alternative to Magnetic tap libraries
+
+Retrieval time within12 hours
+
+Storage Cost is UpTo 75% less than for the Existing S3-Glacier storage class 
+
+Availibility is 99.9%
+
+S3 LAB
+------
+-> Goto Management Console 
+-> Storage -> S3 -> Create Bucket -> Type any Name as AWS Bucket Standard -> Select Region ->
+-> Next -> Next -> Read and Write -> Add User Account -> Do not Grant public read access to this bucket (Recommended) -> Do not Grant Amazon Delivery Group Write Access to the Bucket
+-> Create Bucket -> Click Bucket -> Upload File -> Next -> Select Standard Storage -> Next -> Upload
+-> Open -> Click Link And Open -> Deny
+-> Overview -> Make Public (Read Only)
+-> If You Trying to upload same name file you found new file content rather than previous.
+
+AWS CLI
+-------
+-> Goto https://aws.amazon.com/cli/
+-> Download cli # pip install awscli
+-> Install awscli
+-> Goto cmd -> aws configure
+-> Goto Aws Account -> Select Username -> My Security Credentials -> Continue to Security Credentials -> 
+-> Access keys -> Create New Access Key -> Download Key 
+-> Paste Access Key ID -> Secret Access Key
+-> aws s3 ls #List Of Bucket
+-> aws s3 mb s3://shivam6789 #Bucket Creation
+-> aws s3 rb s3://shivam6789 #Bucket Deletion
+-> aws s3 mb s3://shivam67849 #Bucket Creation
+-> Goto cd dektop
+-> aws s3 sync . s3://shivam67849 #Upload From remote in bucket
+-> Delete Bucket Data -> Goto Cmd -> aws s3 sync s3://shivam67849 .
+-> Without Bucket Empty Bucket Deletion not be Possible
+-> Delete Bucket to avoid Billing.
+
+S3 VERSIONING
+-------------
+-> Goto S3 Create Bucket -> Suggest Unique Name -> Next -> Create Bucket
+-> Upload New File -> Make public 
+-> Goto Bucket -> Properties -> Versioning -> Enable Versioning -> Save
+-> Goto Upload -> change data remember don't update new name -> Upload same name file with changing data
+-> Select Cursor -> 
+   - Latest Version
+   - Oldest Version
+-> Delete Bucket -> Overview -> (Delete Marker Show) -> Action Delete (Permanent Delete)
+
+CROSS REGION REPLICATION
+------------------------
+-> Cross-region replicaton (CRR) enables automatic, asynchronous coping of objects across buckets
+-> in different AWS Regions. Bucket Configuresd for cross-region replication can be owned by the same AWS account or by different Accounts.
+
+-> Cross-region replication is enabled with a bucket-level configuration. You add the repliction
+-> configuration to your source bucket. In the Minimum Configuration, you provide the Following:
+
+ - The Destination bucket, where you want Amazon S3 to replicate Objects.
+ - An AWS IAM role that Amazon S3 can assume to replicate objects on your behalf
+-> Additional configuraton options are Available 
+-> Reduce Latency 
+
+-> Create Two Bucket Different Regions and tick Versioning Enabled Both Bucket
+-> Open First Bucket -> Management -> Replication -> AddRule -> Entire Bucket
+-> Open First Bucket Upload File
+-> Select Destination -> tick Storage Class Standard-IA -> Create a new role -> Cross Region Replic
+-> Next -> Next -> Save
+-> Only Source to Destination Work Not Destination to Source without Rule
+-> Bi-directional Not Possible Because Rule not be added.
+
+S3 OBJECT LIFECYCLE MANAGEMENT
+------------------------------
+-> Create Bucket -> Select Region -> UnBlock all Public acess -> I Acknowledge...
+-> Upload File -> Next -> Read Write Or Add Account -> Grant public raed access -> Next -> Standard -> Next -> Upload
+-> Click AmazonS3 -> Click Bucket Username -> Management -> LifeCycle -> Get Started -> rule name custom -> Apply to All Objects in the bucket or tag -> tech |
+-> Next -> tick Current Version Or Previous Versions Both -> Add Transition -> Set Transition -> I Acknowledge.. -> Next
+-> Set Delete Transition -> Save
+-> Goto Management to Overview Lifecycle rule
+
+STATIC WEBSITE HOSTING
+----------------------
+-> Goto Freenom.com to Register Domain
+-> You Will Get Four DNS Link
+-> Put Domain Name in Create Bucket User name Either www.xxx.xxx or username.domainname
+-> Click Bucket Username -> Upload Data -> Make public -> Properties -> Static Website hosting -> Use this Bucket to host -> File Name Which host -> save
+-> Permissions -> Bucket Policy -> Granting Read-Only Permissions to an Anonymous User -> Paste Policy -> Edit Domain name -> save 
+-> Goto Services -> Networking -> Route 53 -> Get Started Now -> Create Hosted Zone -> Enter Domain Name -> Comments -> Public Hosted Zone -> Create
+-> 4 Name Server Shows
+-> Goto Freenom -> My Domains -> Manage Domains -> Management Tools -> Nameservers -> Use Custom Name Server and Paste it from Route 53 4 Name Servers -> Click Change Nameservers Button
+-> Goto Route 53 -> Hosted Zones -> Create Record Set -> Alias Yes -> select domain name -> Create
+-> Test in Browser to put link given via user
+
+
+

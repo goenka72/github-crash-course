@@ -1,0 +1,17 @@
+Window + R -> OUTLOOK
+-> Do You want to aet up Outlook to Connect to an email account ?
+ - No
+-> Tick -> Use Without email account -> Finish
+
+
+-> Open Gmail Account -> Setting -> see all setting -> Forwarding and POP/IMAP
+-> Enable POP for all mail
+-> Enable IMAP -> Save Changes
+
+-> Open Gmail Account -> Setting -> Manage Your Google Account -> Security -> Less Secure app access -> ON
+-> File -> Add Account -> Tick Manual setup or additional server types -> Next -> POP or IMAP -> next -> 
+-> Username: xxxx -> Email: xxxxx -> IMAP -> imap.gmail.com -> smtp.gmail.com -> Email: xxxxx -> Password:xxxx
+-> More Settings -> Outgoing Server -> My outgoing server (SMTP) requires authentication
+-> Advanced -> SSL -> SSL -> Outgoing server (SMTP) 465 -> ok -> Next -> Password: xxxxx
+-> OK -> Close -> Finish
+ 

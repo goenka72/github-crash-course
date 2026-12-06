@@ -1,0 +1,13 @@
+ARP (ADDRESS Resolution Protocol)
+=================================
+-> ARP finds MAC Address of a host from its Known IP ADDRESS
+-> It is Layer-2 Protocol
+-> ARP Request is a BroadCast, But ARP Response is a Unicast
+-> The ARP Concept Used Only in IPv4 Environment
+-> ARP is never generated for the device of other Network
+
+ARP is of Four Types:-
+======================
+
+1. ARP 2. Proxy ARP
+3. Reserse ARP 4. Gratitous ARP

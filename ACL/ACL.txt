@@ -3,8 +3,8 @@ TFTP
 Router>en
 Router#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
-Router(config)#int g0/0/0
-Router(config-if)#ip add 10.0.0.1 255.0.0.0
+Router(config)# int g0/0/0
+Router(config-if)# ip add 10.0.0.1 255.0.0.0
 Router(config-if)#no sh
 
 Router(config-if)#
@@ -16,7 +16,7 @@ Router(config-if)#end
 Router#
 %SYS-5-CONFIG_I: Configured from console by console
 
-Router#copy running-config tftp
+Router# copy running-config tftp
 Address or name of remote host []? 10.0.0.2
 Destination filename [Router-confg]? shivam
 

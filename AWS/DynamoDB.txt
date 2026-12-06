@@ -1,0 +1,18 @@
+What is Data ?
+
+In Simple Words, Data Can be facts Related to any Object. For Ex: Your Age, House No.,
+Contact no., Name, Place are same data Related to you.
+
+What is a Database ?
+
+Database is a Systematic Collection of data Databases support Storage and Manipulation Of Data.
+
+Eg-> facebook, Telecom Companies, Amazon.com
+
+What is DBMS ?
+
+DBMS is a Collection of Programs which enable its Users to access database, Manipulate data, Reporting / Representation Of Data.
+
+Types Of DBMS:
+-------------
+Hierarical, Network, Relational, Object Oriented

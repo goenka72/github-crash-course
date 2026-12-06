@@ -6,3 +6,707 @@ AWS Identity Access Management is a Web Service that helps you securely
 Control who is Authenticated (Signed-in) and authorized (Has Permission)
 to use Resources.
 
+When you first Create an AWS account, you begin with access to all AWS Services and Resources in the Account
+ 
+This Identity is Called the AWS Account 'Root user' and is accessed by 
+signing-in with the email address and Password that you used to create the Account
+
+AWS Strongly Recommends that you do not use the root user for your everyday task, even the administrative Ones
+
+Use othe IAM user accounts to manage the administrative Ones
+
+Use other IAM user accounts to manage the Administrative task of your account and 
+securely lock away the root user Credentials and use them to perform only a few
+Account and Service Management Task.
+
+IAM user limit us 5000 per AWS account you Can add upto 10 Users at One time.
+
+You are also limited to 300   Froups per AWS account
+
+You are Limited to 1000 IAM Roles under AWS Account
+
+Default Limits of Managed Policies attached to an IAM Role and IAM User is 10
+
+IAM User can be a mamber of 10 Groups(MAX)
+
+We Can assign two access Keys (MAX) to an IAM user
+
+Shared Access to your AWS Account
+---------------------------------
+You can grant other people permission to administrator and use Resources
+in your access Credentials (password or access key)
+
+GRANULAR PERMISSIONS
+--------------------
+You can grant different permission to different people for different Resources
+
+For Instance , You Can allow Some users Complete access to EC2, S3, Dynamo DB, 
+Redshift While for Other you can allow read only access you can allow read only access to just
+some S3 buckets, or permission to administrator just some EC2 instances or to access your billing Information but nothing else
+
+Secure access to AWS Resources for applications that run on Amazon Ec2
+
+You can use IAM features to Securely give application that run on EC2 intances the Credentials that they AWS Resources Example include
+S3 Buckets and RDS or DynamoDB Databases.
+
+Multifactor Authentication (MFA)
+--------------------------------
+You Can add Two-Factor Authentication to your Account and to Individual Users for extra security you Can use Physical Hardware or Vitual MFA (for ex-> Google Authentictor)
+
+IDENTITY FEDERATION
+-------------------
+You Can allow users who already have passwords elsewhere for example -> In your Corporate Network
+or with an Internet Identity Provider to get Temporary access to your AWS Account
+
+IDENTITY INFORMATION FOR ASSURANCE
+----------------------------------
+If you use AWS Cloudtrail, You Recieve log records that include Information about those who made request for Resources in your account That Information is Based IAM Identities.
+
+PCI-DSS COMPLIANCE
+------------------
+IAM Support the processing, Storage and transmission of Credit Card by a Merchant or Service Provider, and has been Validated as being Complaint
+with Payment Card Industries (PCI) Data Security Standard (DSS)
+
+EVENTUALLY CONSISTENT
+---------------------
+If a Request to Change some data is Successful, theChange is Committed and Safely stored However the change must be replicated accross IAM, Which can be take some time
+
+IAM Achieves High Availability By Replicating Data Across Multiple Servers within WS Data Centre around the World.
+
+FREE TO USE
+-----------
+AWS IAM is a Feature of your AWS Account Offered at no Additional Charges.
+
+You Will be Charged Only for use of other AWS products by your IAM users.
+
+IAM TERMS
+---------
+- Principal
+- Request
+- Authentication
+- Authoriztion
+- Action/Operations
+- Resources
+
+Principal
+---------
+A Principal is a Person or Application that Can Make a Request for an action
+or Operation on an AWS Resources.
+
+Your Administrative IAM User is your first Principal
+
+You Can Allow Users and Services to Assume a Role
+
+IAM Users, Roles, Fedarated Users and Applications are all AWS Principals
+
+You Can Support Federated Users or Programmatic Access to allow an Application to Access your AWS Account
+
+REQUEST
+-------
+When a Principal tries to use the AWS Management Console, the AWS API , or the
+AWS CLI, that Principal Sends a Request to AWS The Request Includes the Following Information.
+
+Before AWS CAn Evaluate and Authorize a Request AWS Gathers the Request Information.
+
+- Actions
+- Resources
+- Principal
+- Environment Data
+- Resource Data
+
+ACTIONS
+-------
+That the Principal wants to perform
+
+RESOURCES
+---------
+Resources upon which the actions are Performed
+
+PRINCIPAL
+---------
+Principal Information, Including the Environment from which the Requsest was Made.
+
+Principal (the Requester), which is Determined based on the Authorization Data.
+
+This Includes the Aggregate Permissions that the Associated with that Principal
+
+ENVIRONMENT DATA
+----------------
+Environment data such as IP Address, User Agent. SSL Enabled Status, or the time of day
+
+RESOURCE DATA
+-------------
+Resource Data, or Data Related to the Resource that is Being Requested.
+
+AUTHENTICATION
+--------------
+A Principal Sending a Request Must Be Authenticated (sign in to AWS) to Send a Request to AWS
+
+Some AWS Services, like AWS S3, Allow Request from Anonymous USers, they are Exception to the Role
+
+To Authenticate from the Console as a root user, you must sign-in with your name and Password
+
+To Authenticate from the API to CLI, You must provide your access Key and Secret Key
+
+You might also be required to provide additional Security Information like MFA (Example-> Google Authenticator)
+
+AUTHORIZATION
+-------------
+To Authorize Request, IAM uses value from the Request Contet to check for
+Matching policies and Determine whether to allow or deny the Request.
+
+IAM Policies are  stored in IAM as JSON documents and specify the permissions that are allowed or Denied.
+
+User Identity based Policies-> Specify Permission allowed/Denied for principles.
+
+Note: By Default, Only the AWS root user has access to all the resources in that Account
+
+Resource Based Policies-> Specify Permission Allowed/Denied for Resources. Popular for
+Granting Cross Account Permissions.
+
+IAM checks each policy that Matches the Context of your Request
+
+If a Single policy includes a denied action, IAM Denies the entire Request and stop Evaluating. This is Called Explicit Deny.
+
+The evaluation logic follows these Roles:-
+------------------------------------------
+-> By Default, all Request are denied
+-> An Explicit allow Overrides this default Implicit Deny
+-> An Explicit deny Overrides any allows
+Ex:
+1. Deny (Implicit Deny) 
+2. Deny
+3. Deny
+4. Explicit Allow
+
+ACTIONS
+-------
+Action are defined by aService and are the things that you can do to a resource, such as Viewing, Creating , editing and Deleting the Resource.
+
+-> IAM Supports approx 40 actions for a User Resource including Create User, Delete USer etc.
+-> Any Actions or Resources that are not explicitly allowed aredenied by default
+-> After your request has been Authenticated and Authorized, AWS Approves the actions in your Request.
+
+
+RESOURCE
+--------
+-> A Resource is an entity exist within a Service
+-> Examples are EC2 instances, S3 Bucket, IAM Users, DynamoDB table
+-> Each AWS Service defines a set of actions that can be performed on each Resource.
+-> After AWS approves the actions on your request, those actions Can be performed on the Related Resource within your Account.
+-> If you Create a request to perform an Unrelated action on a Resource, that Request is Denied.
+-> When you provide permissions using an identity based policy in IAM, then you provide permissions to access resources Only with the same Account.
+
+You Can Create a new IAM Policy in the AWS Management Console Using One Of the following
+Ways:-
+1) JSON -> You Can Create your own JSON Syntax
+
+2) Visual Editor -> You Can Construct a new policy from Scratch in the Visual Editor If you
+use the Visual Editor, You do not have to Understand JSON Syntax
+
+3) Import -> You Can Import a Managed Policy within your Account and then edit the policy to Customize it to 
+your Specific Requirement
+
+
+-> Identity Federation
+
+If your account Users already have a way to be authenticated such as authentication through your 
+Corporate Network
+
+You can federate those user identities into AWS
+
+A User who has already logged to the Corporate
+Using their Corporate Identity
+
+The Corporate can replace their Existing Identity
+with a temporary Identity in your AWS Account
+
+This User Can Work in the AWS Management Console.
+
+Similarly, an Application that the user is working
+with Can make programatic request Using permissions
+that you define.
+
+-> Federation is particularly useful in these Cases:-
+
+1) Your Users already have Identities in a Corporate Directory
+
+If your Corporate Directory is Compatible with Security Asertion Markup Language (2.0)
+
+You Can Configure your CCorporate Directory to provide Single Sign-On (SSO) access to the AWS
+Management Console for your User.
+
+If your Corporate Directory is not Compatible with SAML 2.0
+
+You can Create Identity provider application to provide single sign-on (SSO) access to the AWS
+Management Console for your Users
+
+If your Corporate Directory is Microsoft Active Directory, you can use AWS Directory Service to establish trust between
+your Corporate Directory and your AWS Account.
+
+2) Your Users already have Internet Identities:-
+
+If you are Creating a mobile app or Web-Based app that can let users Identity themselves through an Internet Identity Provider like logon
+with Amazon, Facebook, Google or any Open ID Connect (OIDC) Compatible Identity Provider. The appp Can use Web Federation 
+to access AWS
+
+AWS Recommends to use AWS Cognito for Identity Federation
+
+-> IAM Users and SSO
+
+IAM Users in your Account have access Only to the AWS resources that you Specify in the policy
+that is attached to the User or to an IAM Group that the User belongs to 
+
+To Work in the Console, User must have permissions to perform the actions that the Console performs, Such
+as listing and Creating AWS Resources.
+
+-> IAM Identities
+ - Users
+ - Groups
+ - Role
+
+IAM Identities is What you Create Under your AWS Account to provide authentication for people, application
+and processes in your AWS Account.
+
+Identities Represent the User and Can be Authenticated and the Authorized to 
+Perform actions in AWS.
+
+Each of these Can be Associated With One or More policies to determine What actions a User, role
+or mamber of a Group Can do with resources and Under What Conditions.
+
+IAM group is a Collection of IAM Users
+
+IAM role is Very Similar to IAM User
+
+-> IAM Users
+
+An IAM User is an entity that you Create in AWS. It represent the person
+or Service who Uses the IAM User to interact with AWS.
+
+You Can Create 5 Users at a time
+
+An IAM User Can Represent an actual person or an Application that requires AWS
+access to perform actions on AWS Resources
+
+A primary use for IAM Users is to give people the ability to Sign-in to the AWS
+Management Console for Interactive task and to make programatic request to AWS Services Using the API or CLI
+
+-> For any User, you Can assign them:-
+
+A username and password key ID and Secret key that they Can Use for programatic access
+
+The newly Created IAM have no Password and no access key you need to create the User Password
+
+Each IAM User is Associated with One and Only One AWS Account
+
+Users are defined within your account, so users do not have to do Paymant Bill Would be pay by the Parent Account.
+
+-> IAM Groups
+
+An IAM group is a Collection of IAM users
+
+It is a way to assign permission/policies to multiple Users at once
+
+Use Groups to Specify permissions for a Collection of Users, which Can make those Permissions 
+easier to manage for those Users
+
+For Ex:- You Could have a group Called HR, and give that group the types
+of permissions that HR Department typically needs
+
+Any User in that group Automatically has the permission that are assigned to the Group.
+
+If a new user join your Organization and Should have HR privlages, you Can assign the
+appropriate permissions by adding the user to that Group.
+
+If a person changes job in your Organization, instead of editing that User's permission, you Can Remove
+him or her to the appropriate new groups.
+
+-> IAM Group Limitations
+
+A Group is not truly an 'Identity' in Because it Cannot
+be identified as a principal in a permission Policy
+
+Groups Can't be nested
+
+You have a limit of 300 groups in an AWS Account
+
+A User Can be a Member of upto 10 IAM Groups
+
+-> IAM Roles
+
+An IAM role is Very Similar to a User. In that it is an Identity with permission policies
+that determine What the Identify Can and Cannot do in AWS
+
+An IAM role does not have any Credentials (Password or Access Key) Associated With It.
+
+Instead of Being Uniquely Associated with One person, A Role is intended to be Assumable by anyOne who needs it
+
+An IAM User Can Assume a role to temporary take an different permissions for a Specific task
+
+An IAM role Can be assigned to a federated User who sign-in using an external identity provider instead of IAM
+
+-> IAM Temporary Credentials
+
+Temporary Credentials are primarily used with IAM roles, but there are also other uses
+
+You Can Request temporary Credentials that have a more Restricted Set of Permissions that your Standard IAM Users
+
+This Present you from from Accidentally performing task that are not permitted by the more
+Restricted Credentials.
+
+A Benifit of temporary Credentials is that they expire Automatically After a set period of time.
+
+Permissions and Policies
+------------------------
+
+The Access MAnagement portion of AWS Identity and Access Management (IAM) helps you
+to define what a user or other entity is allowed to do in an account, often referred 
+to as Authorization.
+
+Permissions are granted through policies that are Created and then attached to Users, groups or roles
+
+Policies and Users
+------------------
+
+By Default , IAM Users Can't access anything in your account
+
+You grant permissions to a User by Creating a policy, which is a document that defines the effect, actions, resource
+and Optional Conditions.
+
+Any actions or Resources that are not explicitly allowed derived by default.
+
+IAM Multiple Policies
+---------------------
+
+Users or graphs Can have Multiple policies attached to then grant different permission
+
+In the CAse of Multiple policies attached to a User (or a group)
+
+The User's permissions are Calculated based on the Combination of policies.
+
+Federated Users and Roles
+-------------------------
+
+Federated User don't have permanent Identities in your AWS Account the Way that IAM Users do
+
+To assign permissions to federated users you Can Create an entity referred to as a 'role' and define permission for the Role.
+
+When a federated User Sign-in to AWS the User is Associated with the Role and is Granted the permission that are in the Role.
+
+Resource Based Policies
+-----------------------
+
+In Some Cases (Like S3 Bucket), You can Attach a policy
+
+A Resource based Policy Contains slightly different Information then a User based Policy
+
+In a Resource based policy you specify what actions are permitted and What resource is affected
+
+You also explicitly list who is allowed access to the Resource (a Principal)
+
+Resource based policies include a Principal element that specifies who is franted the permissions.
+
+IAM User- The Root User
+-----------------------
+
+When you first Create an AWS Account, You Create an Account (or root User) Identity. which you use to Sign-in to AWS
+
+The 'account root User' Credentials are the e-mail address used to create the account and a Password, which can be used
+to Sign-in to the AWS Management Console as the Root User.
+
+When you Sign-in as the root User, you have Complete, Unrestricted access to all
+resources in your AWS account, including access to your billing information and the ability to 
+change your Password.
+
+The level of access is Neccesary when you initially set up the account
+
+It is not possible to restrict the permission that are granted to the AWS Account.
+
+AWS Recommended that
+--------------------
+
+AWS Recommends that you don't use root user Credentials for everyday Access.
+
+Also AWS Recommends that you do not share your root user Credentials with anyone, because
+doing so gives them Unrestricted access to your Account.
+
+Create an IAM user for yourself and then assign yourself Administrative permission for your Account
+
+You Can then Sign-in as that user to add more users as needed
+
+An IAM user with Administrative permissions is not the same things as the AWS Account root User.
+
+IAM Users
+---------
+
+An IAM User is an entity that you Create in AWS It represents the person or Service who uses the IAM user to Interact with AWS.
+
+An IAM user Can represent an Actual person or an Application that requires AWS Access to perform action on AWS Resources
+
+IAM Users are global entities, like an AWS Account is today. No Region is required to be specified when you define
+user permissions users Can use AWS Services in any Geographic Region.
+
+For any user Can Assign them:-
+------------------------------
+
+A user name and password to access the AWS Console.
+
+An Access Key(Access key ID and Secret Key) that they Can use for Programmatic Access (Issuing Request) to your AWS Service using API and CLI
+
+You assign either or both based on the User Activities and needs
+
+You Can View and download your Secret Access key Only when you Create the Access key.
+
+You Cannot view or Recover a Secret Access key later.
+
+If you lose your Secret Access Key. You Can Create a new Access Key.
+
+Each IAM user is Associated with One AWS Account.
+
+By Default a New IAM User:-
+---------------------------
+
+A new IAM user has no permission to do anything
+
+Has no password and no access key (neither an access key ID nor a Secret access key). It means no credentials of any kind.
+
+You must create the type of Credentials for an IAM Users based on what 
+the User will be Doing.
+
+You can grant user permissions by attaching IAM Policies to them directly or making them Members
+of IAM Policies to them directly or making them mambers of IAM group where they inherit the group
+policies / Permissions
+
+You Can have upto 5000 users per AWS Account.
+
+An IAM Role, is a Set of Permissions that grant access to actions and Resources in AWS.
+
+These Permissions are attached to the Role, not to an IAM user or Group.
+Instead of Being uniquely Associated with one person, a role is intended to be assumable by anyone who needs it.
+
+A role does not have standard long-term Credentials (Password or Access keys) Associated with it.
+
+If a User assumes a Role, temporary Security Credentials are Created Dynamically and Provided to the User.
+
+Following Entities Can Used Role:-
+----------------------------------
+
+An IAM user in the Same AWS Account
+
+An IAM User in a different AWS Account
+
+A WebService offered by AWS Such as Amazon Elastic Compute Cloud.
+
+There are two Ways to use a Role:-
+----------------------------------
+
+1) Interactively in the IAM Console. IAM Users in your account Using the IAM Console CAn
+switch to a Role to temporaly use the permissions of the role in the Console.
+
+The User give up their Original Permission and take on the permission assigned to the Role.
+
+When the user Exists the Role, their Original permissions are Restored.
+
+2) Programmatically with the AWS CLI, Tools for Windows Powershell or API.
+
+An Application or a Service offered by AWS (Like Amazon EC2) Can assume a Role by
+Requesting temorary Security Credentials for a Role with Which to make Programmatic 
+request to AWS.
+
+You use a Role this way so that you don't have to share or maintain long-term Security Credentials for each
+entity that requires access to a Resource.
+
+Difference Between IAM Role and Resource Based Policy:-
+------------------------------------------------------
+
+Unlike a user-based Policy, a resource basedpolicy specifies who Can access that Resource
+
+Cross account access with a resource-Based policy has an advantage Over a Role With a Resource-based policy, the User Still works in 
+the trusted account and does not have to give up his or her user permissions in place of the role permissions
+
+In Other Words the User Continues to have access to resources in the
+trusted account at the Same time as or She has access to the resource in the trusting account
+
+This is useful for task such as Copying information to or from the shared Reource in the Other Account.
+
+Note that Not all Services Support Resource- based Policy
+
+IAM Role Delegtion
+------------------
+
+Delegation is the granting of permission to Someone to allow to resources that you Control.
+
+Delegation involves Setting up a trust Between the Account that Owns the Resource (the trusting A account) and the account
+that Contains the Users that need to Access the Resource (The trusting B Account)
+
+The trusted and trusting accounts Can be any of the following
+
+1) The Same Account
+2) Two Accounts that are Both under your Organization's Control
+3) Two Account Owned by Different Organization
+
+To Delegate permission to access a Resource, you Create an IAM role that has two policies attached
+
+1) The trust policy {JSON Format}
+2) The Permission policy {JSON Format}
+
+The trusted entity is included in the policy as the Principal element in the Documents.
+
+When you Create a trust policy, you cannot Specify a wildcard (*) as a Principal
+
+Cross Account Permissions
+--------------------------
+
+You might need to allow users from another AWS Account to access resources in your AWS Account If so, don't
+share Security Credentials, such as access keys Between accounts.
+Instead, use IAM Roles
+
+You Can define a role in the trusting account, that specifies what permissions the IAM users in the other account are allowed
+
+You Can also delegate which AWS Account have the IAM Users that are allowed to assume the role We do not define Users here, Rather AWS Accounts
+
+Role for Cross - Account Access
+------------------------------
+
+Granting Access to Resource in One account to a trusted principal in a different account
+
+Roles are the primary way to grant Cross-Account access
+
+However with same of the WebServices offered by AWS, you can attach a policy directly to a Resource. These are Called Resource-based Policy
+You Can use them to grant principals in another AWS Account access to the Resource.
+
+The following services support Resource-based Policy:-
+
+1) Amazon S3
+2) Amazon Simple Notification Service
+2) Amazon Simple Queue Service
+3) Amazon Glacier Vault
+
+
+How to Create 'User' and assign Policies
+-----------------------------------------
+-> Goto Service and click IAM
+-> Go to Left Size Access Management
+-> Share Link IAM Users sign-in link
+-> You can Customize your own logical name
+-> Cascade-> Delete your root access keys
+-> Click Manage security Credentials
+-> Continue to Security Credentials
+-> Go MFA-> Activate MFA-> Virtual MFA Device->continue->Scan QR Code->Assign MFA
+-> To use in Cli Share Access keys -> Create New Access Key 
+-> Go to Dashboard-> Create Individual IAM Users -> Cascade-> Manage Users-> Add User -> Shivam (Limit is One time 5 Users)
+-> Access Type-> Programatic Access Or AWS Management Console Access
+-> Custom Password-> You also Create a New Password For First Time (Optional)
+-> No Permission -> next-> Create User-> Download .csv
+-> Open .csv file Copy to link or Got to dashboard copy to link and paste in Browser
+-> Put Details in IAM Users Account
+-> Sign-in
+-> Change Old Password and Put New Password
+-> shivam@ibm Shows as Username
+-> Goto EC2 Not Permission you found
+-> Goto Root Account ->Users-> Attach Existing Policies Directly 
+-> Search ec2fullaccess -> tick Policy Name -> next -> Add Permissions
+-> Goto User Account and Click EC2 Launch Instance You found to Access EC2 Simultaneously
+-> Goto Root Account -> Users -> Delete Permissions
+-> Goto Root Account -> Attach Policy -> ec2read -> next
+-> Goto Root Account -> Users -> Add User -> shivam -> tick aws management console -> Autogenerated Password -> next -> copy permissions from existing user -> tick shivam user -> next -> Create User
+-> Download .csv
+-> Put Autogenerated Password and Changed New Password.
+-> Access Management -> Use Groups to Assign Permissions Cascade -> Manage Group -> Create New Group -> devtool -> Put Policy -> AmazonEC2ReadOnlyAccess -> Next -> Create Group
+-> Apply an IAM password Policy -> Follow terms for PAssword Policy
+
+HOW TO CREATE IAM GROUP, INLINE POLICY AND BILLING DASHBOARD
+------------------------------------------------------------
+-> Access Management -> Users -> Add User -> usename -> AWS Management Console Access -> Autogenerated password -> tick Require password reset -> Next
+-> Attach existing policies directly -> AmazonEC2ReadOnlyAccess -> tag -> Name Testing Of IAM User -> next -> Create users 
+-> Download .csv
+-> Groups -> Create New Group -> S3Team -> Next Step -> AmazonS3FullAccess -> Next Step -> Create Group  
+-> Group Actions
+ - Add Users to Group
+ - Delete Group
+ - Edit Group Name
+ - Remove Users from Group
+-> Click User group name -> Permission -> Attach Policy -> AmazonS3FullAccess -> Attach Policy
+-> Users -> Add Users to Group -> select users -> Add Users -> 
+-> Users -> Permissions
+-> You can add also Billing Policy 
+
+
+-> Login its Shivam Account
+-> Create One Group and then Create two IAM Uses in it (User1 and User2)
+-> Attach Policy to Group -> EC2ReadOnlyAccess
+-> Login to Second Account, i.e Naval Account
+-> Create One S3 Bucket in Naval Account
+-> Create a Role -> Another AWS Account -> Insert Account ID of Shivam Account -> Attach Policy ->
+-> Type Of Trusted Entity (Role)
+   - AWS  Service
+   - Another AWS Account
+   - Web Identity
+   - SAML 2.0 Federation
+
+-> S3ReadOnlyAccess -> Role Name -> S3Read
+-> Now Login,Back Shivam Account Click on 'Group' -> Permission -> Inline Policy Select -> AWS Security Token Service -> Assume Role
+-> Click on 'Add Statement -> Apply Policy
+-> Now Login User1
+-> Switch Role-> Now Check, whether you are able to see the Bucket of another account or not
+-> Login IAM User2
+-> Now Login into Naval Account -> Role -> Trusted Relationship -> Edit -> Paste ARN of User 1 -> Update Policy
+-> Now Login again in User1 -> Swith Role -> test S3 Bucket
+-> Now Login as User2 -> Switch Role -> You will get error
+
+LAB
+---
+-> Create root accont shivam 
+-> Goto Access Management -> Groups -> shivam -> ec2readyonlyaccess -> next -> Create group
+-> user -> add user -> user1 and user2 -> custom password -> paste password in in Notepad -> next -> Add users to group
+-> next -> create users -> download .csv
+
+-> Create Second Account root goenka
+-> Goto S3 Create Bucket Goenka -> Select Region -> create
+-> Goto Services -> Network -> IAM -> Roles -> Create Role -> Another AWS Account
+-> Copy shivam root account ID paste him -> Next:Permissions -> s3readonlyaccess -> next -> Role name -> s3read -> create role 
+-> Roles -> Trust Relationships -> Role ARN Copy and Paste in Notepad -> 
+
+-> Goto shivam account -> groups -> permissions -> There are no inline policies To create one Click here -> Policy Generator -> select -> AWS Security Token Service
+-> Actions -> AssumeRole -> * -> Add Statement -> Next -> Apply Policy -> click users
+
+-> Copy Link shivam paste him -> usename user1 -> Paste custom password
+-> Goto Account Header -> user1@ xxxx -> Switch Role -> paste goenka Arn number -> s3raed 
+-> s3read@.xxxxx Account
+
+-> Copy Link shivam paste him -> usename user2 -> Paste custom password
+-> Goto Account Header -> user2@ xxxx -> Switch Role -> paste goenka Arn number -> s3raed 
+-> Goto Account Header -> Back to user2
+
+-> Goto Goenka root account -> Roles -> Trust Relationships -> Edit Trust Relationship -> Copy to user1 account go to shivam root account -> "arn:aws:iam::xxxxx:user/user1" -> Update trust policy
+-> Copy Shivam root account link and paste him -> Click Update Trust Policy
+
+-> Goto shivam Account -> Dashboard -> IAM User Sign-in Link -> Paste in url block in Browser
+
+-> Login to Account ID Shivam, IAM username user1 and Password -> Sign-in
+
+-> Click Switch role -> Paste Goenka Account ID , role - s3read, paste password
+-> Check bucket -> Sign-out
+-> Paste Shivam link in browser , AccountID - shivam, IAM username- user2, Password
+-> switch role -> Paste Account ID Goenka, Role - s3read , Click Switch Role, You may found Error
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

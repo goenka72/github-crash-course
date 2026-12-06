@@ -1,0 +1,134 @@
+Term "SharePoint" can refer to one or more SharePoint product or technologies
+ - SharePoint Online
+ - SharePoint in Microsoft 365
+ - SharePoint Server
+ - SharePoint Designer
+
+
+
+SharePoint is a Web-Based Platform Developed By Microsoft
+
+All You nees is a Web Browser to do everything in SharePoint
+
+Used as intranet department/project-base sites
+
+Collaborative tool for Organization/ Teams to create, manage and share content
+
+SharePoint anywhere through web and mobile devices
+
+URL: shivam.sharepoint.com/sites/ProjectTeam269
+
+shivam is tenancy name
+
+Use Of SharePoint
+-----------------
+
+Document Management
+Content Management
+Knowledge Management
+Project Management
+Task Management
+Online Forms
+Intranet
+News & updates to your teams
+Automate Business Processes
+Track progress on tasks
+Store Anything - Videos, Images, Contents, Documents, Links, Tasks and much more
+Information Sharing - Network Drive, Emails, Messenger, USB
+
+Problem - No Auditing, Complex to manage Documents, Lots Of emails for same document
+Loss of Information, No Control over security, Same Information is shared through different channels
+
+SharePoint All-in-one in One Doccument
+
+Features Of SharePoint
+----------------------
+Ease Of management & Admininstration
+Ease to Customize
+Integration with Microsoft 365 Applicaations
+Advanced Security controls / Data Security
+Personal Storage space called OneDrive
+Document co-autoring, versioning
+Integration with Microsoft Exchange
+Different Sites/ Content updates from different SharePoint sites
+Repoting
+Automation
+
+SharePoint Site Structure
+--------------------------
+SharePoint Site
+ - Document Libraries
+ - Lists
+ - Pages
+ - Sub-Sites
+--------------------------
+How to get SharePoint
+
+SharePoint is part of M365 subscription
+
+SharePoint is in Business Subscription Basic One Month Free
+
+-----------------------------------------------------------------------
+> New Forms Experience Uses
+
+> Click Quick Launch Menu -> Lists -> New List -> Name: Demo
+-> Select Color -> MyLists -> Name:Demo2 -> Create
+
+
+> Add Column -> Test -> Next -> Name:Email -> Save
+> Forms -> New Form -> Employee Survey -> Description:xxx
+> Title:xxx 
+> Add new field -> choice -> Employeee Type
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

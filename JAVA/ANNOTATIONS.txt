@@ -1,0 +1,17 @@
+1. @SpringBootApplication -> @EnableAutoConfiguration + @ComponentScan + @Configuration
+2. @Configuration
+3. @Bean
+4. @Autowired
+5. @Component
+  - @Controller (Presentation Layer)
+  - @Service    (Service Layer)
+  - @Repository (DAO Layer) [DATA ACCESS OBJECT]
+6. @ComponentScan
+7. @Qualifier
+8. @Lazy
+9. @ResponseBody
+10.@RequestBody
+11.@RestController
+12.@PathVariable
+     - @RequestParam 
+

@@ -1,0 +1,76 @@
+Three Pillar of TOC
+-------------------
+1) Language
+2) Grammer
+3) Automata (Machine)
+
+Contents
+--------
+1) Regular Language and Finite Automata 
+2) Context Free Language and Push Down Automata
+3) REC (Recursive Enumerable Language) , RC (Recursive Language) And Turing Machine.
+4) Clousure Properties and Undecidabilty
+ 1) Tables
+ 2) Language
+ 3) Automata
+
+Theory Defines Concept and Principles
+
+-> Language
+ - Finite 
+ - Infinite 
+Symbol: {a,b,c,0,1,2,3,4}
+Alphabet: sigma(a,b) // Finite Set Of Symbol
+
+
+String Collection Of Alphabet, Sequences or Sequence Of Alphabet Or Word and Sentence.
+Language - Collection Of Possible Strings. // Collection Of all Valid C Programs.
+Collection Of All Strings is called Language
+
+EXAMPLE:
+--------
+L1 = { aaa, aab, aba, abb, baa, bab, bba, bbb } //8 Strings Finite Language
+L2 = Strings Starts With a and end with a { aa, aaa, ...} // Infinite Strings and Infinite Language
+L3 = Atleast One A
+sigma power 0 = epsilum
+
+EXAMPLE:
+--------
+sigma(a,b)
+a, b, aa, ab, ba, bb
+
+Q. Length of 2 String sigma(a,b)
+Ans. {aa, ab, ba, bb}
+
+Q. Length of 3 String sigma(a,b)
+Ans. { aaa, aab, aba, abb, baa, bab, bba, bbb }
+
+-> Automata (Model, Machine)
+ - Finite Automata (FA )
+ - Push Down Automata (PDA)
+ - Linear Bound Automata (LBA)
+ - Turing Machine (TM)
+
+How Memory Stored in Infinite Strings. Automata Helps Mathematical Way
+
+-> Power Of Sigma, sigma={a,b}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

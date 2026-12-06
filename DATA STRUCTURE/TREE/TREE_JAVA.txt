@@ -1,0 +1,16 @@
+Tree Data Structure Contains :
+Root, Node, Edge, Leaf (No Children)
+
+Level Shows top to bottom 0-n
+
+Binary Tree
+-----------
+A Tree with each node having at most 2 children is Binary Tree
+
+Maximum number of nodes at level i is 2^i (2 power n - 1)
+
+Maximum number of nodes in a tree with heights h is 2^h-1
+
+Despite being red, Mars is actually a cold place
+------------------------------------------------------------
+

@@ -1,0 +1,22 @@
+car_dealership> db.cars.insertOne(
+| {
+|  "maker": "Tata"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('69c8922d2006ef50dd11402a')
+}
+
+car_dealership> db.cars.find({},{maker:1})
+[ { _id: ObjectId('69c8922d2006ef50dd11402a'), maker: 'Tata' } ]
+car_dealership> db.cars.find({},{},{maker:1})
+[ { _id: ObjectId('69c8922d2006ef50dd11402a'), maker: 'Tata' } ]
+car_dealership> db.cars.find({},{maker:1,_id:0})
+[ { maker: 'Tata' } ]
+
+
+
+
+
+
+

@@ -1,0 +1,45 @@
+-> Git is a Software
+-> Download Git For Windows
+-> GitBash is a Terminal
+
+git config --global user.name Shivam
+git config --global user.email xxx@xxx
+git config --global user.email
+git config --global user.name
+git init
+ls -lart # Shows all folder
+git status
+git add index.html #Staging Area Going
+git status
+git commit -m "Initial Commit"
+git status
+touch about.html #Blank file creation
+touch about.html
+touch contact.html
+touch monuments.html
+git status
+git add -A #For ALL Staging Area Command
+git status
+git add -A
+git status
+git commit -m "Add More htmls"
+git status
+git checkout contact.html #To Recover File
+git checkout -f #Compare Previous Commit
+git log #To Show Previous Commit in Hash Form
+git lop -p -1 #-1 represent show 1 commit
+q #quit
+#Edit in index.html
+git diff #To Show distinguish working tree
+git add -A
+git diff
+git status
+git diff --staged #To compare last commit to staging area
+git checkout
+git status 
+git checkout -f
+
+-> NOTE
+
+If you type git diff compare from working tree to staging area or
+If you type git diff --staged to compare from staging area to last commit

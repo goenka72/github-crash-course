@@ -1,0 +1,138 @@
+-> What is Database?
+-> Database vs DBMS
+-> DBMS vs RDBMS
+-> Other Available Databases
+-> SQL vs PostgreSQL
+
+What is Database ?
+------------------
+An Organised collection of data.
+A method to manipulate and access the data.
+
+What is RDBMS ?
+--------------
+A type of databe system that stores data
+in structured tables (using rows and columns) and
+uses SQL for Managing and Quering Data.
+
+Other Databases
+---------------
+ - MongoDB
+ - Oracle
+ - MySQL
+ - SQLite
+ - PostgreSQL
+ - MaxDB
+ - Firebird
+ - Redis
+
+SQL vs PostgreSQL
+------------------
+-> SQL
+Structure Query Language Which is used to our Databases.
+
+Example: SELECT * FROM person_db;
+
+Installation On Windows
+-----------------------
+Download Installer in .exe
+
+Keep Password Securely
+
+Cancel Stack Builder
+
+Search in Windows PGAdmin (Elephant Face)
+
+Search in Windows CLI SQLShell
+username : postgres
+
+Existing Database command
+-------------------------
+\list  #For Viewing Multiple Databases
+
+CREATE DATABASE TEST;
+\list
+Set Path In Environment Variables
+psql -U postgres: 
+Password:
+
+Installation On Linux
+----------------------
+yum install postgresql-server
+sudo yum install postgresql-server.aarch64
+postgresql-setup --initdb
+systemctl enable postgresql.service
+systemctl start postgresql.service
+
+service postgresql initdb
+chkconfig postgresql on
+
+psql
+sudo less /etc/passwd
+sudo -iu postgres
+psql
+\l
+\passwd postgres
+\q #Quit
+
+-> DATABASE VS SCHEMA VS TABLE
+-> DATABASE
+ Creating, connect, listing, droping
+-> CRUD
+ Create - New table
+  - Inserting data
+ Read - How to read data
+ Update data
+ Delete data
+
+-> List down existing databases
+
+SELECT datname FROM pg_database;
+\l
+
+-> Case Insensitive Language
+-> Database Creation
+
+CREATE DATABSE DATABASE_NAME;
+\l
+SELECT datname FROM pg_database;
+
+-> change a database
+\c instadb;
+In Gui Right-Click Disconnect Database
+-> Drop Database
+drop database test;
+
+-> CRUD : CREATE, READ, UPDATE, DELETE
+
+-> TABLE
+A table is a Collection of related data held in a table format within a database.
+
+
+
+
+
+Databases
+=========
+\l 
+CREATE DATABASE test;
+SELECT dataname FROM pg_database;
+\c instadb;
+drop database test;
+
+CRUD OPERATIONS: CREATE , READ, UPDATE, DELETE
+=============== 
+A Table is a Collection Of related data held in a table format with in a Database.
+
+
+QUERY
+=====
+instadb=# \c persondb; #table name
+\d person; #Defining 
+
+Storing data
+============
+SELECT * FROM <table_name>
+SELECT <coulumn_name> FROM students
+
+

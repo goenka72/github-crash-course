@@ -1,0 +1,79 @@
+DNS is a host Name to IP Address Tranlation Service
+
+It is an Application Layer Protocol
+
+Previously, All the host name were Saved in host txt File
+
+6 Top Level domains included -> .com, .org, .biz, .mil, .net, & .edu
+
+Forward and Reverse DNS lookups
+
+Highly Targeted for Hacking Purpose
+
+It uses TCP Port 53 UDP Port 53 #UDP is Fast , Acknowledgement Purpose TCP is Selected
+
+Today , DNS Support 13 Root Name Server (A to M) 
+
+Note -> There are two ways to Resolve hostname to IP Address. The First
+        is by Building a host table on each Router. And the Second is to Build a DNS Server.
+
+Types Of Domain
+-----------------
+Generic, Country, Inverse
+
+Generic - .net , .edu , .org , .mil
+
+Country - .us , .UK , .in
+
+Inverse - IP to Domain Name Mapping
+-------------------------------------
+A Namespace Map each Address to a Unique Name
+   
+- NameSpace : Flat & Hierarichal
+
+-> Flat NameSpace -> If a Method, Name is Assigned to an Address. It is  
+In Sequence Of Character without any structure. Cann't be used in Large System
+
+-> Herarichal NameSpace -> In this, Name is made of Several Paths.
+In this Method, Name Space can be Decentralised
+
+-> To Resolve :Recursive & Iterative
+
+Hierarchy Of Name Servers:-
+---------------------------
+Root Name Server -> It is Contacted by name Servers that Cannot Resolve
+the name contacts top level Name Servers if Name 
+Mapping is Not Known It then gets the mapping
+and Return IP Address to the Host.
+
+Top Level Server -> It is Responsible for .com, .org, .edu and all
+top country domain Like uk, fr, ca, in etc
+They have information about Authontitative Domain
+Servers and Know names and IP Addresses of Each 
+Authoriative Name Server for the Second level Domains.
+
+Authoritative Name Server -> It Can be Maintained by Organisation or Service
+Provider. In Order to reach ccna.tg.in We have to ask the root DNS Server, then It will print
+Out to the top level domain server and then to Authoritative domain name server which
+actually Contains the IP address. So the Authoritative Server will return the associative IP Address.
+
+-----------------------------------------------------------------------------------------------------
+-> Fully Qualified Domain Name -> In this a Label is terminated by Null String
+ex: xyz.google.co.in
+It Contain Fillname of a host
+
+-> Partially Qualified Domain Name -> In this a Label is not terminated by Null String.
+ex: xyz.google.co.in
+Partially Qualified Domain Name Start from node but does not Reach Root.
+
+
+
+
+
+
+
+
+
+
+
+

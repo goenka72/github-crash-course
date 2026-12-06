@@ -1,6 +1,6 @@
 
-*Group Of Node is Cluster
- To install kubectl on Windows you can use either Chocolatey package manager, Scoop command-line installer, or winget package manager.
+* Group Of Node is Cluster
+  To install kubectl on Windows you can use either Chocolatey package manager, Scoop command-line installer, or winget package manager.
 
 choco
 scoop

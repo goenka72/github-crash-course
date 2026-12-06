@@ -103,6 +103,7 @@ git tag
 git log --oneline
 git tag -a important -m "This is Very Important Commit" c37a42a
 git log --oneline
+
 --------------------
 CLONING
 --------------------
@@ -114,6 +115,8 @@ touch filesz
 git add .
 git commit -m "new commit"
 git push origin master
+
+--------------------------
 Password:
 ----------------
 git config --global user.name
@@ -124,7 +127,7 @@ git status
 git reset --hard xxxxxx #select New HAsh code to revert previous hash code You can also delete history for all previous Heads
 
 
-Respected District Megistrate Please Acknowledge Strictly Hathras Nagar Palika Parishad Executive Officer. This Department is Never be Litsening and not taking Seriously to Make Road for 150 Meters Long 14 foot Width Nearest Sk Industries and In Front Of Bacchan Lala Gowdown. Many Times I requested In Nagar Palika Parishad Executive Officer to make a Hundread Meter Road But He Can not taking Seriously In RainFall Season Their is never be a Space to Move any Person. Till Two Years I Continous Requesting this Department But He Never Be Listening.So May I Request to you Please Acknowledge Him Nagar Palika Parishad Executive Officer and Resolved My Problem as soon as possible. And Please Do not Close Complait Close Before Not Showing Proof How Much Budjet Santioned for this 150 meter Road. Nagar Palika always Diverting Wrong reason about next Meeting. Chairman is Careless Because She is From Agra. She never resolving problem to Hathras People.
+Respected District Megistrate Please Acknowledge Strictly Hathras Nagar Palika Parishad Executive Officer. This Department is Never be Litsening and not taking Seriously to Make Road for 150 Meters Long 14 foot Width Nearest Sk Industries and In Front Of Bacchan Lala Gowdown. Many Times I requested In Nagar Palika Parishad Executive Officer to make a Hundread Meter Road But He Can not taking Seriously In RainFall Season Their is never be a Space to Move any Person. Till Two Years I Continous Requesting this Department But He Never Be Listening. So May I Request to you Please Acknowledge Him Nagar Palika Parishad Executive Officer and Resolved My Problem as soon as possible. And Please Do not Close Complain Close Before Not Showing Proof How Much Budjet Santioned for this 150 meter Road. Nagar Palika always Diverting Wrong reason about next Meeting. Chairman is Careless Because She is From Agra. She never resolving problem to Hathras People.
 
 
 

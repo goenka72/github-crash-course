@@ -1,0 +1,181 @@
+Topics: Linux Basics, SSH File Permissions, Automation, Services, Networking, 
+-------
+Redirection, Process, System Monitoring
+
+Q1. What is the echo command ?
+
+echo is a command that outputs the strings that are passed to it as arguments.
+
+echo "Hello World!"
+
+Q2. How to check computer name or hostname in Linux ?
+
+Using 'hostname' command
+
+Q3. How to check the current user in Linux Terminal ?
+
+whoami
+
+Q4. How to check your path/directory you are working in ?
+
+pwd
+
+Q5. Explain the difference between relative and absolute path ?
+
+Relative path: Start from current working Directory
+Absolute path: The full path to a file or directory
+
+Q6. Which command to be used to create a file in Linux ?
+
+touch , vi , vim , nano .
+
+Q7. How will you edit an existing file on a Linux Server ?
+
+Using vi , vim , nano , etc
+
+Q8. How to rename a file in Linux ?
+
+using mv command
+
+Ex: mv myfile1 shivam
+     Old    new
+
+Q9. How to search for a string in a file ?
+
+Using grep command
+
+Ex: grep shivam csv1
+         file name file
+Q10. Difference Between grep and egrep ?
+
+In egrep, You can search than one strings at same time 
+
+egrep "key1|key2|key4"
+
+Ex: egrep "Shi|shiv" csv1
+                     File
+
+Q11. How can you read a file without using cat command ?
+
+Using less, more , vi 
+
+Q12. What is the Advantage of Using Less command ?
+
+We can easily read big files.
+Forward and Backward search is easy.
+Navigation from top to bottom is easy.
+
+Q13. How to check a file's Permission ?
+
+ls -l
+ll
+getfacl file_name
+
+Q14. How to check the IP of your Linux server ?
+
+ifconfig
+ip addr
+
+Q15. How to read the top 5 lines in a file ?
+
+head -5 file_name
+
+Q16. How to read the last 5 lines in a file ?
+
+tail -5 file_name
+
+Q17. How to list hidden files ?
+
+ls -la  (Hidden Files)
+
+Q18. How to see all the recently used commands ?
+
+history
+
+Q19. what is root ?
+
+Admin or super user
+/root home directory for root user
+/ root directory
+
+Q20. What is inode and how to find it for a file ?
+
+ls -li
+inode is an index node. It serves as a unique identifier for a 
+Specific piece of metadata on a given filesystem.
+
+Q21. Which command you use for finding files on a Linux system ?
+
+Using find and locate command
+
+Q22. Command for counting words and lines ?
+
+wc
+wc -l
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  

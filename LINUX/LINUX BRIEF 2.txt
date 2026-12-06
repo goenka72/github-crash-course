@@ -1,0 +1,6449 @@
+Topic 27: LINUX FILE PERMISSIONS
+---------
+To Overcome Permission Denied We can use File Permissions
+* How to check permissions of a file?
+#ls -ltr
+
+Each permission set can contain four basic Representations:
+
+* r means that the file is readable.
+* w means that the file is writable.
+* x means that the file is executable (you can run it as a program).
+* - means "nothing" (more specifaically, the permission for that  slot in the set has not been granted).
+
+Type: -rw- User Permission, r-- Group Permissions, r-- Other Permissions
+-----
+ls -l
+ll
+
+* How to Modify Permissions ofa file?
+#chmod a+rwx file.txt
+
+u mean user
+g mean group
+o means other
+a mean all
+
+chmod a+rwx file.txt #Add
+chmod a-rwx file.txt #Remove
+chmod u+x script.sh
+ll
+./script.sh
+sudo su
+ll
+chmod o+ rfile.txt
+ll
+exit
+vi rfile.txt #Edit
+chmod a+rwx script.sh #Add
+ll
+chmod o-rwx script.sh
+ll
+
+chmod u=rwx,g=rw,o=r file.txt
+ll
+* Recursively updates the file Permissions
+chmod -R u+x mydir
+mkdir testdir
+touch file1 file2 file3 
+ll
+chmod -R u=rwx testdir/ #To current directory rwx
+ls -l testdir/
+
+Numeric Octal Method:How to modify permissions of a file?
+---------------------
+Different supported no.
+0: No Permission
+1: Execute Only
+2: Write Only
+3: Write and Execute (1+2)
+4: Read Only
+5: Read and Execute(4+1)
+6: Read and Write (4+2)
+7: Read and Write and Execute (4+2+1)
+#chmod 777 file.txt #777 means users , group, others
+#chmod 644 file.txt
+ll
+chmod 000 script.sh #No Permission
+chmod 777 script.sh #ALL Permission
+
+Manage Ownership: 
+-----------------
+#chown user:group filename
+#chown shivam:QA file.txt
+
+chown shivam:root rfile.txt
+ll
+
+Using CHGRP (Change Group):
+---------------------------
+#chgrp group filename
+
+ll
+chgrp shivam rfile.txt
+
+Topic 28:
+---------
+* It allows you to give more set of permissions to a file or 
+  Directory without the base ownership and permissions.
+
+  Commands: setfacl & getfacl
+Commands for ACL:
+-----------------
+For adding Permission for user-
+------------------------------
+setfacl -m u:rwx <target_file>
+
+For adding permission for group-
+--------------------------------
+setfacl -m g:group:rwx <target_file>
+
+To remove a specify entry-
+---------------------------
+setfacl -x u:user:rwx <target_file>
+
+To remove all enteries
+----------------------
+setfacl -b <target_file>
+
+pwd
+touch testfile
+ls -l testfile
+getfacl testfile
+
+setfacl -m u:nick:rw testfile
+getfacl testfile
+ls -l testfile
+# Go to duplicate tab
+pwd
+vi testfile
+#Edit is Possible for nick user
+cat testfile
+
+setfacl -m g:nick:rwx testfile
+getfacl testfile
+ls -l testfile
+
+setfacl -x u:nick testfile
+getfacl testfile
+ls -l testfile
+
+setfacl -b testfile
+getfacl testfile
+ls -ltr
+
+setfacl -Rm u:nick:rw myfolder/
+ls -ltr
+
+
+Topic 29: System Monitoring (df,du,free) Physical Memory Related
+---------
+df command
+----------
+Show Information about the file system
+df -h
+-h #Human Readable
+-BM or BG scale sizes by size
+
+df -h -BK
+df -h -BG
+
+du Command:
+-----------
+
+Summarize disk usage of the set of Files, Recursively for directories.
+
+du -h
+du -h FILE/PATH
+du -hc FILE/PATH for total volume
+
+If you want to see even size Of file then use a
+
+du -ahc FILE/PATH for total volume
+-BM or BG scale sizes by size
+
+du -h
+du -h /home/shivam/scripts/
+du -ah /home/shivam/scripts/ #Granual way more Information
+du -ahc /home/shivam/scripts/ #Total Volume c for count volume
+du -ahc -BK /home/shivam/scripts/
+
+free command: Virtual Space Related
+------------
+Display amount of free and used Memory in the System
+
+free
+free -h
+free -s N (Keep refreshing  memory after N sec)
+free -c N (Exist after repeating N times)
+free -h -c 4
+
+Topic 30: ps (process status)
+---------
+* Used to display all the running process in the linux system
+Syntax:
+ps [OPTIONS]
+ps #Shows the process of current shell
+PID #Unique Process ID
+TTY #Terminal type of user logged in
+TIME #Amount Of CPU in min and sec that process has been running
+CMD #Name of the command that launched the process.
+
+* Most Widdely used command
+* To see all the running Processes
+ps -e
+ps -A
+ps -ef #(for full format) 
+
+ps -ef | more
+
+* To see all the running process in BSD (Berkeley Software Distribution) format
+* Ideally it gives you more Information.
+ps aux
+
+ps aux | more
+ps -ef | grep httpd
+systemctl status httpd
+ps -ef | grep java
+ps -ef | grep python
+
+* To see the process by username
+ps -u <user_name>
+ps -G <group_name>
+
+ps -u root
+ps -u root | more
+ps -u shivam | more
+ps -G shivam | more
+
+* To see the process tree
+ps -ejH
+clear
+ps -ejH | grep httpd
+systemctl status httpd
+
+Topic 31: kill command
+---------
+* Used to terminate a process Manually.
+Syntax:
+--------
+kill [OPTIONS] [PID]
+OPTION= signal name or no.
+PID = Process ID
+* To see all the signal names
+kill -l
+
+kill -l
+* Most Widely used kill commands
+kill PID
+kill -1 PID (To restart  the process)
+kill -2 PID (Interrupt from keyboard like Ctrl+c)
+kill -9 PID (forcefully terminate the process)
+kill -15 PID (kill process gracefully)
+
+ps -ef | grep sleep
+#Open up Second terminal
+sleep 30s
+sleep 30s #Second Time
+#Open up First Terminal
+kill -9 64839
+ps -ef | grep sleep
+kill -2 64851
+ps -ef | grep sleep
+kill -15 64866
+ps -ef | grep httpd
+kill 1317
+kill -1 1317
+
+Topic 32:
+---------
+* What is systemctl?
+It is used to control the status of the services.
+Control systemd system.
+
+Example: systemctl status <service_name>
+
+* Start or stop a service
+sudo systemctl start/stop <service_name>
+* To check the status 
+sudo systemctl status <service_name>
+
+* To restart the service
+sudo systemctl restart <service_name>
+
+systemctl start httpd
+systemctl status httpd
+
+systemctl restart httpd
+
+* Enabling a service causes the system to start the service upon
+  reboot or whenever a computer starts up.
+* The enable subcommand does not start the particular service Immidiately.
+* You need admin rights.
+  sudo systemctl enable <service_name>
+* To enable and start at same time
+  sudo systemctl enable --now sshd
+* To check if a service is enabled?
+  sudo systemctl is-enbled sshd
+systemctl stop httpd.service
+systemctl is-enabled httpd.service
+systemctl enable httpd.service
+
+* To enable and start same time
+sudo systemctl enable --now sshd
+
+* Disabling a service
+* One can manually start the service
+  sudo systemctl disable <service_name>
+* To prevent  the service to start
+  sudo systemctl mask <service_name>
+  systemctl mask httpd.service
+* To check if a service is enabled?
+  sudo systemctl unmask <service_name>
+Computer Control Commands:
+--------------------------
+systemctl poweroff
+systemctl reboot
+systemctl -i reboot (ignoring logged-in users)
+
+* To List the sockets in memory available for interprocess communication (IPC)
+  systemctl list-sockets
+  systemctl --show-types list-sockets
+
+  systemctl --show-types list-sockets 'systemd*'
+  systemctl --show-types list-sockets --all
+
+systemctl
+systemctl | grep -i Running | more
+
+Topic 33 :
+---------
+TOP Command
+-----------
+The top (Tableof Processes)command shows a real-time view of
+running processes in Linux and displays kernel-managed tasks.
+
+The Command also provides also provide a system information summary that
+shows resource utilization, including CPU and Memory usage.
+
+top
+q
+top then c=shows commands absolute path
+top then k-kill a process by PID
+top then n=to change the no. of task displayed
+top then d,s=to change interval of refresh
+top then M=Tosort the linux running process by memory usage
+top then r=You can change the nice value of a PID
+top then u=to filter task by user
+top then f=Field Management
+top then h= help
+top then z or b= Toggle: 'z' color/mono; 'b' bold/reverse (only if 'x')
+top then x y='x' sort field 'y' running tasks
+
+Topic 34: How to manage Processes
+--------- 
+Process Management :(nohup,jobs,bg,fg,nice)
+-------------------
+jobs- Will show active jobs
+bg- Resume jobs to the background
+fg- Resume job to the foreground
+
+sleep 20s
+ctrl=z
+bg
+fg
+
+* How to resume a specific job?
+bg %<job_id>
+fg %<job_id>
+
+jobs
+fg %2 #job id
+bg %1
+fg %3
+jobs
+
+Nice Value:
+-----------
+* Niceness scale goes from -20 to 19. The lower the no. More Priority that task gets.
+Process priority = nice
+(ex: nice -n 5 process)
+#sudo user must be Important
+
+/home/shivam/echo.sh
+ps -ef | grep echo
+ps -l 13848
+kill -9 13848
+ps -ef | grep echo
+jobs
+nice -n -10 /home/shivam/echo.sh
+ps -ef | grep echo
+ps -l 13928
+
+nohup :
+-------
+If you want your process keep running even after closing your terminal, you can use nohup
+
+nohup process &
+nohup process > /dev/null 2>& 1 &
+
+nohup ./echo.sh &
+ps -ef | grep echo
+#Open second terminal
+ps -ef | grep echo
+#And close 1st terminal and check second terminal
+
+ls -ltr 
+#Generated nohup log file
+
+Topic 35:
+---------
+What is a Cron Job?
+
+* A cron job is a scheduled task that allows
+you to run scripts or commands at specified intervals.
+
+* Cron jobs automate repetitive taks,
+  ensuring they run at scheduled times without
+  manual intervention.
+* Ex: Backing up files, Running system
+  Maintanance, or sending email reports.
+* Cron uses a daemon (a background process)
+  called cron to execute scheduled tasks.
+* The configuration for these tasks is stored in a file called a crontab.
+
+* Name of the service is:crond
+systemctl status crond
+systemctl status cron
+
+Managing Crontab Enteries:
+--------------------------
+* Command to edit crontab: crontab -e
+* How to view your current cron jobs: crontab -l
+* Deleting cron jobs with crontab -r
+  (Warning: it will remove all the jobs)
+
+* Basic Format of a Cron Job
+* * * * * * /usr/bin/python3 /path/to/task.py
+
+Explanation of the syntax:
+-------------------------- 
+minute  hour day(month) month day(week) command.
+
+* * * * * command-to-be-executed
+| | | | |
+| | | | +----Day of week (0-7) (Sunday is 0 or 7)
+| | | +------Month (1 - 12)
+| | +--------Day of Month (1-31)
+| +----------Hour (0-23)
++------------Minute (0-59)
+
+crontab -e #edit
+30 14 * * 0 /tmp/basic.sh
+:wq
+crontab -l
+ls
+crontab -e
+30 14 * * 0 /tmp/basic.sh
+* * * * * /home/shivam/create_file.sh
+:wq
+
+Examples: 
+---------
+*  0 0 * * * (12 midnight daily)
+*  30 8 1 * * (1st of every month, 8:30 AM)
+*  */15 * * * * (Every 15 Min)
+*  15 14 * * 1-5 (2:15 PM Monday to Friday)
+*  15 14 * * Mon-Fri
+*  0 20 10,20,30 2 *
+
+* Special Trings in Cron
+
+* Using @reboot, @daily, @yearly, @monthly, @weekly, @hourly, etc.
+  for easy scheduling.
+* Example: Running a script at reboot.
+* @reboot /path/to/script.sh
+* 
+
+crontab -e
+30 14 * * 0 /tmp/basic.sh
+* * * * * /home/shivam/create_file.sh
+@reboot /tmp/basic.sh
+:wq
+
+* Redirect output of task
+* * * * * /bin/ls /some/directory > /tmp/listing.txt2>&1
+* Environment Variable in Cron
+* Setting specific environment variavles for a cron job.
+
+#Set PATH in crontab
+PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/sbin:/bin
+
+#Cron job enteries below
+* * * * * /path/to/script.sh
+
+crontab -e
+
+#ENV Variable
+PATH=/usr/bin
+
+30 14 * * 0 /tmp/basic.sh
+* * * * * /home/shivam/create_file.sh
+:wq
+
+* Common Issues and Troubleshooting Tips
+* Check log under /var/log/cron
+sudo less /var/log/cron
+crontab -l
+
+Topic 36:  Linux at Command | Schedule Task in Linux
+---------
+Syntax:
+-------
+* at HH:MM
+* atq -List 'at' jobs
+* atrm # - Remove a job
+
+touch file
+date
+at 06:13
+echo "hello" > hello.txt
+atq
+date
+date
+
+ls
+vi make_file.sh
+#!/bin/bash
+
+touch file
+:wq!
+cat make_file.sh
+at 06:17
+./make_file.sh
+atq
+ls -ltr
+date
+at 06:20
+echo "hi"
+at 06:21
+echo "hello"
+atq
+atrm 28
+Other Examples:
+---------------
+at 4:45 AM 102021 -Schedule Job at specific date and time
+at 4PM +4 days -at 4 PM 4 days from now
+at now +5 hours -Same time after 5 hours
+at 9:00 AM Mon -Same
+at 9:00 AM tomorrow - same
+at 10:00 AM next month - same day, next month at 10 AM
+at 10:00 AM Nov 30 - Same day, next monthat 10 AM
+at 10:00 AM Nov 30 - At 10 AM on July 31
+
+at 09:00 AM next month
+echo "hello"
+atq
+
+Topic 37:
+---------
+What is Anacron?
+* Anacron is a Linux utility that executes scheduled tasks
+  Periodically, even if the system is not running continously.
+
+* Anacron is suited for systems that do not run 24/7
+
+* Check anacron is present or not using
+  /etc/anacrontab
+* rpm -qa | grep anacron (Redhat Centos)
+* dpkg -l | grep anacron (Ubuntu)
+* yum install anacron
+* apt install anacron
+
+yum install anacron
+rpm -qa | grep -i anacron
+ls /etc/anacrontab
+less /etc/anacrontab
+sudo vi /etc/anacrontab #Edit
+15 5 backup_trigger /tmp/backup.sh
+:wq!
+less /etc/anacrontab
+sudo anacron -f -d
+sudo vi /tmp/backup.sh
+#!/bin/bash
+echo "Backup Successful" >> /tmp/output.sh
+/tmp/backup.sh
+less /tmp/backup.sh
+sudo anacron -fdn #d for debugging and n for now
+ls -ltr
+less output.sh
+cd /var/log/
+ls
+sudo less cron
+
+* Where to Use Anacron?
+* Daily System Backups
+* Weekly Log File Cleaning
+* Monthly Reports Generation
+* Software Updates
+* Database Mantenance
+Summary:
+--------
+* Purpose Of Anacron: Anacron is used for scheduling periodic tasks in Linux Systems that are
+  not running 24/7, such as personal computers.
+* Functionality: Anacron checks once a day to see if there are any jobs scheduled to run that
+  day. If the system was off at the scheduled time,Anacron will run the missed tasks as soon
+  as the system is back up.
+* Configuration: /etc/anacrontab
+* Best Practices: It's Important to monitor Anacron jobs regularly by checking the logs to
+  ensure they are executed as expected. Users should also ensure scripts and commands executed
+  by Anacron are tested and have proper Permissions set.
+Topic 38:
+---------
+What a PING Command can do?
+* Check Network Connectivity
+* Check Internet Connection
+* Check Network Interface Card
+* Check Latency on Network
+* DNS Resolution
+PING : Packet Internet Groper
+
+ping www.google.com
+ping -c 3 www.google.com
+ping -c 3 -q www.google.com
+ping hostname
+ping ip
+ping -c 3 (for three times only)
+ping -i 2 (Interval to send packets)
+ping -c 5 -q (this will only give you summary)
+ping -f (to send packets as fast as possible to test the network performance)
+ping -s 500 (change size of the packet)
+ping -w 10 (to  stop printing after 10 sec)
+ping -D www.google.com (also print timestamp to remeber the time)
+ping -a (audible)
+
+Topic 39: netstat command
+---------
+netstat is a command-line network utility that displays:
+* Network Connections for TCP, UDP
+* Routing tables,
+* A number of network interface
+* Network Protocol Statistics.
+
+Case:
+-----
+To Identify no. of connection on a given or IP.
+netstat -putan | grep <PORT/IP>
+
+netstat -putan | grep :22
+# Go to Putty and Connect terminal set Ip and port 22
+netstat -putan | grep :22
+
+nestat command:
+---------------
+(t-tcp, u-udp, n-numerical addr, l-listening port, p-PID programname)
+
+To See all the sockets
+-----------------------
+netstat -a
+
+List all the TCP ports
+----------------------
+netstat -at
+
+List all the TCP v6 ports
+--------------------------
+netstat -6at
+
+List all the UDP ports
+----------------------
+netstat -au
+
+List all listening ports
+------------------------
+netstat -l
+
+To view the numerical address
+-----------------------------
+nestat -ln
+
+To view the PID of the  programme of connection
+-----------------------------------------------
+netstat -p
+
+To view the routing table
+-------------------------
+netstat -r
+
+To check no. of connection from a specific IP
+----------------------------------------------
+netstat -an | grep <IP>
+
+To get list of all the interface
+--------------------------------
+netstat -i
+
+Which port a process is Using?
+------------------------------
+netstat -ap | grep <process_name>
+
+How to see statistics by protocol?
+----------------------------------
+netstat -s
+
+nestat | more
+netstat -a | more
+netstat -at | more
+netstat -atl | more
+netstat -atln | more
+netstat -atlnp | more
+netstat -r
+netstat -i
+netstat -s
+
+Topic 40:
+---------
+What is TraceRoute?
+
+Tracks the route packets on how the data travels on Internet from your computer
+to Destination.
+
+The Only Required Parameter is the name or IP address of the destination host.
+
+$traceroute IP
+
+yum install traceroute
+traceroute www.google.com
+traceroute -q 1 www.google.com
+
+Default packet length is 60byte change it
+------------------------------------------
+traceroute google.com 100
+
+Default no. of packet per hop is 3, to change it
+------------------------------------------------
+traceroute -q 1 google.com
+
+Default port is 33434, to change it
+-----------------------------------
+traceroute -p 21101 google.com
+
+To use IPV6 or 4
+-----------------
+tracroute -4/6 google.com # - Hyphon
+
+To route through gate
+---------------------
+traceroute -g 192.168.42.45 google.com
+
+Topic 41: SHELL SCRIPTING
+--------
+What is Linux Shell?
+
+A shell provide an environment to a user to execute commands and
+intract with kernel.
+
+Hardware->Kernel->Shell->Applicaions
+* There are different types of shell
+ * bash
+ * sh
+ * ksh
+ * tsh
+ * fish
+ * zsh
+What is my Shell type?
+
+You can check using
+echo $0
+cat /etc/os-release
+whoami
+echo $0
+cat /etc/shells
+
+What is Shell Scripting?
+
+* Shell script consist of set of commands to perform a task.
+* All the commands execute sequentially.
+* Some task like file Manipulation, program execution, user interaction, automation of task etc can be done
+* What is SHEBANG?
+  #!   
+* How to run a script?
+* Make sure script has execute permission rwx
+* Run using
+ * ./script.sh
+ * /path/script/.sh
+ * bash script.sh
+* Ctrl+c to terminate
+* Ctrl+z to stop
+
+1-  First Basic Script
+    ------------------
+#!/bin/bash
+echo "Hello World"
+
+pwd
+ls
+mkdir myscripts
+ls
+cd myscripts/
+pwd
+vi 01_basic.sh
+#!/bin/bash
+echo "Hello World"
+:wq!
+cat 01_bash.sh
+ls -ltr
+bash 01_basic.sh
+ls -ltr
+chmod +x 01_basic.sh
+ls -ltr
+./01_basic.sh
+pwd 
+ls
+pwd
+cd
+/home/shivam/myscripts/01_basic.sh
+cd myscripts/
+
+* COMMENTS
+  --------
+* Using #
+  # This is a Comment
+
+* Multi-line comment
+  <<comment
+  ...
+  your comment here
+  ...
+  comment
+2-  Second Basic Script
+    ------------------
+vi 02_comments.sh
+#!/bin/bash
+echo "Hi"
+
+#This is a single line comment
+:wq!
+cat 02_comments.sh
+bash 02_comments.sh
+
+3-  Third Basic Script
+    ------------------
+vi 02_comments.sh
+#!/bin/bash
+echo "Hi"
+
+#This is a single line comment
+<<comment
+THIS
+is
+comment
+
+:wq!
+cat 02_comments.sh
+bash 02_comments.sh
+
+* What are Variables?
+ VAR_NAME=value
+ VAR_NAME=$(hostname)
+ echo $VAR_NAME
+
+4- FOURTH SCRIPT
+----------------
+vim 03_vardemo.sh
+#!/bin/bash
+echo "Hi"
+
+#This is a single line comment
+a=10
+name="SHIVAM GOENKA"
+age="28"
+:wq!
+cat 03_vardemo.sh
+bash 03_vardemo.sh
+
+5th Script
+----------
+vi 03_vardemo.sh
+#!/bin/bash
+echo "Hi"
+
+#This is a single line comment
+a=10
+name="SHIVAM GOENKA"
+age="28"
+echo "My name is $name and age is $age"
+:wq!
+cat 03_vardemo.sh
+bash 03_vardemo.sh
+
+6th script
+----------
+vi 03_vardemo.sh
+#!/bin/bash
+echo "Hi"
+
+#This is a single line comment
+a=10
+name="SHIVAM GOENKA"
+age="28"
+echo "My name is $name and age is $age"
+name="paul"
+echo "My name is $name"
+:wq!
+cat 03_vardemo.sh
+bash 03_vardemo.sh
+
+hostname
+pwd
+ls
+
+7th Script
+-----------
+vi 03_vardemo.sh
+#!/bin/bash
+echo "Hi"
+
+#This is a single line comment
+a=10
+name="SHIVAM GOENKA"
+age="28"
+echo "My name is $name and age is $age"
+name="paul"
+echo "My name is $name"
+#Var to store the output of a command
+HOSTNAME=$(hostname)
+echo "Name of the machine is $HOSTNAME"
+:wq!
+cat 03_vardemo.sh
+bash 03_vardemo.sh
+
+* Constant Variable?
+Once you defined a variable and don't wanna change it until end of the script.
+
+readonly var_name="Hi"
+
+8th Script
+-----------
+vi 04_constant_var.sh
+#!/bin/bash
+#Constant variable
+readonly COLLEGE="GD GOENKA"
+echo "MY COLLEGE NAME IS $COLLEGE"
+COLLEGE="GD GOENKA" #Not Changing Value
+:wq!
+cat 04_constant_var.sh
+bash 04_constant_var.sh
+
+* ARRAYS
+--------
+* How to define array?
+  myArray=( 1 2 Hello "Hey man")
+* How to get values from an array?
+  echo "${myArray[0]}"
+  echo "${myArray[1]}"
+  
+9th Script
+----------
+vi 05_arrays.sh
+#!/bin/bash
+#Array
+myArray=( 1 20 30.5 Hello "Hey Buddy!" )
+echo "All the values in array are ${myArray[*]}"
+echo "Value in 3rd index ${myArray[3]}"
+:wq!
+cat 05_arrays.sh
+bash 05_arrays.sh
+
+* How to get length of array?
+echo "${#myArray[*]}"
+
+* How to get specific values?
+echo "${myArray[*]:1}"
+echo "${myArray[*]:1:2}"
+
+10th script
+------------
+vi 05_arrays.sh
+#!/bin/bash
+#Array
+myArray=( 1 20 30.5 Hello "Hey Buddy!" )
+echo "All the values in array are ${myArray[*]}"
+echo "Value in 3rd index ${myArray[3]}"
+#How to find no. of values in a array
+echo "No. of values, length of an array is ${#myArray[*]}"
+:wq!
+cat 05_arrays.sh
+bash 05_arrays.sh
+
+11th Script
+-----------
+vi 05_arrays.sh
+#!/bin/bash
+#Array
+myArray=( 1 20 30.5 Hello "Hey Buddy!" )
+echo "All the values in array are ${myArray[*]}"
+echo "Value in 3rd index ${myArray[3]}"
+echo "Values from index 2-3 ${myArray[*]:2:}"
+:wq!
+cat 05_arrays.sh
+bash 05_arrays.sh
+
+* How to update an array?
+  myArray+=( 5 6 8 )
+
+12th script
+-----------
+vi 05_arrays.sh
+#!/bin/bash
+#Array
+myArray=( 1 20 30.5 Hello "Hey Buddy!" )
+echo "All the values in array are ${myArray[*]}"
+echo "Value in 3rd index ${myArray[3]}"
+echo "Values from index 2-3 ${myArray[*]:2:}"
+#Updating our array with new values
+myArray+=( New 30 40 )
+echo "Values of new array are ${myArray[*]}"
+:wq!
+cat 05_arrays.sh
+bash 05_arrays.sh
+
+13th Script
+-----------
+* ARRAY KEY-VALUE
+  declare -A myArray
+  myArray=( [name]=Paul [age]=20)
+  echo "${myArray[name]}"
+
+vi 06_key-value.sh
+#!/bin/bash
+#How to store the key values pairs
+
+declare -A myArray
+myArray=( [name]=Shivam [age]=28 [city]=Paris)
+echo "Name is ${myArray[name]}"
+echo "Age is ${myArray[city]}"
+:wq!
+cat 06_key-value.sh
+bash 06_key-value.sh
+
+14th Script
+-----------
+myVar="Hello World"
+length=${#myVar}
+upper=${x^^}
+lower=${y,,}
+replace=${myVar/World/Buddy}
+slice=${myVar:6:11}
+
+vi 07_string_ops.sh
+myVar="Hey Buddy, How are you"
+
+myVarLength=${myVar}
+echo "Length of the myVar is $myVarLength"
+
+echo "Upper case is -----${myVar^^}"
+echo "Lower case is -----${myVar^^}"
+
+#To replace a string
+newVar=${myVar/Buddy/Paul}
+echo "New Var is ----- $newVar" 
+
+#To slice a string
+echo "After slice ${myVar:4:5}"
+:wq!
+cat 7_string_ops.sh
+bash 7_string_ops.sh
+ 
+15th Scripts
+------------
+* User Interaction
+ls -ltr
+vi 08_user_int.sh
+#!/bin/bash
+name=Goenka
+echo "Your name is $name"
+:wq!
+cat 08_user_int.sh
+bash 08_user_int.sh
+
+16th script
+----------- 
+vi 08_user_int.sh
+#!/bin/bash
+read name
+echo "Your name is $name"
+:wq!
+cat 08_user_int.sh
+bash 08_user_int.sh
+
+17th Script
+-------------
+vi 08_user_int.sh
+#!/bin/bash
+echo "What is your name? - "
+read name
+echo "Your name is $name"
+:wq!
+cat 08_user_int.sh
+bash 08_user_int.sh
+
+18th Script
+-----------
+vi 08_user_int.sh
+#!/bin/bash
+read -p "What is your name? " name
+echo "Your name is $name"
+:wq!
+cat 08_user_int.sh
+bash 08_user_int.sh
+
+19th Scripts
+------------
+* Arithmetic Operations
+vi 09_airth_ops.sh
+#!/bin/bash
+#Maths Calculation
+x=10
+y=2
+mul=$x*$y
+echo "$mul"
+:wq!
+cat 09_airth_ops.sh
+bash 09_airth_ops.sh
+
+* Using let command
+  let a++
+  ((a++))
+  ((a=5*10))
+
+20th script
+-----------
+vi 09_airth_ops.sh
+#!/bin/bash
+#Maths Calculation
+x=10
+y=2
+let mul=$x*$y
+echo "$mul"
+:wq!
+cat 09_airth_ops.sh
+bash 09_airth_ops.sh
+
+21 script
+---------
+vi 09_airth_ops.sh
+#!/bin/bash
+#Maths Calculation
+x=10
+y=2
+let mul=$x*$y
+echo "$mul"
+let sum=$x*$y
+echo "$sum"
+echo "Subtraction is $(($x-$y))"
+:wq!
+cat 09_airth_ops.sh
+bash 09_airth_ops.sh
+
+22 script
+---------
+if [ $marks -gt 40 ]
+then 
+      echo "YOU ARE PASS"
+else
+      echo "YOU ARE FAIL"
+fi
+
+vi 10_if-else.sh
+read -p "Enter your marks: " marks
+if [[ $marks -gt 40 ]]
+then 
+        echo "YOU ARE PASS" 
+else 
+        echo "YOU ARE FAIL!!!!!!!!!!!!"
+fi
+
+Operators
+----------
+Equal -eq/==
+Greaterthanorequalto -ge
+Lessthanorequalto -le
+Not Equal -ne/!=
+Greater than -gt
+Less Than -lt
+
+if [ $marks -ge 80 ]
+then 
+      echo "FIRST DIVISION"
+elseif [ $marks -ge 60 ]
+then 
+      echo "SECOND DIVISION"
+else
+      echo "FAIL"
+fi
+
+23 Script
+---------
+cp 10_if-else.sh 11_elif-demo.sh
+ls -ltr
+vi 1_elif-demo.sh
+#!/bin/bash
+if [ $marks -ge 80 ]
+then 
+      echo "FIRST DIVISION"
+elseif [ $marks -ge 60 ]
+then 
+      echo "SECOND DIVISION"
+else
+      echo "FAIL"
+fi
+:wq!
+cat 11_elif-demo.sh
+bash 11_elif-demo.sh
+
+CASE:
+-----
+
+echo "Hey choose an option"
+echo "a= Too see current date"
+echo "b= list all the files in current dir"
+
+read choice
+case $choice in
+        a) date;;
+        b) ls;;
+        *) echo "Non a valid input"
+esac
+
+24 script
+---------
+vi 12_case_demo.sh
+#!/bin/bash
+echo "Hey choose an option"
+echo "a= Too see current date"
+echo "b= list all the files in current dir"
+
+read choice
+case $choice in
+        a) date;;
+        b) ls;;
+        *) echo "Non a valid input"
+esac
+:wq!
+cat 12_case_demo.sh
+bash 12_case_demo.sh
+
+25 script
+---------
+vi 12_case_demo.sh
+#!/bin/bash
+echo "Hey choose an option"
+echo "a= Too see current date"
+echo "b= list all the files in current dir"
+
+read choice
+case $choice in
+        a) 
+                  echo "Today's date is:"
+                  date
+                  echo "Ending..."
+                  ;;
+        b) ls;;
+        *) echo "Non a valid input"
+esac
+:wq!
+cat 12_case_demo.sh
+bash 12_case_demo.sh
+
+26 script
+---------
+Logical Operators
+------------------
+&&, ||,!
+condition1 && condition2
+* If both conditions are true then true else false
+condition1 || condition2
+
+* If any of the condition is true then true
+
+vi 13_logical-ops.sh
+#!/bin/bash
+
+#AND Operator
+
+read -p "What is your age? " age
+read -p "What is your age? " country
+
+if [[ $age -ge 18 ]] && [[ $country -eq "India" ]]
+then
+      echo "YOU CAN VOTE"
+else
+      echo "YOU can't vote"
+else
+      echo "YOU CAN'T VOTE"
+fi
+:wq!
+cat 13_logical-ops.sh
+bash 13_logical-ops.sh
+
+27 Script
+---------
+vi 13_logical-ops.sh
+#!/bin/bash
+
+#AND Operator
+
+read -p "What is your age? " age
+read -p "What is your age? " country
+
+if [[ $age -ge 18 ]] || [[ $country -eq "India" ]]
+then
+      echo "YOU CAN VOTE"
+else
+      echo "YOU can't vote"
+else
+      echo "YOU CAN'T VOTE"
+fi
+:wq!
+cat 13_logical-ops.sh
+bash 13_logical-ops.sh
+
+28 script
+---------
+#!/bin/bash
+#cond1 && cond2 || cond3
+age=15
+[[ $age -ge 18 ]] && echo "Adult" || "Minor"
+cat 14_ternary-ops.sh
+bash 14_ternary-ops.sh
+
+29 Scripts
+----------
+for i in 1 2 3 4 5
+do 
+    echo "Number is $i"
+done
+* Other ways to write For Loop
+
+for j in Raju Sham Baburao
+for p in {1..20}
+
+vi 15_forloop1.sh
+#!/bin/bash
+
+for i in {1..5}
+do
+   echo "Number is $1"
+done
+
+for name in Raju Sham Baburao
+do 
+   echo "Name is $name"
+done
+:wq!
+cat 15_forloop1.sh
+bash 15_forloop1.sh
+
+30 Scripts
+----------
+* ITERATIVE VALUES FROM FILE..
+items="/home/shivam/file.txt"
+
+for item in $(cat $items)
+do
+   echo $item
+done
+vi names.txt
+Raju
+Shyam
+:wq!
+
+vi 16_for_with_file.sh
+#!/bin/bash
+#Getting values from a file name.txt
+FILE="/home/Shivam/scripts/names.txt"
+
+for name in $(cat $FILE)
+do
+   echo "Name is $name"
+done
+:wq!
+cat 16_for_with_file.sh
+bash 16_for_with_file.sh
+
+31 Scripts
+----------
+vi 17_for_with_array.sh
+#!/bin/bash
+myArray=( 1 2 3 Hello Hi )
+length=${#myArray[*]}
+for (( i=0;i<$length;i++ ))
+do
+    echo "Value of array is ${myArray[$i]}"
+done
+:wq!
+cat 17_for_with_array.sh
+bash 17_for_with_array.sh
+
+32 scripts
+----------
+* While Loop
+-------------
+count=0
+num=0
+while [ $count -le $num ]
+do 
+     echo "Numbers are $count"
+     let count++
+done
+
+vi 18_while_demo.sh
+#!/bin/bash
+count=0
+num=0
+while [ $count -le $num ]
+do 
+     echo "Numbers are $count"
+     let count++
+done
+:wq!
+cat 18_while_demo.sh
+bash 18_while_demo.sh
+
+33 scripts
+----------
+* UNTIL LOOP
+------------
+a=10
+until [[ $a -eq 1 ]]
+do
+  echo $a
+  a=`expr $a - 1`
+done
+
+vi 19_until_loop.sh
+#!/bin/bash
+a=10
+until [[ $a -eq 1 ]]
+do
+  echo "Value of a is $a"
+  let a--
+done
+:wq!
+cat 19_until_loop.sh
+bash 19_until_loop.sh
+
+34 scripts
+----------
+* INFINITE LOOP
+---------------
+
+while true
+do
+  echo "Hi"
+  sleep 2s
+done
+
+vi 20_infinite_loop.sh
+#!/bin/bash
+#Infinite Loop
+while true
+do
+   echo "Hi"
+   sleep 2s
+done
+:wq!
+cat 20_infinite_loop.sh
+bash 20_infinite_loop.sh
+
+35 script
+----------
+vi 21_Infinite_for_loop.sh
+#!/bin/bash
+for (( ;; ))
+do
+   echo "Hi Buddy"
+   sleep 2s
+done 
+:wq!
+cat 21_Infinite_for_loop.sh
+bash 21_Infinite_for_loop.sh
+
+36 scripts
+----------
+* While Loop
+* To read from a file
+while read myVar
+do
+  echo $myVar
+done < file_name
+
+vi name.txt
+Ram
+Shayam
+:wq!
+cat name.txt
+bash name.txt
+
+vi 22_while_with_file.sh
+#!/bin/bash
+while read myvar
+do
+  echo "Value from file is $myvar"
+done < names.txt
+:wq!
+cat 22_while_with_file.sh
+bash 22_while_with_file.sh
+
+36 scripts 
+----------
+* To Read content from a csv file
+while IFS="," read f1 f2 f3
+do
+  echo $f1
+  echo $f2
+  echo $f3
+done < file_name.csv
+
+vi test.csv
+id,name,age
+
+vi 23_while_csv.sh
+#!/bin/bash
+while IFS="," read id name age
+do
+   echo "Id is $id" 
+   echo "name is $name"
+   echo "name is $age"  
+done < test.csv
+:wq!
+cat 23_while_csv.sh
+bash 23_while_csv.sh
+
+vi 23_while_csv.sh
+#!/bin/bash
+while IFS="," read id name age
+do
+   echo "Id is $id" 
+   #echo "name is $name"
+   #echo "name is $age"  
+done < test.csv
+:wq!
+cat 23_while_csv.sh
+bash 23_while_csv.sh
+
+37 script
+---------
+* To read content from a csv file
+cat myfile.csv | awk '!NR=1 {print}' | while IFS="," read f1 f2 f3
+
+vi 23_while_with_csv.sh
+#!/bin/bash
+cat myfile.csv | awk '!NR=1 {print}' | while IFS="," read id name age
+do
+   echo "Id is $id"
+   #echo "name is #name"
+   #echo "age is $age"
+done
+:wq!
+cat 23_while_with_csv.sh
+bash 23_while_with_csv.sh
+cat test.csv
+cat test.csv | awk 'NR!=1 {print}'
+
+38 script
+---------
+* Block of codewhich perform some
+  task and run when it  is called.
+* Can be reuse many times in our
+  program which lesson our lines of code.
+* We can pass arguments to the method
+
+* How to make a Functions?
+  function myfun{
+    echo "Hi"
+ }
+ 
+  myfun(){
+          echo "Hello"   
+ 
+         } 
+----------------------
+To call the function
+myfun
+
+
+vi 24_function_demo.sh
+#!/bin/bash
+echo "-------------"
+echo "Welcome"
+
+:wq!
+cat 24_function_demo.sh
+bash 24_function_demo.sh
+
+39 script
+----------
+vi 24_function_demo.sh
+#!/bin/bash
+#To make function
+function welcomeNote() {
+       echo "------------"
+       echo "welcome"
+       echo "------------"
+}
+#To call our function
+welcomeNote
+welcomeNote
+:wq!
+
+* How to use Arguments In Functions?
+  addition() {
+         local num1=$1
+         local num2=$2  
+         let sum=$num1+num2
+     echo "Sum of $num1 and $num2 is $sum"
+      }
+------------------------
+myfun 12 13 
+
+40 script
+---------
+vi 25_function_with_arg.sh
+#!/bin/bash
+
+function welcomeNote() {
+       echo "------------"
+       echo "welcome $1"
+       echo "------------"
+}
+welcomeNote Raju
+welcomeNote Shayam
+:wq!
+cat 25_function_with_arg.sh
+bash 25_function_with_arg.sh
+
+41 script
+---------
+vi 25_function_with_arg.sh
+#!/bin/bash
+
+function welcomeNote() {
+       echo "------------"
+       echo "welcome $1"
+       echo "welcome $2"
+       echo "------------"
+}
+welcomeNote Raju 20
+welcomeNote Shayam 30
+:wq!
+cat 25_function_with_arg.sh
+bash 25_function_with_arg.sh
+
+42 script Arguments Passing
+---------
+* Arguments in Script
+  #myscript.sh ag1 arg2..
+
+* How to access these arguments inside our script?
+* To get no. of arguments : $#
+* To display all arguments : $@
+* To use or display a argument : $1 $2 ..
+
+vi 26_args.sh
+#/bin/bash
+#To access the arguments
+echo "First argument is $1"
+echo "Second argument is $2"
+:wq!
+cat 26_args.sh
+bash 26_args.sh
+bash 26_args.sh Raju
+bash 26_args.sh Sham
+
+43 script
+---------
+vi 26_args.sh
+#!/bin/bash
+#To access the arguments
+
+echo "First argument is $1"
+echo "Second argument is $2"
+
+echo "All the arguments are - $@"
+echo "Number of arguments are - $#"
+:wq!
+
+cat 26_args.sh
+bash 26_args.sh
+26_args.sh Raju Sham 12 20
+
+44 script
+---------
+* Arguments in Script
+  for arg in $@
+  do
+  echo "Argument is $arg"
+  done
+
+vi 26_args.sh
+#!/bin/bash
+#To access the arguments
+
+echo "First argument is $1"
+echo "Second argument is $2"
+
+echo "All the arguments are - $@"
+echo "Number of arguments are - $#"
+
+#For loop to access the values from arguments
+
+for filename in $@
+do
+         echo "Copying file - -$filename"
+done
+:wq!
+cp test.csv 01_basic.sh #To create Backup
+# Inside Myscript directory: bash 26_args.sh test.csv myfile.csv
+
+45 script SHIFTING ARGUMENTS
+---------
+SHIFT
+* When we pass multiple arguments, we can shift.
+A B C 
+shift
+B C
+
+vi 27_shift_args.sh
+#!/bin/bash
+
+# To create a user, provide username and description
+
+echo "Creating user"
+echo "Username is $1"
+
+echo "Description is $2"
+:wq!
+cat 27_shift_args.sh
+bash 27_shift_args.sh paul Test
+bash 27_shift_args.sh alex test user for QA team
+bash 27_shift_args.sh alex "test user for QA team"
+
+46 script
+---------
+vi 27_shift_args.sh
+#!/bin/bash
+
+#To create a user, provide username and description
+
+echo "Creating user"
+echo "Username is $1"
+
+shift
+echo "Description is $@"
+:wq!
+cat 27_shift_args.sh
+bash 27_shift_args.sh alex test user for QA team
+
+47 script  Other Useful Concepts
+----------
+* Useful Concepts
+break - to stop the loop
+
+continue - to stop current iteration of loop and start next iteration.
+
+vi 28_break.sh
+#!/bin/bash
+
+#example of break in a loop
+#We just need to confirm if a given no. if present or not
+
+no=6
+
+for i in 1 2 3 4 5 6 7 8 9
+do
+       #Break the loop if no. found
+       if [[ $no -eq $i ]]
+       then
+              echo "$no is found!!!!"
+              break
+       fi
+       echo "Number is $i"
+done
+:wq!
+cat 28_break.sh
+bash 28_break.sh
+
+48 script
+---------
+vi 29_continue.sh
+
+#!/bin/bash
+
+#example of using continue in loop
+# Suppose we only need to print odd no.
+
+for i in 1 2 3 4 5 6 7 8 9 10
+do
+     let r=$i%2
+     if [[ $r -eq 0 ]]
+     then
+             continue
+     fi
+     echo "odd no. is $i"
+done
+cat 29_continue.sh
+bash 29_continue.sh
+
+* Useful Concepts
+* sleep - To Create delay between two executions ex: sleep 1s/1m
+* exit - to stop scropt at a point
+
+* exit status $? - gives you status of previous command if that was successful
+
+vi 26_args.sh
+#!/bin/bash
+#To access the arguments
+if [[ $# -eq 0 ]]
+then 
+     echo "Please provide alleast one argument"
+     exit 1
+fi
+echo "First argument is $1"
+echo "Second argument is $2"
+
+echo "All the arguments are - $@"
+echo "Number of arguments are - $#"
+
+#For loop to access the values from arguments
+
+for filename in $@
+do
+:wq!
+
+cat 26_args.sh
+bash 26_args.sh
+bash 26_args.sh Paul
+
+pwd 
+echo $?
+ping -c 1 www.google.com
+echo $?
+ping -c 1 localhost.com
+
+49 scripts
+----------
+vi 30_connectivity_check.sh
+#!/bin/bash
+
+read -p "which site you want to check" site
+
+ping -c 1 $site
+sleep 5s
+
+if [[ $? -eq 0 ]]
+then
+     echo "Successfully connected to $site"
+else
+     echo "Unable to connect $site"
+fi
+:wq!
+cat 30_connectivity_check.sh
+bash 30_connectivity_check.sh
+
+50 scripts
+----------
+vi 30_connectivity_check.sh
+#!/bin/bash
+
+read -p "which site you want to check" site
+
+ping -c 1 $site
+#sleep 5s
+
+if [[ $? -eq 0 ]]
+then
+     echo "Successfully connected to $site"
+else
+     echo "Unable to connect $site"
+fi
+:wq!
+cat 30_connectivity_check.sh
+bash 30_connectivity_check.sh
+which site you want to check? localhost.com
+
+* basename - strip directory info and only give filename
+* dirname - strip the filename and gives directory path
+* realpath - gives you full path for a file
+
+basename /home/shivam/myscripts/test.csv
+dirname /home/shivam/myscripts/test.csv
+realpath test.csv
+realpath hi
+/home/shivam/myscripts/hi
+
+51 script
+---------
+* CHECK IF FILE/DIR EXIST
+* if [ -d folder_name] If folder exists
+* [ ! -d folder_name] If folder not exists
+* if [ -f file_name] If file exists
+* if [ ! -f file_name] If file not exists
+
+vi 31_file_exit_check.sh
+#!/bin/bash
+FILEPATH="/home/Shivam/myscripts/prashant.test"
+if [[ -f $FILEPATH ]]
+then
+     echo "File exist"
+else
+     echo "Creating file now"
+     touch $FILEPATH
+fi
+cat 31_file_exit_check.sh
+bash 31_file_exit_check.sh
+
+52 script
+---------
+* Bash Variables - RANDOM - A random integer between 0 and 32767 is generated
+* UID - User ID of the user logged in
+echo $RANDOM
+echo $RANDOM
+echo $RANDOM
+echo $RANDOM
+echo $RANDOM
+echo $UID
+su -
+echo $UID
+
+53 script
+---------
+vi 32_dice.sh
+#!/bin/bash
+#Generating a random no. between 1 to 6
+
+NO=$(( $RANDOM%6 + 1 ))
+echo "Number is $NO"
+cat 32_dice.sh
+bash 32_dice.sh
+bash 32_dice.sh
+bash 32_dice.sh
+bash 32_dice.sh
+bash 32_dice.sh
+bash 32_dice.sh
+
+54 script
+---------
+vi 33_root_usercheck.sh
+#!/bin/bash
+#checking if the user is root or not
+if [[ $UID -eq 0 ]]
+then
+     echo "User is root"
+else
+     echo "User is not root"
+fi 
+:wq!
+
+su -
+bash /home/Shivam/myscripts/33_root_usercheck.sh
+
+cat 33_root_usercheck.sh
+bash 33_root_usercheck.sh
+exit
+
+55 script Redirection in scripts
+---------
+* > >>
+pwd 
+ls
+hostname
+ls > allfiles.txt #Old File Deletion New File Creation Remembered  It
+ls -ltr
+allfiles.txt
+date > all_files.txt
+cat all_file.txt
+pwd >> all_files.txt #Old File and New File Both not deleted Remembered It
+hostname >> all_files.txt
+cat all_files.txt
+
+vi 34_redirect.sh
+#!/bin/bash
+ping -c 1 www.google.com
+:wq!
+cat 34_redirect.sh
+bash 34_redirect.sh
+
+56 script
+----------
+
+vi 34_redirect.sh
+#!/bin/bash
+ping -c 1 www.google.com > redirect.log
+:wq!
+cat 34_redirect.sh
+bash 34_redirect.sh
+ls -ltr
+
+57 script  What is /DEV/NULL 03:26:12
+---------
+* In case if you don't wanna print the output of a command on terminal or write in a file,
+  We can redirect the output to 
+  /dev/null
+
+ Example: #cd /root &> /dev/null
+ 
+cd /root/ &> /dev/null
+ls -ltr
+
+vi 30_connectivity_check.sh
+#!/bin/bash
+
+read -p "which site you to check? " site
+
+ping -c 1 $site &> /dev/null
+#sleep ls
+
+if [[ $? -eq 0 ]]
+then
+       echo "Successfully connected to $site"
+else
+       echo "Unable to connect $site"
+fi
+:wq!
+cat 30_connectivity_check.sh
+bash 30_connectivity_check.sh
+
+which site you to check? www.google.com
+
+58 script
+---------
+* Print Name Of the Script
+  echo "The name of the script is: ${0}"
+
+vi 35_scriptname.sh
+#!/bin/bash
+
+echo "Name of this script is ${0}"
+:wq!
+
+cat 35_scriptname.sh
+bash 35_scriptname.sh
+
+59 script  Log Messages
+---------
+* If you want to maintain the logging for your script, you can use logger in your script.
+* You can find the logs under
+  /var/logs/messages
+  Example: #logger "Hey Buddy"
+
+vi 36_logger.sh
+#!/bin/bash
+
+#example of logging
+
+logger "This is log from ${0}"
+:wq!
+cat 36_logger.sh
+bash 36_logger.sh
+
+less /var/log/messages
+sudo less /var/log/messages
+
+60 script Debugging Scripts
+---------
+* If We can enable the debugging of the script using below in the script
+  set -x
+
+vi 26_args.sh
+#!/bin/bash
+
+set -x
+#To access the arguments
+if [[ $# -eq 0 ]]
+then 
+     echo "Please provide alleast one argument"
+     exit 1
+fi
+echo "First argument is $1"
+echo "Second argument is $2"
+
+echo "All the arguments are - $@"
+echo "Number of arguments are - $#"
+
+#For loop to access the values from arguments
+
+for filename in $@
+do
+:wq!
+
+cat 26_args.sh
+bash 26_args.sh
+bash 26_args.sh Shivam
+
+61 script Debugging Scipt
+---------
+* If we want to exit our script when a command fail
+  set -e
+ls -ltr
+
+vi 37_debugging.sh
+#!/bin/bash
+
+pwd
+date
+cd /root
+hostname
+:wq!
+cat 37_debugging.sh
+bash 37_debugging.sh
+
+vi 37_debugging.sh
+#!/bin/bash
+
+set -e
+
+pwd
+date
+cd /root
+hostname
+:wq!
+cat 37_debugging.sh
+bash 37_debugging.sh
+
+  
+62 script Running Script in background
+---------
+* nohup ./script.sh &
+vi 15_forloop1.sh
+#!/bin/bash
+
+for i in {1..5}
+do
+   echo "Number is $1"
+   sleep 3s
+done
+
+for name in Raju Sham Baburao
+do 
+   echo "Name is $name"
+done
+:wq!
+cat 15_forloop1.sh
+bash 15_forloop1.sh
+chmod +x *
+ls
+nohup ./15_forloop1.sh &
+cat nohup.out
+
+63 script Automate our Script At or Crontab
+---------
+* For Sheduling only one time, use AT
+  at 12:09 PM
+  <your_command>
+  Ctrl + D
+* atq to check sheduled job
+  atrm <id> to remove the schedule 
+
+ls -ltr
+cat 34_redirect.sh
+date
+at 02:58 AM
+at> bash /home/shivam/scripts/34_redirect.sh
+atq
+date
+date
+date
+atq
+ls -ltr
+
+date
+at 31 23:00 July 2026
+at> echo hello>test.txt
+atq
+
+atrm 4 #To remove Job
+atq
+atrm 6
+
+64 script
+---------
+* Tocheck the existing jobs - cronjob -l
+* To add new job existing jobs - crontab -e
+
+* * * * 
+| | | |
+| | | |___ Day of Week (0-6)(Sunday =0)
+| | |_____ Day Of Month (1-31)
+| |_______ Hour (0-23)
+|_________ Minute (0-59)
+
+
+
+* * * * cd /home/paul/scripts && ./create_file.sh
+
+crontab -l
+crontab -e
+16 03 * * * cd /home/paul/myscripts && ./34_redirect.sh
+:wq!
+date
+crontab -l
+date
+ls
+crontab -l
+crontab -e #You can delete previous data which you don't mind
+                         PROJECTS
+                         ---------
+1. Monitoring free RAM space
+mkdir projects
+ls
+free -h #Humman Readable
+free -mt #Megabyte Total 
+free -mt | grep "Total"
+free -mt | grep "Total" | awk '{print $4}'
+
+65 script
+---------
+vi ram_status.sh
+#!/bin/bash
+FREE_SPACE=$(free -mt | grep "Total" | awk '{print $4}')
+TH=500
+
+if [[ $FREE_SPACE -lt $TH ]]
+then
+     echo "Warning, RAM is running low"
+else 
+     echo "RAM Space is sufficient - $FREE_SPACE M"
+fi
+:wq!
+bash ram_status.sh
+
+66 script
+---------
+vi ram_status.sh
+#!/bin/bash
+FREE_SPACE=$(free -mt | grep "Total" | awk '{print $4}')
+TH=700
+
+if [[ $FREE_SPACE -lt $TH ]]
+then
+     echo "Warning, RAM is running low"
+else 
+     echo "RAM Space is sufficient - $FREE_SPACE M"
+fi
+:wq!
+bash ram_status.sh
+
+2. Monitoring free DISK space and sent Alert Email
+df #To Information about drives and its own storage data
+df -H | egrep -v "Filesystem|tmpfs"
+df -H  | egrep -v "Filesystem|tmpfs"| grep "sda2"
+df -H | egrep -v "Filesystem|tmpfs"| grep "sda" | awk '{print $5}' | tr -d %
+
+67 script
+---------
+vi fs_status.sh
+#!/bin/bash
+FU=$(df -H | egrep -v "Filesystem|tmpfs"| grep "sda" | awk '{print $5}' | tr -d %)
+
+if [[ $FU -ge 80 ]]
+then
+     echo "Warning, disk space is low"
+else
+     echo "All good"
+:wq!
+cat fs_status.sh
+bash fs_status.sh
+
+68 script
+---------
+vi fs_status.sh
+#!/bin/bash
+FU=$(df -H | egrep -v "Filesystem|tmpfs"| grep "sda" | awk '{print $5}' | tr -d %)
+
+if [[ $FU -ge 0 ]]
+then
+     echo "Warning, disk space is low"
+else
+     echo "All good"
+:wq!
+cat fs_status.sh
+bash fs_status.sh
+
+69 script
+---------
+vi fs_status.sh
+#!/bin/bash
+FU=$(df -H | egrep -v "Filesystem|tmpfs"| grep "sda" | awk '{print $5}' | tr -d %)
+TO="shivamgoenk@gmail.com"
+if [[ $FU -ge 0 ]]
+then
+     echo "Warning, disk space is low - $FU %" | mail -s "Disk Space alert!" $TO
+
+else
+     echo "All good"
+:wq!
+cat fs_status.sh
+bash fs_status.sh
+
+* Shell Scripting Project
+  Archive older files or Archve large files
+
+* Project Requirement
+---------------------
+* In the given directory, if you find files more than a given size ex:20 MB or files older than given days ex:10 days
+* Compress those files and move in a 'archive' folder
+* Why are we making this script
+* Purpose of this script?
+* Steps of script:
+  * Provide the path of directory
+  * Check if the directory is present or not
+  * Create 'archive' folder if not already present
+  * find all the files with size more than 20MB
+  * Compress each file
+  * Move the compressed files in 'archive' folder
+  * Make a cron job to run the script evey day at given time
+
+ls -lh
+ls -ltr
+./archive_files.sh
+touch archive_project.sh
+
+vi archive_project.sh
+#!/bin/bash
+#$Revision:001$
+#$Fri Dec 16 20:02:55 IST 2022$
+
+#Variables
+BASE=/home/shivam/tutorials/find_command
+DAYS=10
+DEPTH=1
+RUN=0
+
+#Check if the directory is present or not
+if [ ! -d $BASE ]
+then
+     echo "Directory does not exist: $BASE"
+     exit 1
+fi
+#Check if the directory is present or not
+if [ ! -d $BASE.archive ]
+then
+    mkdir $BASE/archive
+fi
+ 
+#Find the list of files largest than 20MB
+for i in 'find $BASE -maxdepth $DEPTH -type f -size +20M'
+do
+    if[ $RUN -eq 0 ]
+    then
+         echo "[$(date "+%Y-%m-%d %H:%M:%S")] archiving $i ==> $BASE/archive"
+         gzip $i || exit 1
+         mv $i.gz $BASE/archive || exit 1
+    fi
+done
+:wq!
+cat archive_project.sh
+bash archive_project.sh
+
+crontab -e
+05 01 * * * /home/shivam/archive_project.sh
+:wq!
+crontab -l
+ls -ltr
+ls -lh
+chmod 777 archive_project.sh
+date
+crotab -e
+57 23 * * * /home/shivam/archive_project.sh
+:wq!
+date
+date
+date
+ls -ltr
+./archive_project.sh
+
+vi ./archive_project.sh
+#!/bin/bash
+#$Revision:001$
+#$Fri Dec 16 20:02:55 IST 2022$
+
+#Variables
+BASE=/home/shivam/tutorials/find_command
+DAYS=10
+DEPTH=1
+RUN=0
+
+#Check if the directory is present or not
+if [ ! -d $BASE ]
+then
+     echo "Directory does not exist: $BASE"
+     exit 1
+fi
+#Check if the directory is present or not
+if [ ! -d $BASE.archive ]
+then
+    mkdir $BASE/archive
+fi
+ 
+#Find the list of files largest than 20MB
+for i in 'find $BASE -maxdepth $DEPTH -type f -size +20M'
+do
+    if[ $RUN -eq 0 ]
+    then
+         echo "[$(date "+%Y-%m-%d %H:%M:%S")] archiving $i ==> $BASE/archive"
+         gzip $i || exit 1
+         mv $i.gz $BASE/archive || exit 1
+    fi
+done
+:wq!
+
+date
+crontab -e
+57 00 * * * /home/shivam/archive_project.sh
+date
+date
+date
+ls -ltr
+cd archive/
+pwd
+ls -ltr
+--------------------------------------
+Shell Project - To Creating Local Users
+------------- 
+ls
+./create_user.sh shivam Account for QA Team
+
+Requirement :
+-----------
+* Script should be executed with root user else exit with status 1 and error message.
+* Script will take 1st argument a user and rest will be treated as comment.
+* Auto generate password  for the user
+* Upon succesful execution ofscript, display the following
+  * username:<username>
+  * password: <auto_generated_password>
+  * host:
+Steps :
+-------
+* Check if the  script is being executed superuser privileges.
+* If the user does not supply at least one argument, then give them help.
+* The first parameter is the user name.
+* The rest of the parameters are for the comments.
+* Generate a Password.
+* Create the user with the password.
+* Check to see if the useradd command succeeded.
+* set the password.
+* force passwordchange on first login.
+* Display the username,password, and the host where the user is created.
+
+echo $UID
+touch user_make.sh 
+ls
+
+vi user_make.sh
+# Script should be executed with root user else exit with status 1 and error message.
+if  [[ "${UID}" -ne 0 ]]
+then
+         echo 'Please run with sudo or noot'
+         exit 1
+fi
+:wq!
+ls -ltr
+chmod a+x user_make.sh
+./user_make.sh
+sudo ./user_make.sh
+
+vi user_make.sh
+# Script should be executed with root user else exit with status 1 and error message.
+if  [[ "${UID}" -ne 0 ]]
+then
+         echo 'Please run with sudo or noot'
+         exit 1
+fi
+# User should provide atleast one argument as username else guide him
+if [[ "${#}" -lt 1 ]]
+then
+        echo "Usage: ${0} USER_NAME [COMMENT]..."
+        echo "create a user with name USER_NAME  and comments field of COMMENT"
+        exit 1
+fi
+:wq!
+ls -ltr
+./user_make.sh TEST
+
+
+vi user_make.sh
+# Script should be executed with root user else exit with status 1 and error message.
+if  [[ "${UID}" -ne 0 ]]
+then
+         echo 'Please run with sudo or noot'
+         exit 1
+fi
+# User should provide atleast one argument as username else guide him
+if [[ "${#}" -lt 1 ]]
+then
+        echo "Usage: ${0} USER_NAME [COMMENT]..."
+        echo "create a user with name USER_NAME  and comments field of COMMENT"
+        exit 1
+fi
+# Store 1st argument as user name
+USERNAME="${1}"
+echo #USER_NAME
+:wq!
+ls -ltr
+./user_make.sh TEST
+
+vi user_make.sh
+# Script should be executed with root user else exit with status 1 and error message.
+if  [[ "${UID}" -ne 0 ]]
+then
+         echo 'Please run with sudo or noot'
+         exit 1
+fi
+# User should provide atleast one argument as username else guide him
+if [[ "${#}" -lt 1 ]]
+then
+        echo "Usage: ${0} USER_NAME [COMMENT]..."
+        echo "create a user with name USER_NAME  and comments field of COMMENT"
+        exit 1
+fi
+# Store 1st argument as user name
+USERNAME="${1}"
+echo #USER_NAME
+# In case of more than one argument, store it as account comments
+shift
+COMMENT="${@}"
+echo $COMMENT
+:wq!
+ls -ltr
+./user_make.sh TEST This is Comment
+
+echo $RANDOM
+echo $RANDOM
+echo $RANDOM
+date
+date
+date +%s
+date +%s
+date +%s%N
+vi user_make.sh
+# Script should be executed with root user else exit with status 1 and error message.
+if  [[ "${UID}" -ne 0 ]]
+then
+         echo 'Please run with sudo or noot'
+         exit 1
+fi
+# User should provide atleast one argument as username else guide him
+if [[ "${#}" -lt 1 ]]
+then
+        echo "Usage: ${0} USER_NAME [COMMENT]..."
+        echo "create a user with name USER_NAME  and comments field of COMMENT"
+        exit 1
+fi
+# Store 1st argument as user name
+USERNAME="${1}"
+echo #USER_NAME
+# In case of more than one argument, store it as account comments
+shift
+COMMENT="${@}"
+echo $COMMENT
+# Create a Passord
+PASSWORD=$(date +%s%N)
+:wq!
+ls -ltr
+./user_make.sh TEST
+./user_make.sh TEST This is Comment
+
+vi user_make.sh
+# Script should be executed with root user else exit with status 1 and error message.
+if  [[ "${UID}" -ne 0 ]]
+then
+         echo 'Please run with sudo or noot'
+         exit 1
+fi
+# User should provide atleast one argument as username else guide him
+if [[ "${#}" -lt 1 ]]
+then
+        echo "Usage: ${0} USER_NAME [COMMENT]..."
+        echo "create a user with name USER_NAME  and comments field of COMMENT"
+        exit 1
+fi
+# Store 1st argument as user name
+USERNAME="${1}"
+echo #USER_NAME
+# In case of more than one argument, store it as account comments
+shift
+COMMENT="${@}"
+echo $COMMENT
+# Create a Password
+PASSWORD=$(date +%s%N)
+# Create a User
+useradd -c "${COMMENT}" -m $USER_NAME
+# Check if user is successfully created or not
+if [[ $? -ne 0 ]]
+then
+     echo 'The Account could not be created'
+     exit 1
+fi
+# Set the password for the user
+echo $PASSWORD | passwd --stdin $USER_NAME
+#Check if password is successfully set or not
+if [[ $? -ne 0 ]]
+then
+      echo 'Password could not be set'
+      exit 1
+fi
+# Forced password change on first login.
+passwd -e $USER_NAME
+
+# Display the username, password, and the host where the user was created.
+echo 
+echo "Username: $USER_NAME"
+echo "Password: $PASSWORD"
+echo "Hostname: $(hostname)"
+:wq!
+ls -ltr
+./user_make.sh Alex Test User
+./user_make.sh TEST This is Comment
+su - Alex
+Password xxxxxxxxxx
+
+Topic 42: AWK SCRIPTING
+---------
+* Text Processing tool and domain specific language.
+awk options 'pattern {action}' file_name
+
+echo "Hello" |awk options 'pattern {action}'
+
+Options:
+-F field separator
+-v var=value
+-f file
+
+cat sample.txt
+awk '{print $2}' sample.txt
+* How AWK works
+* Architecture  
+      Fields
+       ------
+      F1  F2  F3  F4
+Row1 This is line one
+Row2 This is line two
+
+* Terms used in awk
+NR - No. of record/row
+NF - No. of fields
+$0 - Print everything
+$1, $2 - Field no.
+
+* Print only a given column
+* Print last row or last column
+* Search a word
+* Print only a given line no. (let's say line 5)
+* Print row or line no. at start of each line
+* Print range of lines (line 3 to 6)
+* Get line no. of empty lines
+* Search multiple words
+* Ignore case while searching
+* How to check if a given char is present in column 
+
+  Working with CSV or different delimeter
+  ---------------------------------------
+* How to work CSV file
+* Print data of employees whose salary>50k
+* What if a file is having multiple delimeter
+
+awk '{print $4}' sample.txt
+awk '{print $4, $2}' sample.txt
+awk '{print $NF}' sample.txt
+awk '{print $0}' sample.txt
+awk '/Paul/{print $4}' sample.txt
+awk '{print NR, $0}' sample.txt
+awk '/Paul/{print NR, $0}' sample.txt
+awk 'NR==6 {print $0}' sample.txt
+awk 'NR==3,NR==6 {print $0}' sample.txt
+awk 'NR==0 {print NR}' sample.txt
+awk '/Shivam|Saurabh|Rishabh/ {print $0}' sample.txt
+awk '/raju/ {print $0}' sample.txt
+awk 'BEGIN{IGNORECASE=1} /raju/ {print $0}' sample.txt
+awk 'BEGIN{IGNORECASE=1} /RAJU/ {print $0}' sample.txt
+awk '$2 - /a/ {print $0}' sample.txt
+
+cat emp.csv #comma in each line
+awk -F, '{print $2}' emp.csv
+cat emp.csv
+awk -F, '$NF>5000 {print $0}' emp.csv
+touch multi del.txt
+This is, example of: multiple-delimeter
+cat multi del.txt
+awk -F[,;] '{print $2}' multi del.txt
+awk -F[,;] '{print $3}' multi del.txt
+awk -F[,;-] '{print $3}' multi del.txt
+awk -F[,;-] '{print $4}' multi del.txt
+
+  Use Cases Where AWK can be useful
+  ---------------------------------
+  * How to only get Status of service
+  * How to get list of files
+  * How to read logs in range of time
+  * Get files modified in Oct 
+
+systemctl status httpd
+systemctl status httpd | awk 'NR==3 {print $0}'
+systemctl status httpd | awk 'NR==3 {print $2}'
+systemctl status firewalld.service | awk 'NR==3 {print $2}'
+
+ls -lt
+ls -lt | awk '{print $NF}'
+ls -lt | awk 'NR>1 {print $NF}'
+ls -l
+
+sudo less /var/log/messages
+sudo less /var/log/messages | awk '$3>="01:05:55" && $3<="01:05:56"'
+
+ls -ltr | awk '$6==Oct"'
+
+    USEFUL FUNCTIONS
+    ----------------
+   * How to replace a word?
+   * Length of line/field
+   * Index/position of a word in given line
+   * Print values in upper or lowest letter
+
+awk '{gsub("Raju","RAJA")}' sample.txt
+awk '{gsub("Raju","RAJA"); print $0}' sample.txt
+
+cat sample.txt
+awk '{print length($1)}' sample.txt
+awk '{print length($2)}' sample.txt
+awk '{print $2, length($2)}' sample.txt
+awk '{print length($0)}' sample.txt
+
+awk '/Paul/'{print $0}' sample.txt
+awk '/Paul/'{print NR, $0}' sample.txt
+awk '/Paul/'{print NR, index($0, "Paul")}' sample.txt
+
+awk '{print tolower($5)}' sample.txt
+awk '{print toupper($5)}' sample.txt
+
+     AWK SCRIPTING CONCEPTS
+     ----------------------
+awk
+   'BEGIN{start_action}
+           pattern/condition {action}
+    END{stop_action}'
+file_name
+
+awk 'BEGIN{print "---------Employees Data------"} {print $0} END{print "-------THE END------"}' sample.txt
+             OTHER PROGRAMMING CONCEPTS WE CAN USE
+             -------------------------------------
+* Variables
+* if-Else
+* Array
+* For Loop
+* While loop
+* Fuctions
+     * How to find total/sum of salary
+     * How to find average salary
+     * How to print no. of lines
+     * How to ignore headers/first row to count no. of users
+* First Task
+
+awk 'BEGIN{sum=0} {} END{}' sample.txt
+awk 'BEGIN{sum=0} {} {print sum} END{}' sample.txt
+awk 'BEGIN{sum=0} {} {print sum}' sample.txt
+awk 'BEGIN{sum=0} {} END{print "Sum Of Salary: " sum}' sample.txt
+awk 'BEGIN{sum=0} {sum=sum+$NF} END{print "Sum Of Salary: " sum}' sample.txt
+awk '{sum=0} {} END{print "Sum Of Salary: " sum}' sample.txt
+
+* Fourth Task
+
+awk '{} END{print "Total employees are: "}' sample.txt
+awk '{count++} END{print "Total employees are: " count}' sample.txt
+awk 'NR>1 {count++} END{print "Total employees are: " count}' sample.txt
+awk 'NR>1 {if($NF>0)count++} END{print "Total employees are: " count}' sample.txt
+
+* Second Task
+
+awk 'NR>1 {if($NF>0)count++; sum+=$NF} END{print "Total employees are: " count}' sample.txt
+awk 'NR>1 {if($NF>0)count++} END{print "Avg Salary" sum/count}' sample.txt
+
+Third task
+
+cat sample.txt
+awk '{} END{print NR}' sample.txt
+
+       USING CONDITIONS
+       ----------------
+     * How to get length oflongest line?
+     * Print High for salary >50k else LOW
+     * Print Total salary paid in Loan Department
+
+awk '{print length($0)}' sample.txt
+awk '{if(length($0)>max)max=length($0)} END{print "Length of Longest line is " max}' sample.txt
+awk '{print length(50)}' sample.txt
+
+awk '{if($NF>50000)$7="High"}' sample.txt
+awk '{if($NF>50000)$7="High"; print $0}' sample.txt
+awk '{if($NF>50000)$7="High";else $7="Low"; print $0}' sample.txt
+
+awk '{if($5=="Loan")sum+=$NF} END{print "Total salary in loan department" sum}' sample.txt
+
+* Using AWK condition/pattern in a file
+  * Add your conditions and pattern in a file let's say file.awk
+  * awk -f file.awk <file.txt>
+
+vi file.awk
+{
+          if($NF>50000)
+                    $7="High"
+          else 
+                    $7="Low"
+           print $0
+}
+:wq!
+cat file.awk
+awk -f fle.awk sample.txt
+
+vi file.awk
+BEGIN{
+          print "Start of the file"
+}
+{
+          if($NF>50000)
+                    $7="High"
+          else 
+                    $7="Low"
+           print $0
+}
+END{
+        print "End of file"
+         }
+:wq!
+cat file.awk
+awk -f fle.awk sample.txt
+
+* Using AWK as a script
+  #!/bin/awk -f
+  
+  BEGIN{start_action}
+          pattern/condition {action}
+  END{stop_action}
+
+vi awk_demo.awk
+#!/bin/awk -f
+#Comment
+BEGIN
+  {
+    print "Hello World"
+    }
+#Pattern and action
+{
+  print $1
+}
+:wq!
+./awk_demo.awk
+./awk_demo.awk emp.csv
+
+vi awk_demo.awk
+#!/bin/awk -f
+function add(x, y)
+{
+ print x+y
+
+}
+#Comment
+BEGIN{
+   print "Hello World"
+   name = "Paul"
+   age = 20
+   #array
+   arr[0] =1 
+   arr[1] =2
+   marks["English"] = 50
+   marks["maths"] = 40
+   #For Loop
+   for (subject in marks)
+     print "Marks in " subject, marks[subject]
+   for(i=1; i<10; i++)
+     print i
+   #while loop
+   count = 10
+   while(count<=15){
+      print count    
+      count++
+       }
+    }
+#Pattern and action
+{}
+#END
+END
+  print arr1[0], arr[1]
+  add(100, 200)
+}
+:wq!
+./awk_demo.awk emp.csv
+
+43 Topic
+--------
+* How to show only a given lineor range  of lines?
+sed -n '1p'file_name
+sed -n '1,5p' file_name
+sed -n '$p' file_name
+
+* How to see all the users from India Country?
+sed -n '/India/p' file_name
+
+* How to see all the users from India and Germany?
+sed -n '/India/, /Germany/p' file_name
+
+* How to use multiple expression in sed command?
+Example: If you wanna only see 2 and 5th line
+sed -n -e '2p' -e '5p' file_name
+
+* How to see next 4 lines from 2nd line?
+sed -n '2,+4p' file_name
+
+* How to see every 2nd line from first line?
+sd -n '1~2p' file_name
+
+* How to read expression from external file?
+sed -f ex_file file_name
+
+* How to replace a word in a file and show?
+sed 's/<string_to_change>/<new_string>/g' file_name
+
+* How to replace a word in fileand show except a given line or only in given line 
+sed '5 s/<string_to_change>/<new_string>/g' file_name
+sed '5! s/<string_to_change>/<new_string>/g' file_name
+
+cat data
+sed -n '3p' data
+sed -n '$p' data
+sed -n '3,5p' data
+sed -n '2,4p' data
+
+cat data
+sed -n '/India/p' data
+
+cat data
+set -n -e '2p' -e '4p' data
+
+cat data
+sed -n -e '/India/p' -e '/Germany/p' data
+
+cat data
+sed -n '2,+p' data
+sed -n '1~2p' data
+
+cat data
+sed -f ex_file data
+sed -n -f ex_file data
+cat ex_file
+
+catdata
+sed 's/Pol/Paul/g' data
+
+cat data
+sed '2 s/India/US/g' data
+
+cat data
+sed '2! s/India/US/g' data
+
+cat data
+sed -i '2! s/India/US/g' data
+
+cat data
+sed '/Pol/ s/India/US/g' data
+
+cat data
+sed '/Pol/ s/25000/88000/g' data
+
+cat data
+sed '1d' data
+
+cat data
+sed '$d' data #$ represent last line
+
+cat data
+sed '$2,4' data
+
+cat data
+sed '$2,4d' data
+
+cat data
+sed '/Belgium/d' data
+
+cat data
+vi data
+# Add Empty data
+sed '/^$/d' data
+sed -i '/^$/d' data
+
+cat data
+sed '/India/ w Indian_Users' data #W stands Write
+ls -ltr
+cat Indian_Users
+
+cat data
+sed '3 a Hello user' data #Adding data in 3rd line
+
+cat data
+sed '/Loki/ a Hello user' data
+
+cat data
+sed '4 c Hello user' data #c for change
+
+cat data
+sed '1 i Hello user' data
+
+cat data
+sed -n 'l' data # Find Hidden Character
+
+cat data
+vi data
+# Add Space as Hidden Character
+sed -n 'l' data
+
+cat data 
+sed -n 'l 20' data #20 Character Hidden Character search
+sed -n 'l 10' data
+
+cat data
+vi externalfile
+Hello user this is from external file
+cat externalfile
+sed '3 r externalfile' data # Reached 3rd line and Printing 4th line
+ 
+cat data
+sed '/India/ q' data
+cat data
+
+date
+sed '2 e date' data
+sed '2 e pwd' data
+
+cat data
+sed '=' data
+
+cat names
+sed -n '/^v/p' names #Sorting p starts names
+
+cat names
+sed -n '/a$/p' names #End With a
+
+cat names
+sed -n '/[AC]/' #AC Starts
+
+cat names
+sed -n '/[A-D]/p' names #Range A to D
+
+WILD CARD
+----------
+ls -ltr *.txt
+ls -ltr ex*
+
+cat posix #Posix classes
+# Create Alphanumeric Upper and Lower case file
+sed -n '/[[:digit:]]/p' posix
+sed -n '/[[:upper:]]/p' posix
+sed -n '/[[:digit:]]/p' posix
+sed -n '/[[:space:]]/p' posix
+sed -n '/[[:punct:]]/p' posix
+sed -n '/[[:alpha:]]/p' posix
+cat posix
+
+Topic 44: Package Management
+-------
+It's all about packages
+  * Installing
+  * Upgrading
+  * Deleting
+  * View Package Info
+  * Package config
+* Manage Software using YUM/DNF and RPM for your Red Hat-Based
+  Linux Systems like CentOS.
+* APT for Debian based, Ubuntu, Kali Linux etc
+
+YUM YELLOW-DOG UPDATER MODIFIED
+-------------------------------
+* YUM is the Primary package MAnagement tool for RedHAT.
+* YUM performs dependency resolution when installing, updating, and removing software packages.
+* YUM can manage packages from installed repositories in the system or from .rpm packages.
+* How to install and remove a package
+  #yum install nginx -y
+  #yum remove nginx
+* How to upgrade or update a package
+  #yum upgrade package
+  #yum update package
+
+yum install nginx
+nginx -v
+yum remove nginx
+yum upgrade nginx
+yum update nginx
+
+* What is Difference Between yum Update & Upgrade?
+  Upgrade: Will delete the old packages
+  Update: Keep the old packages, we can rollback
+
+* YUM COMMANDS
+  ------------
+* You can see all the options using
+  #yum -option
+* To check the available updates for packages
+  #yum check-update
+
+yum check-update
+
+PACKAGE ROLLBACK
+----------------
+* To see the past work done related to packages, which will show you the activity with date and time
+  #yum history
+* We can simply undo or redo any action using
+  #yum history undo/redo <id>
+yum history
+yum history undo
+yum history
+yum history undo 7
+
+RPM REDHAT PACKAGE MANAGER
+--------------------------
+* Using RPM, you can install, unistall, and query individual software packages.
+* Issue: It cannot manage dependency resolution like YUM.
+* RPM Maintains a Database of installed packages, which enables powerful and fast Queries.
+* To install, upgrade or delete an .rpm package
+  using RPM.
+  #rpm -i package-file
+  #rpm -U package-file
+  #rpm -ivh package-file
+  #rpm -evh package-file
+  (v-verbose, h for hash to show progress)
+
+wget httpsxxxx
+ls -ltr
+
+RPM
+---
+* To Query all the installed packages
+  #rpm -qa
+* More info about the package
+  #rpm -qi <package_name>
+* Info about config files for a package
+  #rpm -qc <package_name>
+
+rpm -qa
+rpm -qa | grep ksh
+rpm -qi ksh
+rpm -qc ksh
+rpm -qc nginx
+
+DNF DANDIFIED YUM:  From Redhat/CentOS 8
+-----------------
+* sudo dnf list available
+* sudo dnf list installe
+* sudo dnf update/upgrade
+* sudo dnf install package.name
+* sudo dnf remove package.name
+* sudo dnf info package.name
+* sudo dnf search package
+
+dnf list available
+dnf list available | wc -l
+dnf list installed | wc -l
+dnf list installed | grep ksh
+dnf list installed | grep nginx
+dnf info ksh
+dnf install httpd
+
+APT For Ubuntu
+---
+* apt install package_name
+* apt remove package_name
+* apt autoremove (to remove the dependencies)
+* apt update (to update the repo)
+* apt-cache search apache
+
+Topic 45: User Account Management
+--------
+  Files
+  -----
+  * /etc/passwd
+  * /etc/group
+  * /etc/shadow
+  How to create a user?
+* useradd<user_name>
+* useradd -g <group_name> -s /bin/bash -c "description" -m -d /home/<user_name><user_name>
+How to identify if a user is created?
+* id<user_name>
+
+cd /home
+useradd shan
+ls
+id shan
+ls -ltr
+
+useradd -g QA -s /bin/bash -c "Part Of QA Team" -m -d /home/victor victor
+id victor
+ls
+ls -ltr
+
+How to delete a user?
+---------------------
+* usedel<name_of_user>
+* userdel -r (will remove home directory)
+* userdel -f (force delete even if the user is logged in)
+
+ls
+userdel -r victor
+ls
+id victor
+
+How to modify a user?
+* To add user a new group, but default group will remain same
+  usermod -G <group_name><user_name>
+* To change the default group
+  usermod -g <group_name><user_name>
+
+id shan
+usermod -G QA shan
+id shan
+less /etc/group
+ls -ltr
+
+
+ls -ltr
+usermod -g QA shan
+ls -ltr
+
+Other usermod options:
+----------------------
+-m -d /home/newfolder (to move the content of home folder to this new folder)
+-p (we can use passwd command also)
+-s shell type
+-L -U(Lock/Unlock a user)
+
+mkdir shan/myfolder
+usermod -m -d /home/shan_new shan
+ls
+ls -ld shan_new/
+ls -ld shan_new/myfolder/
+passwd shan
+
+su - shan
+whoami
+
+usermod -L shan
+su - shan
+usermod -U shan
+su - shan
+
+How to create a group
+---------------------
+* groupadd <group_name>
+
+group TEST
+less /etc/group
+groupdel TEST
+less /etc/group
+
+useradd victor
+less /etc/passwd
+
+less /etc/shadow
+
+Files
+-----
+In files, we can check
+* In a group how many users added
+* Userid GroupID HomeDIR and Shell Type, description about user
+* In shadow file, whem was last password changed, max to expire etc
+
+
+46 Topic
+--------
+LINUX : PASSWORD AGING
+------
+* Two ways to set the password aging options
+  * One time using 'chage' command
+  * Making default for every new user by making change in /etc/login.def file
+* chage
+  ------
+chage [-m mindays] [-M maxdays] [-M maxdays] [-d lastday] [-I inactive] [-E expiredate] [-W warndays] user_name
+-d Days since Jan 1, 1970 that password was last changed.
+-m No. of days required a user is allowed to change password
+-M Max no. of days password is valid
+-W No. Of days before password expire, user will be warn
+-I No. of days after password expire, account is disable
+_E Days since Jan1, 1970 that password was last changed.
+
+id paul
+grep paul /etc/shadow
+chage -M 90 -W 10 paul
+grep paul /etc/shadow
+
+
+
+shivam:$6$.n.:19317:0:99999:7:::
+[--] [----] [---] - [---] --- 
+|      |      |   |   |   |||+--------> 9. Unused
+|      |      |   |   |   ||+---------> 8. Expiration Date
+|      |      |   |   |   |+----------> 7. Inactivity Period
+|      |      |   |   |   +-----------> 6. Warning Period
+|      |      |   |   +---------------> 5. Maximum Password age
+|      |      |   +-------------------> 4. Minimum Password age
+|      |      +-----------------------> 3. Last Password age
+|      +------------------------------> 2. Encrypted Password
++-------------------------------------> 1. Username
+
+less /etc/login.defs
+
+File /etc/login.def
+PASS_MAX-DAYS 90
+PASS_MIN-DAYS 10
+PASS_MIN-LEN 8
+PASS_WARN-AGE 10
+
+vi /etc/login.defs
+useradd sham
+grep sham /etc/shadow
+
+Topic 47:
+---------
+Topics
+------
+* How to switch a user?
+* How to exit from current user?
+* What is use of SUDO?
+* How to provide a SUDO access to a user?
+* What is visudo?
+* Working with sudoers file
+
+How to change a user?
+#su - <username> #Substitute user
+#su <username>
+
+whoami
+su - shivam
+Password    #Paul user Password
+exit
+exit #Shell exit
+su - shivam
+pwd
+ls
+su nick
+whoami
+su - #To root user
+
+What is SUDO?
+Super User DO
+It is a way to temporarily grant a user administrative rights.
+
+yum install nginx
+sudo yum install nginx
+
+* Details of sudo is present under
+  /etc/sudooers
+* We can edit the above file using 
+  #visudo
+su -
+less /etc/sudooers
+id
+
+usermod -aG wheel nick
+su - nick
+sudo yum install nginx
+su nick
+sudo updatedb
+su -
+visudo 
+## Allow root to run any commands anywhere
+nick ALL=LOCATE
+:wq!
+su - nick
+sudo updatedb
+sudo yum install nginx
+
+Topic 48:
+--------
+At the end of the video?
+* What is SSH?
+* Why it is called SSH?
+* Some basics of SSH
+* How to use SSH in Linux?
+* Example of SSH
+  * Access Linux server using Putty
+  * Access a Linux server from another server
+
+What is SSH?
+------------
+SSH or Secure Shell is a Network Communication Protocol that enables
+two computers/devices to communicate and share data
+ 
+More about SSH
+--------------
+The Default port for SSH client communicationis 22 
+We can change the default port and use one between 1024 and 32,767
+
+SSH is also a command in Linux
+
+It is used to access an another Linux server or accessing a Linux server from a terminal.
+
+Syntax: ssh user_name@host(IP/Domain_name)
+
+How to use SSh?
+---------------
+* To use SSH, ssh service must be installed on Linux Server
+  You can check using,  
+  rpm -qa | grep ssh, or
+* check the file /etc/ssh/sshd_config
+* If not already installed then install below two
+  install openssh-clients openssh-server
+* And now enable the ssh or check If it is enabled using
+  systemctl status sshd 
+
+* Example of SSH
+  * Access Linux server using Putty
+  * Access a Linux server from another server
+
+ifconfig
+# Open Putty go to server put IP Address port 22 open
+ls
+ssh kali@xxxxx
+
+Topic 49:
+--------
+More About SSH
+--------------
+There are two wys to access the remote server
+ * Using Password 
+ * Without password (by passing the SSH key)
+ * How to access remote server without password?
+  If you frequently access the server then its good idea to configure
+  your ssh keys so that you can login without password
+Follow the steps below
+----------------------
+1.Generate A new SSH KeyPair on Local MAchine.
+2.Copy Public Key to Remote Machine.
+3.Login to Remote Server without Password.
+ * Two New Commands is Whole Process
+   ssh-keygen
+   ssh-copy-id
+Its a 2 Step Process
+--------------------
+Step-1: Generate an SSH key using
+-----
+ssh-keygen
+
+You can check the generated keys using
+ls -l .ssh
+cat ~/.ssh/id_rsa.pub
+# Centos
+ssh kali@xxxx
+ssh-keygen
+ls .ssh
+
+Step-2:
+------
+Copy your public SSH key to remote server, (on remote server it is copied under ~/.ssh/authorizedkeys file)
+ssh-copy-id root@192.168
+
+ssh-copy-id kali@xxxxx
+clear
+
+Topic 50:
+--------
+* What is Firewall?
+* firewalld service in linux
+* Enable/disable firewall
+* How to see existing firewall rules?
+* Adding and Deleting Firewall Rules
+* Block incomin/outgoing traffic
+* Block ICMP
+* What is a Firewall?
+* A firewall is a network security system that monitors and controls incoming and outgoing
+  network traffic based on the rules defined.
+* Basically used to determine and block untrusted network to access out system.
+* Types of Firewall?
+  -----------------
+1.Software Based
+  Running on Operating System
+2.Hardware Based
+  A dedicated appliance with Firewall software between two different networks (Mostlyused by network team) 
+* Tools on Linux For Managing Firewall?
+1. iptables
+2.firewalld - Newerversionfor Centos, Redhat, Fedora etc
+
+* Listing, Adding, Deleting firewalld rules!
+* Check If firewalld service is installed?
+  rpm -qa | grep firewalld
+
+rpm -qa | grep firewalld
+
+* Stop/start firewalld service?
+1. systemctl start/enable firewalld
+2. systemctl stop/disable firewalld
+3. systemctl status firewalld
+4. systemctl restart firewalld
+
+systemctl status firewalld.service
+systemctl stop firewalld.service
+systemctl status firewalld.service
+systemctl restart firewalld.service
+
+* check the rules firewalld
+#firewall-cmd --list-all
+* Listing of all the services firewalld is awre of:
+#firewall-cmd --get-services
+* To reload the config of firewalld
+#firewall-cmd --reload
+
+firewall-cmd --list-all
+firewall-cmd --get-services
+firewall-cmd --reload
+
+* Firewall has multiple zones, to get list
+#firewall-cmd --get-zones
+* To see list of active zones
+#firewall-cmd --get-active-zones
+
+* To get firewall rules for a specific zone
+#firewall-cmd --zone=public --list-all
+
+firewall-cmd --get-zones
+firewall-cmd --get-active-zones
+firewall-cmd --zone=public --list-all
+firewall-cmd --list-all
+
+* To add remove a service
+#firewall-cmd --add-service=<name_of_service>
+#firewall-cmd --remove-service=<name_of_service>
+
+* To reload the config
+#firewall-cmd --reload
+
+
+firewall-cmd --add-service=http
+
+* To add remove a service Permanently
+#firewall-cmd --add-service=<name_of_service> --permanent
+#firewall-cmd --remove-service=<name_of_service> --permanent
+
+firewall-cmd --add-service=http --permanent
+firewall-cmd --list-all
+
+* To add or rmove a port
+#firewall-cmd --add-port=20201/tcp
+#firewall-cmd --remove-port=20201/tcp
+
+firewall-cmd --add-port=80/tcp
+firewall-cmd --list-all
+
+* To block incoming traffic from an IP
+#firewall-cmd --add-rich-rule='rule family="ipv4" source address="xxxxxxxxxxxx" reject'
+
+* To block outgoing traffic to a IP or URL
+#firewall-cmd --direct --add-rule ipv4 filter OUTPUT 0 -d <IP> -j DROP
+
+ping www.google.com
+host -t a www.google.com
+firewal-cmd --direct -add-rule ipv4 filter OUTPUT 0 -d 157.240.242.35 -j DROP
+firewall-cmd --list-all
+ping www.google.com
+
+* To block ICMP incoming traffic
+#firewall-cmd --add-icmp-block-inversion
+
+ping xxxxx
+firewall-cmd --add-icmp-block-inversion
+firewall-cmd --list-all
+ping xxxxx
+
+Topic 51: SUID & SGID
+---------
+* What is SUID?
+* The Special permission for the user.
+
+* A file with SUID set always executes as the user who owns the file, regardless of the user executing
+  the command.
+  show as 's' or 'S'
+* Example of SUID?
+rwsr-xr-x. 1 root root 33424 Feb 18  2022 /usr/bin/passwd
+
+* How to set/unset SUID?
+* chmod u+s <file_name>
+* chmod u-s <file_name>
+
+ls -l /usr/bin/passwd
+passwd
+ps -ef | grep passwd
+find / -perm /u=s
+su - %USER
+ls -l /root
+ls -l /usr/bin/ls
+su -
+chmod u+s /usr/bin/ls
+su - paul
+ls -l /root
+ls -l /usr/bin/ls
+
+* What is SGID?
+* If set on a file, it allows the file to be executed as the group that owns the file.
+* If set on a directory, any files created in the directory will have their group ownership set 
+  to that of the directory owner.
+* It is also especially useful for directories that are often used in collaborative efforts between numbers of a group.
+* Any Member of the group can access any new file.
+
+How to set/unset GUID?
+----------------------
+ * chmod g+s <file_name>
+ * chmod g-s <file_name>
+
+mkdir qa_configs
+ls -ld qa_configs
+chmod 777 qa_configs/
+ls -ld qa_configs
+id
+cd /tmp/qa_configs/
+touch shivam_file
+ls -ltr
+ls -ld qa_configs/
+cd qa_configs
+ls -ltr
+vi shivam_file
+cd ..
+chmod g+s shivam_file/
+ls -ld qa_configs/
+cd /tmp/qa_configs/
+touch shivam_file2
+exit
+cd qa_configs/
+ls -ltr
+su -
+cd /tmp/qa_configs/
+touch root_file
+exit
+ls -ltr
+vi shivam_file2 #Editting is possible
+
+Topic 52:
+--------
+* What is Restricted deletion flag sticky bit?
+  Only file owner, directory owner can delete or rename a file or directory.
+  show as 't' or 'T'
+
+cd /tmp/
+mkdir qa_configs
+ls -ld qa_configs/
+chmod g+w qa_configs/
+ls -ld qa_configs/
+cd qa_configs/
+touch nick_file
+ls
+ls -ltr
+su - alex
+id
+cd /tmp/qa_configs/
+ls -ltr
+rm nick_file
+ls -ltr
+cd ..
+ls -ld qa_configs/
+cd ..
+ls -ld qa_configs/
+chmod o+t qa_configs/
+ls -ld qa_configs/
+cd qa_configs/
+touch nick_file
+ls -ltr
+su -
+su - alex
+cd /tmp/qa_configs/
+ls -ltr
+rm nick_file
+exit
+ls -ltr
+rm nick_file
+ls
+cd ..
+ls -ld qa_configs/
+chmod o-t qa_configs/
+ls -ld qa_configs/
+chmod o-x qa_configs/
+ls -ld qa_configs/
+chmod o+t qa_configs/
+ls -ld qa_configs/
+
+Topic 53:
+--------
+* How to change default file permisssions?
+  
+  unmask
+* How to check current default permisions?
+  unmask
+  Output: 0022 or 0002
+
+ls
+touch file1
+ls -ltr
+unmask
+
+* Permission Will be
+  Permission = 0777 - 0022 = 0755
+0 No Permission ---,1 Execute,--x,2 Write -w-, 3 Execute + Write -wx
+4 Read r--,5 Read + Execute r-x,6 Read + Write rw-,7 Read + Write + Execute rwx
+ 
+Syntax of unmask: unmask u+rw,g+w,o+wx
+----------------
+umask
+umask u+rw,g+rw,o-r
+umask
+touch file2
+ls -ltr
+touch file3
+ls -ltr
+exit
+su - paul
+umask
+touch file4
+ls -ltr
+
+* To Change Default Permission Permanently..
+* Add the permission in .bashrc file
+less /etc/bashrc
+cd 
+ls -la
+vi .bashrc
+# umask o-r
+:wq!
+source .bashrc
+unmask
+touch file5
+ls -ltr
+cd
+touch file5
+touch file6
+ls -ltr
+exit
+su -paul
+umask
+ls -ltr
+mkdir folder
+ls -lt
+umask o-x
+mkdir folder2
+ls -lt
+umask
+
+Topic 54: File Ownership Commands
+---------
+chown, chgrp
+
+chown: To change user ownership
+chgrp: To change group ownership
+
+First Window :
+-------------
+cd /tmp/
+touch testfile
+ls -l testfile
+chown -c nick testfile #-c for more information
+sudo chown -c nick testfile
+ls -l testfile
+sudo chgrp -c nick testfile
+
+Second Window:
+--------------
+cd /tmp/
+touch testfile
+vi testfile
+
+vi testfile
+cat testfile
+ls -l testfile
+
+Topic 55:
+--------- 
+* Topics :
+* Postfix Setup on Linux Centos
+* Edit Configuration for Google SMTP
+* How to send email
+* How to attach a file in email
+* Installation
+  yum install postfix
+  yum install mailx
+
+rpm -qa | grep postfix
+yum install postfix
+yum install mailx
+
+Postfix Configuration
+---------------------
+/etc/postfix/main.cf
+
+cd /etc/postfix/
+ls -ltr
+cp main.cf main.cf.bkp
+ls -ltr
+vi main.cf
+
+* Add the follawing lines
+--------------------------
+relayhost = [smtp.gmail.com]:587
+myhostname = <your_hostname>
+
+vi main.cf
+# Edit relayhost = [smtp.gmail.com]:587
+# myhostname = 
+:wq!
+hostname -f
+vi main.cf
+:/myhostname #Search it
+# Edit myhostname = cs8
+:wq!
+
+Add the following lines
+-----------------------
+# Location of sasl_passwd we saved
+smtp_sasl_password_maps = hash:/etc/postfix/sasl/sasl_passwd
+
+# Enables SASL Authentication for Postfix
+smtp_sasl_auth_enable = yes
+smtp_tls_security_level = encrypt
+
+# Disallow methods that allow anonymous Authentication
+smtp_sasl_security_options = noanonymous
+
+vi main.cf
+####################
+# Location of sasl_passwd we saved
+smtp_sasl_password_maps = hash:/etc/postfix/sasl/sasl_passwd
+
+# Enables SASL Authentication for Postfix
+smtp_sasl_auth_enable = yes
+smtp_tls_security_level = encrypt
+
+# Disallow methods that allow anonymous Authentication
+smtp_sasl_security_options = noanonymous
+:wq!
+
+* Create a file undr /etc/postfix/sasl/
+---------------------------------------
+Filename: sasl_paswd
+
+* Add the below line
+--------------------
+[smtp.gmail.com]:587 email@gmail.com:password
+
+less main.cf
+pwd
+mkdir sasl
+cd sasl/
+touch sasl_passwd
+ls
+vi sasl_passwd
+[smtp.gmail.com]:587 email@gmail.com:ferreertette # Go to gmail security search it apps password and type smtp generate and save
+:wq!
+
+Convert the sasl_passwd file into db file
+-------------------------------------------
+postmap /etc/postfix/sasl/sasl_passwd
+
+pwd
+ls -ltr
+postmap sasl_passwd
+ls -ltr
+chmod 600 *
+ls -ltr
+
+For the security, change the file ownership
+-------------------------------------------
+
+chown root:root /etc/postfix/sasl/sasl_passwd
+chmod 600 /etc/postfix/sasl/sasl_passwd
+
+Start the Postfix service
+-------------------------
+systemctl start/enable postfix
+systemctl stop/enable postfix
+systemctl restart postfix
+
+systemctl start postfix.service
+systemctl status postfix.service
+
+How to send email
+-----------------
+echo "Test Mail" | mail -s "Postfix TEST" paul@gmail.com
+
+echo "Test Mail" | mail -s "Postfix TEST" paul@gmail.com
+cd ..
+vi main.cf
+# Comment it 
+#smtp_tls_security_level = may
+systemctl restart postfix
+vi testfile
+Hi This is Shivam
+:wq!
+cat testfile
+echo "Test Mail" | mail -s "Postfix TEST" -a testfile paul@gmail.com
+less /var/log/maillog
+
+Topic 56: What are log files?
+---------
+* A lof file stores events. Processes, Messages, and other data from applications, operating systems, or devices.
+* They provide information based on the actions performed by users, playing an important role in Monitoring
+
+Log Directory in Linux
+----------------------
+/var/log
+
+cd /var/log/
+pwd
+ls
+ 
+* Log File
+----------
+* boot
+* chron
+* secure
+* maillog
+* httpd
+* Messages
+
+ls
+less boot.log-7484783
+cat cron
+cat cron | more
+less cron
+crontab -l
+tail -f cron
+less maillog tail -f secure
+tail -f secure # Latest Log
+less messages 
+cd httpd/
+ls
+less error_log
+#search /error
+grep -i "error" error_log
+egrep -i "error" error_log # Warnings also shows
+cat error_log | grep -i
+cat error_log | grep -i | wc -l
+cat error_log | grep -i "error" > logs_analysis
+ls
+cat logs_analysis
+
+
+
+
+Topic 57: SYSTEM MONITORING (dmesg)
+---------
+dmesg command
+-------------
+* Linux utility that displays  kernel-related messages retrieved from the kernel ring buffer.
+* The Ring bufferstores Information about Hardware, device driver initialization, and Messages from kernel modules
+  That take place during system startup.
+  
+  dmesg command
+  -------------
+dmesg
+dmesg -HTx (Human readable, timestamp, decode)
+dmesg | more
+dmesg | less
+dmesg | head -10
+dmesg | tail -10
+
+dmesg
+dmesg | more
+dmesg -HTx
+dmesg -HTx | more
+dmesg | less
+dmesg | head -10
+dmesg | tail -10
+
+* dmesg command
+  -------------
+dmesg | grep <search_string>
+
+* You can search related to
+ * Memory
+ * usb
+ * sda
+ * ram
+ * tty
+ * error
+
+dmesg -HTx | grep usb
+dmesg -HTx | grep memory
+dmesg -HTx | grep ram
+dmesg -HTx | grep sda
+dmesg -HTx | grep error
+
+* For live monitoring
+dmesg -w
+
+* To clear the ring buffer
+dmesg -c
+
+* To filter the messages based on different level
+dmesg -l emerg/alert/crit/err/war/notice/info/d
+
+dmesg -w
+dmesg -c
+dmesg -l
+
+Topic 58: Rotate Compression Deletion
+---------
+logrotate
+cd /var/log/
+ls
+
+* Config Files
+ * /etc/logrotate.conf
+ * /etc/logrotate.d/
+* Log Files Location
+ * /var/log/
+
+less /etc/logrotate.conf
+cd /etc/logrotate.d/
+ls -ltr
+pwd
+less httpd
+man logrotate
+
+mkdir myapp
+cd myapp/
+touch my_app.log
+pwd
+cd /etc/logrotate.d/
+ls
+touch myapp
+vi myapp
+# /var/log/myapp/*.log{
+            daily
+            size 10M  
+
+    }
+:wq!
+cd /var/log/myapp/
+ls
+ls -lh
+truncate -s 15M my_app.log
+ls -lh
+logrotate -d /etc/logrotate.conf
+logrotate -d /etc/logrotate.conf
+
+ls -ltr
+mkdir archive
+rm my_app.log-20240124
+ls
+vi /etc/logrotate.d/myapp
+# /var/log/myapp/*.log{
+            daily
+            size 10M  
+            olddir /var/log/myapp/archive
+            compress
+    }
+
+:wq!
+ls -ltr
+truncate -s 15M my_app.log
+ls -ltr
+logrotate /etc/logrotate.conf
+ls -ltr
+ls -lh
+systemctl status logrotate.timer
+cd /etc/cron.daily/
+ls
+
+Topic 59:
+---------
+* What is RSYNC
+* A utility for efficiency transferring and synchronizing files across different systems or locations.
+* It's known for its speed, flexibility, and efficiency.
+
+RSYNC Feature
+-------------
+Optimize file transfers by sending only the changes made, andensure that file
+Permissions, Ownership, and timestamps are Preserved.
+
+RSYNC SYNTAX
+------------
+rsync [options] source destination
+
+* Options
+* -a or --archive for archiving files,
+* -v or --verbose for verbose output,
+* -z or --compress for compression,
+* and --progress to show progress during transfer.
+* -b taking backup before delete
+* --backup-dir=/tmp/
+
+1st Instance Centos
+-------------------
+rsync file1.csv
+rsync file1.csv root@xxxx:/tmp/rsync/
+rsync -v file1.csv root@xxxx:/tmp/rsync/
+rsync -vz --progress file1.csv root@xxxx:/tmp/rsync/
+rsync -vza --progress file1.csv root@xxxx:/tmp/rsync/
+vi file1.csv
+# This is new line
+rsync -vza --progress file1.csv root@xxxx:/tmp/rsync/
+rsync -vzab --progress file1.csv root@xxxx:/tmp/rsync/
+rsync -vzab --progress --backup-dir=/tmp/rsync/archive file1.csv root@xxxx:/tmp/rsync/
+rsync -vzab --progress --backup-dir=/tmp/rsync/archive/$(date +%Y%m%d-%H%M%S) file1.csv root@xxxx:/tmp/rsync/
+vi file1.csv
+# Edit
+rsync -vzab --progress --backup-dir=/tmp/rsync/archive/$(date +%Y%m%d-%H%M%S) file1.csv root@xxxx:/tmp/rsync/
+
+2nd Instance REDHAT
+------------------------
+cd /tmp/rsync
+pwd
+ls
+ls -ltr
+rm -rf*
+ls
+rm -rf*
+ls 
+ls -ltr
+ls
+ls -ltr
+less file1.csv
+
+ls
+ls -ltr
+less file1.csv~ # ~ Represent Backup
+# Only Previous Version backup shows only once
+mkdir archive
+cd archive/
+ls
+pwd
+ls
+
+#History of backup Maintain
+cd archive/
+ls -ltr
+
+Topic 60:
+--------
+* What is HTTPD?
+HTTP Daemon is a software program that runs in the background of
+a web server and waits for the incoming server requests.
+
+The Daemon answers the request automatically and serves the
+hypertext and multimedia documents over the Internet using HTTP.
+
+yum install httpd
+httpd --version
+
+* Confog Location:
+  ----------------
+/etc/httpd/conf/httpd.conf
+/var/www/html/index.html (you need to add this file)
+
+* Logs:
+  -----
+log var/log/httpd
+
+* How to start service
+  --------------------
+systemctl start httpd
+cd /etc/httpd/conf
+ls
+less httpd.conf
+: # Search it
+cd /var/www/
+ls
+cd html/
+clear
+pwd
+ls
+vi index.html
+# Edit Website
+:wq!
+ls
+systemctl start httpd
+systemctl status httpd
+ip addr
+systemctl status firewalld.service
+systemctl stop firewalld.service
+
+Topic 61:
+---------
+* What is NGINX?
+* It is a web server that accept request via HTTP/s and respond to
+  display website content through storing,processing and delivering
+  web pages to users.
+* This can also be used as a reserve proxy, load balancer, mail proxy
+  and HTTP cache.
+* Companies like Airbnb, Netflix, WordPress.com, and many others
+  deploy NGINX for scalability and performance reason
+* Installation
+  ------------
+1. Setup yum repo for RHEL/CENTOS
+   sudo vi /etc/yum.repos.d/nginx.repo
+2. Add the following to nginx.repo
+   [nginx]
+   name=name repo
+   baseurl=https://nginx.org/packages/centos/8/$basearch/
+   gpgcheck=0
+   enable=1
+3. Update the yum repo
+   sudo yum update
+4. Install NGINX Open source package:
+   sudo yum install nginx
+5. Start and check the status of nginx
+   systemctl status/start/stop nginx
+6. Another way of Verifying
+   curl -I 127.0.0.1
+* Configs
+  -------
+/etc/nginx/nginx.conf
+/usr/share/nginx/html
+
+sudo vi /etc/yum.repos.d/nginx.repo
+[nginx]
+   name=name repo
+   baseurl=https://nginx.org/packages/centos/8/$basearch/
+   gpgcheck=0
+   enable=1
+:wq!
+sudo yum update
+clear
+sudo yum install nginx
+systemctl status nginx
+curl -I 127.0.01
+systemctl start nginx
+clear
+cd /etc/nginx/
+ls -ltr
+less nginx.conf
+cd /usr/share/nginx/html/
+ls -ltr
+less index.html
+ifconfig
+systemctl status firewalld.service
+systemctl stop firewalld.service
+cd /usr/share/nginx/html/
+ls -ltr
+less index.html
+
+* Logs
+/var/log/nginx/
+* error.log
+* access.log
+
+cd /var/log/nginx/
+ls -ltr
+less access.log
+less error.log
+
+Topic 62:
+---------
+Reverse Proxy
+-------------
+* A Proxy sevice which takes a client request, passes it on one or more servers.
+* Proxying is typically used to distribute the load among severl servers,
+  seamlessly show content from different websites, or pass requests for processing to application servers over protocols 
+  other than HTTP. 
+
+systemctl status httpd.service
+systemctl status firewalld.service
+ifconfig
+xxxxx:8080
+clear
+cd /etc//httpd/
+ls
+cd conf
+less httpd.conf
+#Edit 8080
+clear
+* Changes in the conf
+Config Location: /etc/nginx/nginx.conf
+
+location /some/path/{
+  proxy_pass http://www.example.com/link/;
+}
+
+location / {
+          proxy_pass http://127.0.0.1:8080/;   
+    }
+
+cd /etc/nginx/
+vi nginx.conf
+# server{
+    
+   location / {
+          proxy_pass http://127.0.0.1:8080/;   
+    }
+
+:wq!
+systemctl stop nginx.service
+systemctl start nginx.service
+
+* Check the logs
+-----------------
+
+/var/log/nginx/
+sudo cat /var/log/audit/audit.log | grep nginx | grep denied
+
+cd /var/log/nginx/
+clear
+
+* How to solve Access denied issue?
+[crit] 59982#0:xxxxxxxxxxxxx(13:Permission denied)
+ 
+While connecting to upstream, client 192xxxxx, server:_request: "GET
+
+* Solution
+----------
+List Of all the httpd SELinux boolean
+-------------------------------------
+#getsebool -a | grep httpd
+Enable the Network connect boolean
+----------------------------------
+#setsebool httpd_can_network_connect on -P
+
+
+
+getsebool -a | grep httpd
+setsebool httpd can network connect on -P
+clear
+getsebool -a | grep httpd
+# Refresh Browser
+
+Topic 63: FTP
+---------
+* The File Transfer Protocol is a communication protocol used for the transfer of computer files between
+  a client and server on a computer network.
+* Uses TCP/IP
+
+* FTP also used to upload/download files from website and servers.
+Remote Server FTP setup:
+------------------------
+* Need root access
+* Install vsftpd service (if not already)
+* yum install vsftpd
+* config- /etc/vsftpd.conf
+1st Machine :Kali Linux
+------------
+yum install ftp
+ftp xxxxxxxx
+touch dfdx.txt
+echo "Hi"
+put ftp_testfile.txt
+hostname
+
+2nd Machine : CentOS
+-----------
+rpm -qa | grep vsftpd
+yum install vsftpd -y
+su -
+yum install vsftpd -y
+cd /etc/vsftpd/
+cp vsftpd.conf vsftpd.conf.org
+ls -lt
+vi vsftpd.conf
+anonymous_enable=NO
+ascii_upload_enable=YES
+ascii_download_enable=YES
+use_localtime=YES
+systemctl start vsftpd.service
+systemctl status vsdtpd.service
+systemctl stop firewalld.service
+
+ifconfig
+
+
+
+Remote Server FTP Setup:
+--------------------------
+Config Changes
+/etc/vsftpd/vsftpd.conf
+
+* anonymous_enable=NO
+* Uncomment
+* ascii_upload_enable=YES
+* ascii_download_enable=YES
+* May add
+* use_localtime=YES
+
+Remote Server FTP Setup:
+------------------------
+* Start and enable vsftpd service
+* systemctl start vsftpd
+* systemctl enable vsftpd
+* Stop firewall or allow FTP to firewall
+* We Will temporarily stop firewall
+* ststemctl stop firewall
+
+Client Server FTP Setup:
+------------------------
+* Need root access
+* Install ftp service (If not already)
+* yum install ftp
+
+How to transfer file?
+---------------------
+* ftp 192.168.0.0 (ip of remote server)
+* Enter username/password
+* put <file_name>
+
+Topic 64: NFS
+--------
+* A Network protocol for distributed file system.
+* Using this, a user on the client computer can access the files on server side like as they are accessing locally.
+
+NFS Configuration Setup
+-----------------------
+* We need to setup in two parts
+* Client Side Configuration
+* Server Side Configuration
+
+Server Side Configuration
+--------------------------
+* To Install NFS Packages
+  yum install nfs-utils libnfsidmap
+* Enable and start and NFS Services
+  systemctl enable rpcbind, nfs-server
+  systemctl start rpcbind, nfs-server, rpc-statd, nfs-idmap
+* Create directory for NFS and give all the Permissions
+  mkdir /server/apps
+* Modify the /etc/exports file and add new shares filesystem
+  /apps <IP_allow>(rw, sync, no_root_squash) 
+* exportfs -rv
+
+
+
+Server Instance : CentOS
+--------------------------
+yum install nfs-utils libnfsidmap
+systemctl start rpcbind.service nfs-server.service rpc-statd.service nfs-idmap.service 
+systemctl status rpcbind.service nfs-server.service rpc-statd.service nfs-idmap.service 
+cd /
+mkdir server
+mkdir apps
+cd apps/
+pwd
+cd
+chmod 777 /server/
+chmod 777 /server/apps
+ls -ld /server/
+ls -ld /server/apps
+vi /etc/exports
+/server/apps *(rw,sync,no_root_squash) #* or IP
+:wq!
+exportfs -rv
+
+systemctl stop firewalld.service
+systemctl status firewalld.service
+
+ifconfig
+
+cd /server/apps
+touch myfile
+
+Client Side Configuration
+-------------------------
+* To Install NFS Packages
+  yum install nfs-utils rpcbind
+* Enable and Start the rpcbind service
+  systemctl enable rpcbind
+* To stop the firewall
+  systemctl stop firewall / iptable
+* Show mount from NFS Server
+  showmount -e <IP of server side>
+* Create a mount point (a directory)
+  mkdir /mnt/apps
+* Mount the NFS file system
+  mount <IP_Server>:/server/apps /mnt/apps
+
+Second Instance: CentOS
+-----------------------
+yum install nfs-utils rpcbind
+systemctl start rpcbind
+systemctl status rpcbind
+systemctl stop firewalld.service
+systemctl status firewalld.service
+
+showmount -e xxxxxxxx
+
+cd /
+mkdir mnt
+mkdir apps
+ls
+cd apps/
+pwd
+showmount -e xxxxxxxxxxxxxxx
+mount xxxxxxx:/server/apps /mnt/apps/
+df -h #To check Mount
+cd /mnt/apps/
+ls
+touch testfile
+
+Topic 65: SAMBA
+---------
+
+* What is SAMBA?
+* Samba sserver setup and configuration
+* Accessing shared dir from Windows
+* Client side samba setup and accessing shared dir
+* Securing the Samba Server Side
+
+SAMBA
+-----
+* A linux utility or tool to share Linux files and print services to other OS.
+* Using Server Message Block (SMB) and Common Internet File System (CIFS) protocols
+
+Server Side Configuration
+-------------------------
+* To install Samba Packages
+  yum install samba samba-client samba-common
+* Enable Samba through Firewall
+  firewall-cmd --permanent --zone=public --add-service=samba firewall-cmd --reload
+* Create a directory for Samba and give all the permissions
+  mkdir /samba/apps
+* Change SELinux security context for samba shared directory in
+  case SELinux  is enabled
+  chcon -t samba_share_t /samba/apps
+* Modify /etc/smaba/smb.conf file to add our shared directory
+  [global]
+        workgroup=SAMBA           
+        netbios name=centos      
+        security = user          
+        map to guest = bad user  
+        dns proxy = no           
+        hosts allow = 192.178xxxx/24
+
+[Apps]
+      comment = Shared Dir
+      path = /samba/apps
+      browsable = yes
+      writable = yes
+      guest ok = yes
+      guest only = yes
+      read only = no 
+:wq!
+* Verify the setting using
+  testparm
+
+* Enable and start the services
+  systemctl enable smb nmb
+  systemctl start smb nmb
+
+
+
+Server Instance: CentOS
+-----------------------
+yum install samba samba-client samba-common -y
+systemctl status firewall.service
+
+cd /
+mkdir -p /samba/apps
+cd /samba/apps/
+touch samba_testfile
+ls
+cd 
+cd /samba/apps/
+ls -ltr
+cd /
+chmod a+rwx samba/
+chmod a+rwx samba/apps/
+chmod a+rwx samba/apps/*
+chcon -t samba_share_t /samba/apps
+
+vi /etc/samba/smb.conf  
+[global]
+        workgroup=SAMBA           
+        netbios name=centos      
+        security = user          
+        map to guest = bad user  
+        dns proxy = no           
+        hosts allow = 192.178xxxx/24
+
+[Apps]
+      comment = Shared Dir
+      path = /samba/apps
+      browsable = yes
+      writable = yes
+      guest ok = yes
+      guest only = yes
+      read only = no 
+:wq!
+testparm
+systemctl enable smb nmb
+systemctl start smb nmb
+
+Accessing the directory from Windows
+------------------------------------
+* start -> search
+* \\192.168.1.1 (ip of your Linux server)
+* create file in windows
+
+cd /samba/apps/
+ls
+touch myfle
+ls
+
+Client Side Configuration
+-------------------------
+* To Install SAMBA Packages
+  yum install cifs-utils samba-client
+* Create a mount point (A Directory)
+  mkdir /mnt/samba/apps
+* Mount the Samba Directory
+  mount -t cifs <IP_Server>/Apps /mnt/samba/apps
+
+Client Instance
+----------------
+
+yum install cifs-utils samba-client
+cd /
+cd /mnt/
+mkdir -p samba/apps
+cd samba/apps/
+pwd
+mount -t cifs //xxxxxxxxxxxxxxx/Apps /mnt/samba/apps/
+df -h
+cd /mnt/samba/apps/
+pwd
+ls -ltr
+touch client_testfile
+ls -ltr
+pwd
+ls -ltr
+vi server_text.txt
+Hi.....Linux Server
+:wq!
+
+* How to Secure SAMBA Server?
+* groupadd smbgrp
+* useradd -M -d /samba_secure -s /usr/sbin/nologin -G smbgrp testuser
+* mkdir /samba_secure
+* chown testuser:smbgrp /samba_secure
+* chmod 2770 /samba_secure
+* chcon -t samba_share_t /samba_secure/
+* smbpasswd -a testuser
+* smbpasswd -e testuser
+
+Add the Following lines in /etc/smb.conf
+----------------------------------------
+[Secure]
+path = /samba_secure/
+valid users = @smbgrp
+guest ok = no
+writable = yes
+browsable = yes
+
+Reststart the Services
+----------------------
+systemctl restart smb
+systemctl restart nmb
+
+Server Instance
+---------------
+groupadd smbgrp
+useradd -M -d /samba_secure -s /usr/sbin/nologin -G smbgrp testuser
+id testuser
+ls -ltr
+mkdir /samba_secure
+ls -ld samba_secure/
+chown testuser:smbgrp samba_secure/
+ls -ld samba_secure/
+chmod 2770 samba_secure/
+ls -ld samba_secure
+chcon -t samba_share_t /samba_secure/
+smbpasswd -a testuser
+smbpasswd -e testuser
+
+vi /etc/samba/smb.conf
+[global]
+        workgroup=SAMBA           
+        netbios name=centos      
+        security = user          
+        map to guest = bad user  
+        dns proxy = no           
+        hosts allow = 192.178xxxx/24
+
+[Apps]
+      comment = Shared Dir
+      path = /samba/apps
+      browsable = yes
+      writable = yes
+      guest ok = yes
+      guest only = yes
+      read only = no 
+
+[Secure]
+path = /samba_secure/
+valid users = @smbgrp
+guest ok = no
+writable = yes
+browsable = yes
+:wq!
+systemctl restart smb.service nmb.service
+
+
+Type Windows+r
+\\xxxxxx\Secure
+
+Server Instance
+---------------
+cd samba_secure/
+ls 
+touch my-file.txt
+touch my-file2.txt
+
+Topic 66:
+---------
+* What is LVM and It's example
+* Advantage of LVM
+* Possibilities of LVM
+* Real-time LVM Example
+* Adding New Space/disk using LVM
+* Extending the space using LVM
+
+LVM
+---
+* LVM is used to manage volume and disk on the Linux server.
+* Logical Volume Manager allows disks to be combined together.
+
+* Like partition of disk in windows C, D drive
+  Similarly we can do the same in the Linux
+* Single disk can be divided and group into different Partitions.
+* Multiple disks combined and goup them into One then change it into different Partitions.
+
+Avdantages of LVM
+-------------------
+* In case of disk is running out of space, you
+  can add new disk without breaking partitions of your file system.
+
+Possibilities of LVM
+--------------------
+* New space can be created on a server for new project
+* In case of low disk space,increase the space.
+* In case of extra space allocated to a partition, capacity
+  can be reallocated (reduce capacity in one volume group
+  and add it to another).
+
+Requirement
+-----------
+* We Need to deploy two new application app1 and app2 on ourserver and need a separate partitions and space for each
+  Applicatins
+
+Steps of LVM for adding new space
+---------------------------------
+1.Install a new Hard Disk drive
+2.Make a partition to use it
+3.Designate physical volume (PV)
+4.Manage Volume Group (VG)
+5.Manage Logical Volume (LV)
+6.Apply a filesystem
+7.Set a mount point
+
+#Attach One Disk SATA
+su -
+fdisk -l
+  
+Partition Using 'fdisk'
+-----------------------
+
+Follow the below steps to create new partition.
+1. Choose n to create new
+2. Choose p to create primary partition.
+3. Chhose which number of partition we need to create.
+4. Press Enter twice to use  the full space of the Disk.
+5. We need to change the type of newly created partition type t.
+6. Which number of partition need to change, choose the number which we created its 1.
+7. Here we need to change the type, We need to create LVM so we going to use the type
+   codes.
+8. Print the Partition what we created to just confirm.
+9. Here we can see the ID as 8e LINUX LVM.
+10.Write the changes and exit fdisk.
+
+
+fdisk /dev/sdb
+m
+n
+p
+t
+L
+8e
+w
+fdisk -l
+
+Designate Physical Volumes (PV) so that it will be available to LVM as storage capacity.
+----------------------------------------------------------------------------------------
+Command to create PV:
+----------------------
+# pvcreate /dev/sdb1
+
+Display PV Capacity and additional Information:
+-----------------------------------------------
+# pvdisplay
+
+pvcreate /dev/sdb1
+pvdisplay
+
+Manage Volume Groups (VGs)
+--------------------------
+VG must have at least one member (vgOO is our group name and others are our PVs)
+--------------------------------------------------------------------------------
+#vgcreate vgapps/dev/sdb1 /dev/sdb2
+
+To Display Information for a VG named vgOO
+---------------------------------------------
+#vgdisplay vgapps
+
+vgcreate vgapps /dev/sdb1
+vgdisplay
+
+Manage Logical Volumes (LVs)
+----------------------------
+To create a Logical Volume
+--------------------------
+# lvcreate -L size(1G or 1T) -n lvname vgname
+
+To display information for a LV
+# lvdisplay /dev/vgapps/<lvname>
+
+lvcreate -L 1000M -n app1-lv vgapps
+lvcreate -L 1000M -n app2-lv vgapps
+lvdisplay
+lvdisplay | more
+
+Apply a filesystem and set a mount point.
+-----------------------------------------
+* Run the mkfs.ex4 command on the LV.
+* Create a mount point by using mkdir
+* Manually mount the Volume command, or edit the /etc/fstab file to mount the volume automatically when the system boots.
+* Use the df -h command to verify the storage capacity available
+
+mkfs.ext4 /dev/vgapps/app1-lv
+mkfs.ext4 /dev/vgapps/app2-lv
+mkdir /app1
+mkdir /app2
+mount /dev/vgapss/app1-lv /app1/
+mount /dev/vgapss/app2-lv /app2/
+df -Th
+cat /etc/mtab #Copy /dev and both two lines
+vi /etc/fstab  #Paste /dev and both two lines
+# edit /app1 ext4 defaults 0 0
+# edit /app2 ext4 defaults 0 0
+:wq!
+mount -av
+df -h
+
+Extending a Disk using LVM
+---------------------------
+* For the first time we have created a VG, now we will extend it
+  # vgextend vgapps /dev/sdb2
+* Add space to LV
+  # lvextend -L+1G /dev/vgapps/app1-lv
+* Make this new space available to FileSystem
+* Here is the basic command for ext4:
+  # resize2fs /dev/vgapps/app1-lv 3T
+* YOU CAN USE the below command for XFS
+  #xfs_growfs /dev/vgapps/app1-lv (now check using df-h)
+
+Goto VMware->setting->storage->add hard drive->create->add 1 TB->rename in filesystem app2->finish
+
+fdisk -l
+fdisk /dev/sdc
+n
+p
+t
+8e
+w
+pvcreate /dev/sdc1
+
+vgextend vgapps /dev/sdc1
+lvextend -L+1000M /dev/vgapps/app2-lv
+resize2fs /dev/vgapps/app2-lv 2000M
+df -h
+resize2fs /dev/vgapps/app2-lv 2000M
+df -h
+
+Topic 67:
+---------
+* What is SELinux?
+* History
+* DAC vs MAC
+* How SELinux works?
+* Labelingand Enforcement
+* SELinnux Boolean
+* Examples
+
+What is SELinux?
+----------------
+* Security-Enhanced Linux
+* A Linux Kernel Security Module
+* Provides additional layer of access control and Mandatory Access Control (MAC) to 
+  enhance the security.
+* A Project of US NSA (National Security Agency) with SELinux Community.
+* Public in 2003
+
+SELinux Options?
+----------------
+
+* Enforcing (by default enabled in Redhat)
+* Permissive (disabled but logs the activity)
+* Disable
+
+* How to check SELinux Status?
+  #sestatus or getenforce
+* Change SELinux settings?
+  #setebforce 0 = Permissive/Disable
+  #setenforce 1 = Enable
+* Change SELinux settings Permanent?
+  /etc/selinux/config
+  SELINUX=enforcing/disabled/permissive
+* Create a file before rebooting
+  #fixfiles -F onboot
+  /.autorelabel
+* To Prevent Incoreectly labeled and unlabeled files from causing problems, SELinux
+  Automatically rebels file systems when changing from the disabled state to Permissive or enforcing mode.
+* Before Rebooting the system for relabeling, make sure the system will boot in permissive mode, for
+  example by using the enforcing=0 kernel option.
+* It's a good practice to take snapshot of your system before
+  making changes to SELinux
+
+sestatus
+getenforce
+cd /etc/selinux
+ls
+less config
+fixfiles -F onboot
+cd /
+ls -la
+
+Two main Concepts of SELinux
+-----------------------------
+* Labeling
+* Type Enforcement
+* To Check the label of a file or a directory
+  ls -lZ
+* To Check the label of a process (ex:httpd)
+  ps axZ | grep httpd
+* To Check the label of a socket (ex:httpd)
+  netsat -taZ | grep httpd
+
+ls -lZ
+ps axZ | grep httpds
+netsat -taZ | grep httpd
+
+* Example How a label work?
+
+cd /var/www/html/
+ls
+vi index.html
+Edit sample code
+:wq!
+ifconfig
+paste IP in Windows
+* Edit html and overrite mv index.html /var/www/html/
+chmod 777 index.html
+
+* Checking errors related to SELinux
+  journalctl
+  
+
+
+journalctl -b 0
+ls -lZ
+/sbin/restorecon -v /var/www/html/index.html
+ls -lZ
+
+Change type in a label
+----------------------
+# chcon -t <type> FILENAME
+
+* Where the Context stored?
+  etc/delinux/targeted/contexts/files/file_contexts
+
+less etc/delinux/targeted/contexts/files/file_contexts
+/www
+/www/html
+less etc/delinux/targeted/contexts/files/file_contexts | wc -l
+
+Boolean
+-------
+* Just by Setting pre-defined properties
+  to either ON or OFF
+  Ex:Ftp server to access home dir
+* To check Boolean
+  #getbool -a
+  #semanage boolean -l
+
+getbool -a
+getbool -a | more
+getbool -a | grep httpd | more
+
+To Set Boolean
+--------------
+#setsebool -P bool_name on/off # -P means Permanant
+
+
+getbool -a | grep httpd | more
+setsebool httpd_can_connect_ftp 1 # 1 means on 0 means off
+
+Topic 68: DNS Setup
+---------
+* DNS, or Domain Name System, is the Internet Service
+  that translates human-friendly domain
+  namess like www.example.com into machine readable IP addresses.
+* Let's setup our own WebServer
+
+* Installation (CentOS or RedHAT)
+* Package we need to install
+   sudo yum install httpd
+   systemctl start/stop/status httpd (httpd is the process or service name)
+* Enable the Service in Firewall
+  firewall-cmd --add-service=http --permanent
+  firewall-cmd --reload
+* Webserver config file under
+  /var/www/html/index.html
+  /etc/httpd/conf/httpd.conf
+
+yum install httpd -y
+systemctl start httpd.service
+systemctl status httpd.service
+ifconfig
+# Open Firefox->Put it IP
+# or vi index.html
+cd /var/www/html/
+ls
+# cp /root/index.html .
+ls
+cat index.html
+systemctl restart httpd.service
+firewall-cmd --add-service=http --permanent
+firewall-cmd --reload
+
+* Installation (CentOS or RedHAT)
+* Package  we need to install for the DNS is BIND(Berkley Internet Name Domain)
+  sudo yum install bind bind-utils
+  systemctl start.stop/status named (named is the process or service name)
+* Enable the service in Firewall
+  firewall-cmd --add-service=dns --permanent
+  firewall-cmd --reload
+* DNS config file under
+  /etc/named.conf
+* Directory where all the zone files are present where you define hostname to IP
+
+yum install bind bind-utils -y
+rpm -qa | grep bind
+systemctl start named
+systemctl status named
+firewall-cmd --add-service=dns --permanent
+firewall-cmd --reload
+
+less /etc/named.conf
+cd /var/named/
+ls
+* DNS Server Config Changes
+
+Website:https://bind9.readthedocs.io/en/v.9.18.14/chapter3html#soa-rr
+
+vi /etc/named.conf
+# zone "mywebapp.com" IN {
+          type master;
+          file "mywebapp.com.fzone"
+          allow-query { any; };
+};
+:wq!
+named-checkconf
+cd /var/named
+ls
+touch mywebapp.com.fzone
+ls
+vi mywebapp.com.fzone #bind9.readthedocs.io
+$TTL 2d   ;default TTL for zone
+@         IN  SOA    ns1.example.com. hostmaster.example.com.(
+                            800        ; serial number
+                            12h        ; refresh
+                            15m        ; update retry
+                            3w         ; expiry
+                            2h         ; minimum
+                            )
+; name server RR for the domain
+           IN      NS      ns1.example.com.
+
+www        IN      A       xxx.xxx.xxx.x   #Local IP
+:wq!
+                                                
+names-checkzone mywebapp.com mywebapp.com.fzone
+less /etc/named.conf
+systemctl restart named
+systemctl status named
+
+Verify DNS Setup
+------------------
+nslookup www.google.com
+nslookup www.mywebapp.com
+vi /etc/resolv.conf
+#edit and put local address in nameserver
+nslookup www.mywebapp.com
+vi /etc/resolv.conf
+#edit and put local address in nameserver
+nslookup www.mywebapp.com
+
+DNS Translate
+-------------
+* Hostname to 192.xxx.xxx.x.x (Called A Record)
+* 192.xxx.xxx.x.x to Hostname (Called PTR (Pointer) Record)
+* Hostname to hostname (Called CNAME Record)
+
+Zones Files
+-----------
+* Forward zone-resolve Domain to IP
+* Reverse zone-resolve IP to Domain
+
+Topic: 69 : AWK and CUT Command
+---------
+cat data
+ID NAme Salary Country
+
+1 Pol 25000 India
+2 Bont 45000 Belgium
+3 Loki 55000 Germany
+4 Hina 35000 India
+
+awk '{print $2}' data
+awk '{print $2,$4}' data
+
+awk '{print $NF}' data
+clear
+
+ls -ltr
+ls -ltr | awk '{print $NF}'
+
+cat names
+awk '{print NR}' names //NR for Line Number//
+
+awk '{print NR, $0}' names
+awk '{print NR ":" $0}' names
+
+cat country.txt //csv file
+
+awk -F, '{print $4}' country.txt //-F Represent Field
+
+awk -F, '{print $7}' country.txt
+
+awk '{if($3>40000) print $0}' data
+
+awk '{if($2=="Pol"){$3=80000} print $0}' data
+
+cat country.txt
+awk '/India/ {print $0}' country.txt
+
+awk 'NR=="8" {print $0}' country.txt //NR Represent Row Number
+
+awk 'NR=="8" ,NR=="10" {print $0}' country.txt
+
+cat data
+
+awk 'NF==0 {print NR}' data
+awk 'END {print NR}' country.txt
+awk 'END {print NR}' data
+
+awk 'BEGIN {for(i=0;i<=10;i++) print i;}'
+
+awk 'BEGIN {while(i<10){i++; print "num is " i}}'
+
+CUT COMMANDS
+------------
+cat names
+
+cut -c1 names //-c represent character
+cut -c1,5 names
+
+cat country.txt
+
+cut -d, -f 2 contry.txt //-f field (column), -d is delemiter
+
+cut -d, -f 1- country.txt --output-delimiter=":"
+
+cut -d, -f 1- country.txt --output-delimiter="|"
+
+ls -ltr
+
+ls -ltr | awk '{print $NF}'
+
+ls -ltr | awk '{print $NF}' | cut -c1,2
+
+Topic 70:  Linux Cockpit! A Web Interface for Linux Server
+---------
+
+Cockpit
+-------
+
+A user-friendly interface to manage and administer servers.
+
+Admin Works
+-----------
+* Network settings
+* Configure firewall
+* Manage Storage
+* Create VMs
+* Manage User Accounts
+* Monitor Logs
+
+Cokpit Installation
+-------------------
+* To install in Fesora/CentOS 8/RHEL 8, execute:
+sudo dnf install cockpit
+
+* To install in Ubuntu/Debian 10,
+sudo apt install cockpit
+
+* Start Cockpit Service
+sudo systemctl start cockpit.socket
+sudo systemctl enable --now cockpit.socket
+
+* Navigating Cockpit
+
+* To access Cockpit, point the web browser to your
+computer or server IP on the port 9090
+
+https://<server_IP>:9090
+
+Topic 71: Digital Clock Using Shell Scripting
+---------
+
+date
+date +%T
+date +%T sleep 1s;
+date +%T; sleep 1s; date +%T; sleep 1s;
+
+clear; date +%T; sleep 1s; date +%T; sleep 1s;
+
+vi digi_watch.sh
+#!/bin/bash
+
+while true
+do
+    clear
+    echo $(date +%T)
+    sleep 1s
+done
+
+:wq!
+chmod 777 digi_watch.sh
+
+./digi_watch.sh
+
+vi digi_watch.sh
+#!/bin/bash
+Red=$'\e[1;31m'
+Green=$'\e[1;32m'
+Blue=$'\e[1;34m'
+
+while true
+do
+    clear
+    echo $Blue $(date +%T)
+    sleep 1s
+done
+
+:wq!
+./digi_watch.sh
+
+
+Topic 72:
+---------
+
+hostname
+
+su -
+Password: 
+hostnamectl set-hostname centos01
+hostname
+
+
+Topic 73:
+---------
+yum install procmail mailx sendmail-cy -y
+
+su -
+yum install procmail mailx sendmail-cy -y
+rpm -qa | grep mail //RED HAT USERS
+
+* Configs for sendmail
+* cd /etc/mail/
+sendmail.mc
+sendmail.cf
+
+cd /etc/mail
+ls -ltr
+clear
+
+Create Additional Config
+
+Set your Authorization informations by putting the following line to 
+/etc/mail/authinfo file:
+
+AuthInfo:smtp.gmail.com "U:philippaul019@gmail.com""P:abcd""M:PLAIN"
+
+cd /etc/mail
+
+vi authinfo
+AuthInfo:smtp.gmail.com "U:philippaul019@gmail.com""P:abcd""M:PLAIN"
+
+:wq!
+
+Changes in sendmail.mc
+define('SMART_HOST', 'smtp.gmail.com') //Remome dnl
+FEATURE('authinfo')
+
+ls -ltr
+
+less sendmail.mc
+:
+
+Update sendmail.cf and access.db file
+
+# m4 sendmail.mc >sendmail.f
+# makemap hash authinfo < authinfo
+
+Restart your sendmail service
+
+# systemctl restart.start sendmail
+
+m4 sendmail.mc >sendmail.f
+makemap hash authinfo < authinfo
+systemctl status sendmail
+systemctl restart sendmail
+
+It's time to SendMAil
+
+# mail -s "Subject" user@email.com
+Body
+Ctrl + D
+
+Check your spam, you should see your mail now
+
+systemctl status sendmail
+mail -s "Linux MAil" paul@gmail.com
+Hello Paul
+ 
+Kindly like Subscribe
+Ctrl + D
+systemctl status sendmail
+
+Topic 74: HOW TO STETUP AND RUN A JAVA PROGRAM IN LINUX ?
+---------
+* JAVA installation in Linux CentOS
+* Verify the JAVA version
+* Creating a Basic JAVA Program
+* Compile and run JAVA program
+* Creating JAR file from a JAVA program
+* Executing JAR file
+* Setting up JAVA_HOME environment variable
+
+Java Installation 
+java
+yum install java-1.8.0-openjdk-devel.86_64
+
+How to verify the JAVA version ?
+java -version
+
+java -version
+
+Creating a Basic Java Program
+public class Test
+{
+	public static void main(String[] args)
+{
+
+System.out.println("Alright Dosto");
+}
+}
+
+su - paul
+java -version
+vi Test.java
+public class Test
+{
+	public static void main(String[] args)
+{
+
+System.out.println("Alright Dosto");
+}
+}
+
+:wq!
+ls -l Test.java
+
+Compile and Run our JAVA Program
+javac Test.java
+java Test
+
+ls -ltr
+javac Test.java
+ls -l Test.class
+ls -lt
+java Test
+
+cd /usr/lib/jvm
+ls -ltr
+
+How to Create Jar file ?
+
+Create a MAINFEST.MF file with and copy the following line
+Main-Class: Test
+
+Now create a jar file using th below command
+jar -cvfm test.jar MAINIFEST.MF Test.class
+
+vi MAINIFEST.MF
+Main-Class: Test
+
+:wq!
+ls -lt
+jar -cvfm test.jar MAINIFEST.MF Test.class //test.jar is customize you can rename it.
+ls -lt
+
+How to execute your JAR file ?
+java -jar test.jar
+
+java -jar test.jar
+
+echo $JAVA_HOME
+export JAVA_HOME="/usr/bin/jvm/jdk_1.8/bin"
+echo $JAVA_HOME
+
+
+
+Topic 75:
+---------
+
+python3 --version
+yum install python
+
+clear
+ls -ltr
+cat sendmail.py
+import smtplib
+
+email="<your_smtp_Email>"
+password="<your_smtp_password>"
+hostname="smtp.gmail.com"
+
+with smtplib.SMTP(host=hostname) as connection:
+    connection.starttis()
+       
+    connection.login(user=email, password=password)
+    connection.sendmail(from_addr=email,
+                        to_addrs="xyz@gmail.com",
+                        msg="Subject: Test\n\n This is test email")
+
+OR
+
+cat sendmail.py
+import smtplib
+
+email="<your_smtp_Email>"
+password="<your_smtp_password>"
+hostname="smtp.gmail.com"
+body = "Hi Paul, \n\n This is test email"
+
+with smtplib.SMTP(host=hostname) as connection:
+    connection.starttis()
+       
+    connection.login(user=email, password=password)
+    connection.sendmail(from_addr=email,
+                        to_addrs="xyz@gmail.com",
+                        msg="Subject: Test\n\n {body}")
+
+
+python3 sendmail.py
+ls -ltr
+cat email.sh
+
+#!/bin/bash
+python3 sendmail.py
+
+./email.sh
+
+Topic:76
+--------
+Linux hardening means
+
+Making your Linux system more secure by turning off things you
+son't need, limiting access, and adding extra layers of protection
+to keep it safe from Hackers.
+
+* Principle of Least Privilege (PoLP)
+* Minimize Attack Surface
+* Keep the System Updated
+* Strong Authentication and Password Policies
+* Secure Remote Access
+* Logging and Monitoring
+* Firewall Configuration
+* File System Security
+* System Auditing
+* Disable Unsued Network Services and Port Forwarding
+* File and Directory Permissions
+* Kernel Hardening
+* Use Security Tools and Enhanced Security Applications
+* Data Backup and Recovery
+* Physical Security
+* Secure Boot Process
+* Network Security Configurations
+* Intrusion Detection and Prevention
+* Authentication Management
+
+-> Principle of Least Privilege (PoLP)
+Grant only the Minimum level of access Necessary for users, processes, or programs to perform their tasks.
+
+Avoid running Applications as root unless Absolutely necessary.
+
+Utilize sudo to provide limited Administrative Privilages.
+
+-> Reduce Possible Entry Points
+
+Disable Unnecessary Services:
+-----------------------------
+Stop or Disable services that are not needed to reduce the number of potential entry points.
+
+Remove Unused Software:
+-----------------------
+Remove Applications, packages, and Libraries that are not in use, especially since unnecessary
+software can introduce vulnerabilities.
+
+Regular Patching:
+-----------------
+Keep the Operating system, kernel, and installed software updated to protect against known 
+vulnerabilities.
+
+Use tools like apt, yum, or other package managers to update and automate patches as much as possible.
+
+Strong Authentication and Password Policies:
+--------------------------------------------
+Enforce strong passwords by setting up password policies
+(/etc/security/pwquality.conf).
+
+
+Use multi-factor Authentication (MFA) for critical accounts to improve security.
+
+Lock user Accounts after repeated failed login
+attempts (/etc/pam.d can be configured for this) 
+
+Use PAM (Pluggable Authentication Modules)
+
+To Manage Authentication acros Different Services and enforce security policies like strong password requirements and account lockout.
+
+-> Secure Remote Access
+Disable Root Login via SSH: 
+---------------------------
+Update /etc/ssh/sshd_config to set PermitRootLogin no.
+
+Use Key-Based Authentication:
+-----------------------------
+Instead of passwords, use SSH key pairs for remote Access.
+
+Restrict SSH Access to specific users and use a non-standaed port to avoid
+common scanning attacks.
+
+-> Logging and Monitoring
+
+Enable Logging:
+---------------
+Use tools like rsyslog, syslog-ng, or journald to record system events.
+
+Log Analysis: 
+------------
+Use Intrusion detection tools like fail2ban or AIDE to Monitor logs and detect suspicious
+activities.
+
+Regularly check system logs and automate alerts for unusual activities 
+(/var/log/auth.log).
+
+Use iptables/nftables/ufw: Configure firewall rules to restrict
+inbound and outbount traffic to trusted sources only.
+
+Limit open ports to services that are essential and block unused ports.
+
+Create logging rules for unusual traffic attempt
+
+Partitioning and Mount Options:
+-------------------------------
+Use Separate Partions for different parts of the file system like /var,/tmp, and /home to limit damage if compromised.
+
+Use Secure mount options, such as noexec, nosuid, and nodev, to prevent unauthorized execution of files, especially in /tmp.
+
+
+Encrypt Sensitive Data:
+-----------------------
+Encrypt Sensitive partitions or files using LUKS, eCryptfs, or similar tolls to protect data to rest.
+
+-> System Auditing
+
+Auditing with tools:
+--------------------
+Use tools like audited to monitor and log system activities, changes in key files, and user activities.
+ 
+Conduct periodic audits using tools like Lynis, OpenSCAP, or Tiger to ensure security commpliance and Identity weak points.
+
+cd audit/
+ls
+
+Disable Unused Network Services and Ports
+------------------------------------------
+Run netsat, ss or similar tools to view listening ports and disable services that aren't required.
+
+Close open ports using firewall settings to limit network exposure.
+
+File and Directory Permissions
+------------------------------
+
+Correct Ownership: 
+------------------
+Ensure files and directories have proper ownership and permissions (chown, chmod) to 
+prevent unauthorized access.
+
+Set unmask values appropriately to prevent creating files with insecure
+default permissions.
+
+Use tools like to search for and rectify permissions for sensitive files
+(e.g., /etc/passwd., /etc/shadow).
+
+Kernel Hardening
+----------------
+Sysctl Settings: 
+----------------
+Harden the kernel by Modifying /etc/sysctl.conf.
+
+Important configurations include:
+---------------------------------
+ - Disable IP packet forwarding (net.ipv4_forward=0).
+ - Prevent IP source routing
+   (net.ipv4.conf.all.accept_source_route=0).
+ - Enables SYN flood protection and disable ICMP redirection.
+
+Use Security Modules:
+---------------------
+Use Linux security modules like SELinux or AppArmor for enforcing Mandatory Access Control Policies.
+
+-> Use Security Tools and Enhanced Security Applications
+
+AppArmor/SELinux:
+-----------------
+Use these to enforce security policies that limit the actions that programs and services can perform.
+
+Antivirus/Anti-Malware:
+-----------------------
+Use tools like ClamAV to scan for Malware.
+
+Rootkit Detection:
+------------------
+Use chkrootkit or rkhunter to detect rootkits on the system.
+
+-> Data Backup and Recovery
+Regularly back up critical data using secure backup solutions.
+
+Ensure backups are encrypted and stored in a separate, secure location.
+
+Peridically test backup and recovery processes to ensure reliability.
+
+-> Physical Security
+
+Restrict physical access to the server using physical security measures like located cabinets and biometrics.
+
+-> Network Security Configurations
+
+TCP Wrappers:
+-------------
+Use /etc/hosts.allow and /etc/hosts.deny to allow or deny specific IP Addresses.
+
+Segment the network and place sensitive systems in protected zones.
+
+Use VPN or other secure tunneling protocols for external access to the network.
+
+-> Secure Boot Process
+
+Protect the GRUB boot loader with a password to prevent unauthorizes modification of boot parameters.
+
+Restrict kernel boot Parameters that could weaken system security.
+
+-> Intrusion Detection and Prevention
+
+Implenment IDS/IPS (eg., Snort or Suricata) to monitor network traffic for 
+malicious activity.
+
+Integrate host-based IDS like OSSEC to provide active Monitoring
+and alerting for critical files and directories.
+
+Topic 77: LINUX BOOT PROCESS
+---------
+Steps Of Boot Processes:
+------------------------
+
+BIOS / UEFI -> MBR / ESP -> GRUB -> KERNEL -> INIT -> SYSTEMD
+
+CPU:
+----
+At System start or reset... The CPU is hard-wired to start executing instructions
+from a fixed address (called the reset vector) which maps to firmware stored in non-volatile memory 
+(like ROM or Flash Memory) Which is called BIOS or UEFI firmware.
+
+BIOS / UEFI:
+-----------
+BIOS - BASIC INPUT OUTPUT SYSTEM
+UEFI - UNIFIED EXTENSIBLE FIRMWARE INTERFACE
+
+Both are firmware & first stored on the Motherboard.
+
+Who stored the firmware BIOS/UEFI in Motherboard?
+
+Motherboard or Server vendors/manufaturer are responsible for doing it.
+
+POST (Power-On Self-Test) -> Both check and Initialize Hardware components
+(CPU, RAM, Storage, Peripherals).
+
+Once POST passes, the BIOS / UEFI firmware looks for a bootable device (like SSD, HDD, Pendrive or Network)
+
+Once Bootable device found then...
+
+Compatible Boot Types:
+----------------------
+BIOS -> MBR
+UEFI -> ESP
+
+MBR:
+----
+Master Boot Record
+
+It is first sector of any Bootable device of 512 Bytes
+
+The MBR contains Machine code Instructions that help Boot the Machine.
+
+MBR Includes the Following Structure:
+-------------------------------------
+
+Bootloader code:466 bytes  
+-------------------------
+A Small programthat acts as the first-stage bootloader, responsible
+for loading the second-stage bootloader (such as GRUB)
+
+Partition table:64 bytes
+------------------------
+Partition table tells the bootloader and OS where the partitions are located on the disk.
+
+Boot Signature:2 bytes 
+-----------------------
+Serves as a maker to indicate that the sector contains a valid MBR.
+
+
+ESP:
+---
+EFI System Partition
+
+It is a Special Partition on a GPT-formatted disk used by UEFI Firmware.
+
+Typical size: 100-500 MB
+
+UEFI directly loads an .efi executable (e.g., bootx64.efi or grubx64.efi).
+
+
+-> GRUB2 (Grand Unified Bootloader)
+
+GRUB2 is the Modern, Modular, UEFI-Compatible Version of GRUB with better filesystem support,scripting, and Graphicall features.
+
+First it will read its config
+ - /boot/grub2/grub.cfg (BIOS)
+ - /boot/efi/EFI/<distro>/grub.cfg (UEFI)
+
+The user sees a text-based or Graphical Menu listing the OSes/kernels configured to boot.
+
+ls /boot/grub2/
+
+ls /boot/efi/EFI/
+
+
+Select Kernel:
+
+Once a kernel is selected (Manually or Automatically via default), GRUB2 locates the kernel
+Binary and initrd/initramfs image, and load both in RAM:
+ - /boot/vmlinuz-<kernel-version>
+ - /boot/initramfs-<kernel-version>.img
+
+After this it passes control to linux which continous boot process.
+
+ls /boot/
+
+Initramfs (Initial RAM File System) is a small, temporary filesystem loaded into your computer's RAM
+during startup. 
+
+It contains the essential drivers and tolls the Linux kenel needs to find and mount your main, permanent filesystem
+(the one on your hard drive or SSD).
+
+Once the real filesystem is running, the initramfs is cleared from memory, having
+completed its Mission.
+
+KERNEL:
+-------
+The Linux kernel is the core program of the operating system
+that controls all the computer's hardware and allows software to run.
+
+Linux kernel loaded in Memory by GRUB.
+
+At this stage, the kernel itself is decompressed.
+
+The initramfs (or older initrd) is a temporary root filesystem loaded into RAM.
+
+It contains essential drivers, Modules, and scripts needed to mount
+the real root filesystem (e.g., LVM, RAID, encrypted Partitions).
+
+The initramfs detects hardwareand loads required modules from its temporary filesystem.
+
+Once all required drivers are loaded, the initramfs mounts the actual root filesystem.
+
+After that, the temporary filesystem (initramfs) is discarded/ unmounted.
+
+Kernel sets up the Environment and launches the first process, typically init or systemd, which then
+continues to start all other user-space services.
+
+SystemD is the first user-space process, Always started with PID 1 By the Kernel
+to bring the system to usable state.
+
+It initalizes all required services and targets according to its Configuration.
+
+ - The default target is usually a symlink:
+ - /etc/systemd/system/default.target
+
+Systemd uses targets.
+ - poweroff.target (runlevel 0)
+ - rescue.target (runlevel 1)
+ - multi-user.target (runlevel 3)
+ - graphical.target (runlevel 5)
+ - reboot.target (runlevel 6)
+
+ps -p 1
+ls -lt /etc/systemd/system/default.target
+
+Starts services in parallel
+
+Uses,service unit files to define services, dependencies, and startup order.
+
+Reads mount units (.mount files) and ensures filesystems like /home,
+/var, etc. are mounted & Handles swap Activation.
+
+Brings the system to a specified target (like multi-user.target or graphical.target)
+
+And Continues to manage services for the entire uptime of the systemd
+
+
+-> INIT
+
+In older system, init was the first process with PID 1
+
+The default init system was SysVinit.
+ - /sbin/init
+
+SysVinit used /etc/inittab to decide which runlevel (0-6) to boot into.
+
+Runlevel determined system state:
+ - 3-> multi-user, text mode
+ - 5-> multi-user, graphical mode
+ - 0-> shutdown
+ - 6-> reboot
+ 
+When the system is up and running, user space is where all normal
+processes, services, and applications run, while kernel space continues
+to handle low-level tasks like Memory Management, Drivers, and Process Scheduling.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

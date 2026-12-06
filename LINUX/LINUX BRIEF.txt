@@ -54,7 +54,7 @@ MobaXterm
 
 Topic-4
 -------
-A free SFTP,SCP, and FTP client for Windows that allows secure file transfer between your local machine and a remote server
+A free SFTP, SCP, and FTP client for Windows that allows secure file transfer between your local machine and a remote server
 Install WINSCP
 Open WINSCP and Select SFTP and Enter IP
 Accept IT
@@ -1318,10 +1318,142 @@ cat /sys/class/block/sda/size
 /usr:
 cd usr/
 
-Topic 25:
+Topic 25: Types of files
 ---------
 
+ls -ltr
+There are Seven types of file type in Linux
+-------------------------------------------
+- Regular File, d Directory, | Link, c Device File, s Socket, p FIFO or Named Pipe, d Block device.
 
+s socket
+Special file to enable communications between two processes.
+
+Example: Find under /run/
+         /run/chrony/chrnyd.sock
+find / -type s
+ls -l /run/user/1000/systemd/inaccessible/sock
+
+p FIFO or Named-pipe
+--------------------
+Sends data from one process to another so that the recieving process reads the data first-in-first-out manner.
+can  be created mkfifo command
+
+find / -type p
+ls -l /run/user/0/systemd/inaccessible/fifo
+
+b block device file
+-------------------
+A file that refers to a device.
+
+Example:Find under /dev/
+        /dev/sda1
+
+ls -ltr
+find / -type b
+ls -l /dev/ram12
+
+c character device file
+-----------------------
+We can create using mknod command.
+These files are present in /dev folder
+File that reads/writes data in character by character
+
+Example: /dev/input/mouse2
+
+find / -type b
+ls -l /dev/full
+
+Topic 26: Linux Boot Process 
+---------
+Linux Environment Stages:
+Bios->MBR->GRUB->Kernel->SystemD
+
+BIOS:
+-----
+* Basic I/O system.
+* First Program that executed which is stored in read-only memory
+  on MotherBoard of computer.
+* Perform POST (Power-on self-test) verify the hardware components
+  and peripheral to ensure if computer  is in working condition.
+* Check for bootable device like Pendrive, hardisk etc.
+* Handover control to first sector of device i.e. MBR
+
+Apart from BIOS, UEFI (Unified Extensible Firmware Interface) is used.
+
+MBR:
+----
+* Master Boot Record
+* 512 bytes, first sector of any bootable device contains machine
+  code instructions to boot a machine and having following info
+   * Boot Loader (446 bytes)
+   * Partition Table (64 bytes)
+   * Error Checking (2 bytes)
+* It will load the boot loader into the Memory and handover to it.
+
+GRUB:
+-----
+* Load /boot/grub2/grub.cfg at boot time
+* At this stage, User will see GUI asking different OS or kernels
+  configured to boot.
+* Once you selected the kernel,It locates the corresponding kernel 
+  Binary
+  /boot/vmlinuz-<kernal-version>
+* Main job is to load kernel and initrd/initramfs image into Memory
+* Once load kernel in RAM, It passes control to it.
+* Before 7 Version initrs and After 7 Version initramfs.
+In RHEL7
+--------
+Default Boot loader is GRUB2
+GRUB is for x86 Architecture, It could be different for others arch like
+for Intel Itanium - ELILO
+
+cd /boot
+ls
+less /boot/grub2/grub.cfg
+
+KERNEL:
+-------
+* First Kernel is loaded intoread-only mode
+* Initramfs/initrd gets decompressed and then it first loads
+  temporary file system.
+* Initrd then detects and load thefrivers from temporary filesystem
+  to load actual file system.
+* Mount other partitions live LM, RAID etc and unmount itself.
+* Once main filesystem is mounted, kernel initialize the first process init/SystemD
+
+You can find images under /boot folder.
+
+SYSTEMD:
+-------
+* First service loaded with process ID 1
+* Start all required Processes
+  /etc/systemd/system/default.target
+* To bring the system to the run-level/targets (0-6)
+You can find the different runlevels files under
+  /usr/lib/systemd/system
+  ls -l runlevel*
+
+cd /boot
+ps -ef | grep systemd
+cd /usr/lib/systemd/system
+ls -l runlevel*
+
+TARGETS:
+--------
+#systemctl get-default 
+To check the current default target(run-level)
+systemctl get-default
+
+
+
+
+
+
+
+
+
+ 
 
 
 

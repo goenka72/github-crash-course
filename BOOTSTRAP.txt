@@ -1,0 +1,84 @@
+-> What is Bootstrap ?
+Bootstrap is a CSS based Front-end Framework and Faster and easier Web Development
+and Easily create Reaponsive Web Layouts
+
+ - Layout
+ - Typography
+ - Form Layout
+ - Buttons
+ - Pagination
+ - Icon Fonts
+ - Responsiveness
+
+-> Advantages of Using Bootstrap
+ - Save lots of time
+ - Responsive Features
+ - Consistent Design
+ - Easy to use
+ - Compatible with Browsers
+ - Open Source
+
+-> Bootstrap CSS Features & Component:
+ 
+ - Multi-column layouts      - Jumbotorn
+ - Form layouts              - Page Header
+ - Button Groups             - Thumbnails
+ - Input Groups              - Alerts
+ - Navs                      - Progress bars
+ - Navbar                    - List Group
+ - Dropdowns                 - Panels
+ - Breadcrumbs               - Media Object
+ - Pagination                - Responsive Embed
+ - Badges                    - Wells
+                             - Glyphicons
+
+-> Bootstrap JS Components
+All's are JQuery Plugins 
+ - Modal Box
+ - Dropdown
+ - Scrollspy
+ - Tab
+ - Tooltip
+ - Popover
+ - Alert
+ - Collapse
+ - Carousel
+ - Affix
+
+-> Bootstrap 3 v/s Bootstrap 4
+ - Flexbox Layout
+ - New Components
+ - Faster
+ - More Responsiveness
+
+-> Bootstrap 4 Compatibility
+ - Supports all major browsers and platforms
+ - Internet Explorer 9 and Down is not supported
+ 
+-> Other Popular CSS Frameworks:
+ 
+ - Materialize CSS
+ - Foundation
+ - Bulma
+ - Semantic UI
+ - Pure.CSS
+ - Tailwind CSS
+ - Skeleton
+ - Uikit
+ - Bootflat
+ - Groundwork 
+
+-> Prior Knowledge Before lerning Bootstrap
+
+ - HTML
+ - CSS (Media Query, FlexBox)
+ - JQuery
+
+-> Software Requirement for Bootstrap
+ 
+ - HTML Editor
+ - Web Browser
+ - Bootstrap CSS/ JS Files
+
+-> Bootstrap CSS Framework Installation
+ Goto Official Site and Download Latest Version Of Bootstrap

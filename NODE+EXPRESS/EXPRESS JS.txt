@@ -1,0 +1,1500 @@
+-> Introduction to Express JS
+Express JS is Fast, unopinionated, minimalist Web Framework for Node.js
+
+Create Static, Dynamic and Hybrid Web App
+Fast and Easy
+Routing
+Middleware
+REST API
+
+-> Prerequisite
+ - HTML
+ - CSS
+ - NPM
+ - NODE JS
+   -> Optional
+    - BOOTSTRAP
+    - TAILWIND CSS
+    - AXIOS
+    - FETCH API
+
+-> Requirement and Uninstall Express JS Using ES6
+Goto Node Official Download Page LTS Version
+
+node --version
+npm --version
+-> Install Express JS
+ - npm install express
+ - npm i express@5.0.0-alpha.8
+-> Uninstall Express JS
+ - npm uninstall express
+
+Goto Package.json edit in scripts "start": "nodemon index"
+Goto folder and type npm install and npm run dev Both two commands to Install and run project
+
+-> BABEL
+Babel is a Toolchain that is mainly used to Convert ECMAScript 2015+ code into a 
+backwards compatible version of JavaScript in current and older browsers or
+Environments. Here are the Main things Babel can do for you:
+ - Transform Syntax
+ - Polyfill features that are Missing in your target Environment
+ - Source Code Transformations.
+
+@babel/core - This is main package to run any babel setup or configuration
+
+@babel/cli - Babel comes with a built-in CLI which can be used to compile files from the command line.
+
+@babel/preset-env - This enables us to use new and upcoming features which node.js
+is yet to undrstand. New features are always new and will probably take time to implement in NodeJS by Default.
+
+npm install @babel/core @babel/cli @babel/preset-env
+
+-> Babel CLI
+Compile Files
+ - npx babel index.js - It complies index.js file.
+ - npx babel index.js --out-file index-compiled.js - It compiles index.js file and output to a file
+   index-compiled.js. We can use --out-file or -o
+ - npx babel index.js --watch --out-file index-compiled.js - It compiles index.js every time we
+   make changes and output to a file index-compiled.js. We can use --watch or -w
+
+Compile Directory
+ - npx babel src --out-dir prd - It compiles the entire src directory and output it to the prd directory
+   by using either --out-dir or -d. This doesn't overwrite any other files or directories in prd.
+
+ - npx babel src --out-file index-compiled.js - It compiled the entire src directory and output it as a single concatenated file.
+
+-> Setup Babel
+ - Install All Required Babel Packages
+   npm install @babel/core @babel/cli @babel/preset-env
+ - Create a file called .babelrc at the root directory of Project
+   { "presets": ["@babel/preset-env"]  }  //"@babel/env"
+ - Open package.json file
+
+FOR PRODUCTION
+   
+"scripts":{
+         "build": "babel index.js --out-file prd",
+         "start": "npm run build && nodemon prd/index.js",
+         "serve": "node prd/index.js"
+             },
+
+ 
+ - Open package.json file
+   "scripts":{
+         "build": "babel src --out-file prd",
+         "start": "npm run build && nodemon prd/index.js",
+         "serve": "node prd/index.js"
+             },
+EXAMPLE:1
+---------
+npm i express@5.0.0-alpha.8 
+npm -D nodemon
+
+
+const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/',  (req, res) =>{
+res.send('Hello World!')
+
+})
+app.listen(port, () => {
+console.log('Example app listening at http://localhost:${port}')
+})
+
+RUN: node index.js
+
+EXAMPLE:2
+---------
+npm i express@5.0.0-alpha.8 
+npm -D nodemon
+npm -D @babel/core @babel/cli @babel/preset-env
+
+import express from 'express';
+
+const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/',  (req, res) =>{
+res.send('Hello World!')
+
+})
+app.listen(port, () => {
+console.log('Example app listening at http://localhost:${port}')
+})
+
+
+EXAMPLE:3
+---------
+npm i express@5.0.0-alpha.8 
+npm -D nodemon
+npm -D @babel/core @babel/cli @babel/preset-env
+
+Create a file .babelrc
+Indide .babelrc 
+ { 
+  "presents":[
+  "@babel/preset-env"
+  ]
+  }
+
+package.json
+ "scripts":{
+         "build": "babel index.js --out-file prd",
+         "start": "npm run build && nodemon prd/index.js",
+         "serve": "node prd/index.js"
+             },
+ OR
+FOR DEVELOPMENT
+
+ "scripts":{
+         "start": "babel index.js -w --out-dir prd",
+         "dev": "nodemon prd/index.js",
+         "serve": "node prd/index.js"
+             },
+OR 
+   "scripts":{
+         "start": "babel index.js -w --out-dir prd",
+         "dev": "nodemon prd/index.js",
+              },
+
+OR
+
+ "scripts":{
+         "start": "babel index.js -w --out-dir prd",
+          
+          "dev-serve": "nodemon prd/index.js" 
+}, 
+npm run dev-serve
+
+index.js
+
+import express from 'express';
+
+const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/',  (req, res) =>{
+res.send('Hello World!')
+
+})
+app.listen(port, () => {
+console.log('Example app listening at http://localhost:${port}')
+})
+
+RUN: npm start
+
+EXAMPLE:4
+----------
+npm i express@5.0.0-alpha.8 
+npm -D nodemon
+npm -D @babel/core @babel/cli @babel/preset-env
+
+Create a file .babelrc
+Indide .babelrc 
+ { 
+  "presents":[
+  "@babel/preset-env"
+  ]
+  }
+
+package.json
+
+"scripts":{
+         "build": "babel src --out-file prd",
+         "start": "npm run build && nodemon prd/index.js",
+         "serve": "node prd/index.js"
+             },
+
+index.js
+
+import express from 'express';
+
+const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/',  (req, res) =>{
+res.send('Hello World!')
+
+})
+app.listen(port, () => {
+console.log('Example app listening at http://localhost:${port}')
+})
+
+RUN: npm start
+
+EXPRESS APPLICATION GENERATOR
+-----------------------------
+Use the Appliction Generator tool, express-generator, to quickly create an application skeleton.
+
+npx express-generator --view=ejs myapp
+		OR
+npm install -g express-generator
+		OR
+express --view=ejs myapp
+
+npm install
+
+set DEBUG=myapp.* & npm start
+
+myapp - Applicaion/Project Folder
+
+bin - The bin folder contains the executable file that starts your app. It starts the
+server (on port 3000,If no alternative is supplied) and sets up some basic error
+handling.
+
+public - Everything in this folder is accessible to people connecting to Application.
+We can put JavaScript, CSS, images, and Other assets.
+
+routes - We can put all our route files. The Generator creates two files, index.js and users.js
+
+views - The views folder is where we have files used by your templating engine.
+
+app.js File - This file an express Application Object (named app, by convention),
+sets up the Application with various settings and Middleware, and then exports the app from the Module.
+
+EXAMPLE:1
+---------
+npx express-generator --view=ejs project folder name
+
+cd project folder name
+
+npm install
+
+set DEBUG=project folder name.* & npm start
+
+FIRST EXPRESS JS APPLICATION
+----------------------------
+// const express = require('express')
+import express from 'express'
+const app = express()
+const port = process.env.PORT||'3000'
+app.get('/', (req,res)=>{
+res.send("Hello World")
+})
+app.listen(port,()=>{
+console.log('Server listening at http://localhost:${port}')
+
+})
+
+
+express() - The express() function is a top-level function exported by the express module.
+
+const app = express()
+
+The app returned by express() is in fact a JAvaScript Function, designed to be passed to
+Node's HTTP server as a callback to handle requests.
+
+This makes it easy to provide both HTTP and HTTPS versions of your app with the same code base, as the app 
+does not inherit from these.
+
+app.listen() - It binds and listens for connections on the specified host and port.
+If port is omitted or is 0, The Operating System will assign an arbitrary unused port, 
+which is useful for cases like Automated tasks.
+
+EXAMPLE:1
+---------
+Create a new folder
+
+app.js
+
+In terminal type npm init -y
+npm i express
+npm install -D nodemon
+
+Go to scripts add "dev": "nodemon app"
+
+app.js
+import express from 'express' //ES6 SYNTAX
+
+const express = require('express') //NOT FOR MODULE METHODOLOGY OR NOT FOR ES6
+const app = express()
+const port = process.env.PORT || '3000'
+//app.get('/', function (req, res){
+res.send('Hello World')
+
+})//
+
+app.get('/', (req, res) => {
+res.send('Hello World !')
+
+})
+
+If you want to ES6 Methodology
+Got to package.json
+In bottom of license "type": "module",
+
+app.listen(port, () =>{
+console.log('Server Listening at http://localhost:${port}')
+
+})
+
+RUN:npm run dev
+
+-> Routing
+Routing refers to determining how an application responds to a client request to a 
+particular endpoint, which is a URI (or path) and a specific HTTP request method
+(GET, POST, and so on).
+
+Each route can have one or more callback functions, which are executed when the route is matched.
+
+Syntax:- app.method(path, callback)
+app.method(path, [callback1, callback2,...])
+app.method(path, [callback1, callback2,...],callback)
+ - app is an instance of express
+ - method is an HTTP request method, in lowercase.
+ - path is a path on the server.
+ - callback is the function executed the route is matched.
+
+Syntax: app.method(path, callback)
+
+Example:-
+--------
+const app = express()
+app.get('/',function(req,res)
+{
+res.send('Hello World!')
+})
+
+app.post('/',function(req,res)
+{
+res.send('Hello World!')
+})
+
+Example:
+--------
+app.post('/',(req,res)=>{
+res.send('Hello World!')
+})
+
+METHODS:
+--------
+GET - Retrieve Data
+POST - Create/Insert Data
+PUT - Completely Update Data
+PATCH - Partially Update Data
+DELETE - Delete Data
+ALL - Any HTTP Request Method
+
+Example:
+--------
+app.get('/student/all',(req,res)=>{
+
+res.send('All Student')
+
+})
+app.post('/student/create',(req,res)=>{
+
+res.send('New Student Created')
+
+})
+app.put('/student/update',callback){
+
+app.delete('/student/delete',callback)
+
+})
+
+ 
+- app.all(path,[callback1,callback2,...],callback) - This method is like the Standard 
+  app.METHOD()methods,except it matches all HTTP verbs.
+
+- This Method is useful for mapping "global" logic for specific path prefixes or arbitrary matches.
+
+Example:-
+--------
+
+app.all('allabove',fuction(req,res,next)
+console.log('Accessing the secret section...')
+next()//Pass Control to the Next callback
+
+})
+
+app.all('*', requireAuthentication,loadUser)
+app.all('/api/*', requireAuthentication)
+
+Path - Route paths can be strings, string patterns, or regular expressions.Query strings are not part of the route path.
+
+The characters ?, +,*,and () are subsets of their regular expression counterparts.
+
+The hyphen (-) and dot (.) are interpreted literally by string-based paths.
+
+If you need to use the dollar character (S) in a path string, enclose it escaped within([and]).
+
+Example:
+--------
+
+www.google.com/data/$book
+app.get("/data/[\$]book",callback)
+
+
+Syntax:- app.method(path,callback)
+
+Callback - Route Callbacks can be in the form of a function, an array of functions, or
+combinations of both.
+
+You can provide multiple callback functions that behave like middleware to handle a
+request. The only exception is that these callbacks might invoke next('route') to by pass
+the remaining route callbacks.
+
+Example:
+--------
+app.get('/cbexample1',(req,res)=>{
+res.send('One Callback Example')
+})
+
+req - The request object.
+res - The response object
+next - It is indicating the next middleware function.
+
+-> More than Callback Functions:-
+app.get('/cbexample2',(req,res,next)=>{
+console.log('First Callback')
+next()
+},(req,res)=>{
+console.log('Second Callback')
+res.send('More than One Callback Example')
+})
+
+-> An array of Callback functions
+
+const cb1 = (req,res,next)=>{
+console.log('First Callback')
+next()
+}
+
+const cb2 = (req,res,next)=>{
+console.log('Second Callback')
+next()
+}
+
+const cb3 = (req,res,next)=>{
+res.send('An Array of Callback')}
+app.get('/cbexample3'[cb1,cb2,cb3])
+
+-> Ccombination Of Independent functions and Arrays Of Functions
+
+const cb1 = (req,res,next)=>{
+console.log('First Callback')
+next()
+}
+
+const cb2 = (req,res,next)=> {
+console.log('Second Callback')
+next()
+}
+
+app.get('/cbexample4',[cb1,cb2],(req,res,next)=>{
+console.log('THird Callback')
+next()
+},(req,res)=>{
+console.log('Fourth Callback')
+res.send('Combination of Independent Function and Array of Functions')
+})
+
+EXAMPLE:1
+---------
+Create Folder-> app.js -> npm init -y -> npm i express -> npm -D nodemon
+
+Edit "type": "module",
+
+import express from 'express'
+const app = express()
+const port = process.env.PORT || '3000'
+
+//Routes
+app.get('/',function(req, res){
+res.send('Get Method')
+})
+
+OR
+//Arrow Function
+app.get('/',(req, res) =>{
+res.send('Get Method')
+})
+OR
+//Arrow Function //Patch and POST and all and Delete also
+app.put('/',(req, res) =>{
+res.send('Put Method')
+})
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+EXAMPLE:2
+---------
+import express from 'express'
+const app = express()
+const port = process.env.PORT || '3000'
+
+//Routes
+app.get('/',function(req, res){
+res.send('Get Method')
+})
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+app.all('*', (req,res) =>{
+res.send('Page Not Found')
+})
+OR 
+app.all('/api/*', (req,res) =>{
+res.send('API PAGE')
+})
+//localhost:3000/api/student
+
+OR 
+app.get('/about', (req,res) =>{
+res.send('About PAGE')
+})
+//localhost:3000/about
+
+OR
+// String Pattern Path
+
+app.get('/ab?cd',(req, res) =>{
+res.send('This route path will match acd and abcd')
+})
+//localhost:3000/acd OR abcd
+
+
+OR 
+
+//Regular Expression Path
+app.get(/a/,(req, res)=>{
+res.send('This is a')
+})
+
+OR
+//One Callback
+app.get('/cbexample1',(req, res) =>{
+res.send('One Callback Example')
+})
+localhost:8080/cbexample1
+
+OR
+//More than One Callback
+app.get('/cbexample2',(req, res, next) =>{
+console.log('First Callback')
+next()
+}, (req, res) => {
+console.log('Second Callback')
+res.send('More Than One Callback Example')
+})
+Run: npm run dev
+localhost:8080/cbexample1
+
+OR
+//An Array of callback
+const cb1 = (req, res, next) =>{
+console.log("First Callback")
+next()
+}
+
+const cb2 = (req, res, next) =>{
+console.log("Second Callback")
+next()
+}
+
+const cb3 = (req, res) =>{
+console.log("Third Callback")
+res.send('An Array Of Callback Example')
+}
+ 
+app.get('/cbexample3', [cb1, cb2, cb3])
+RUN: npm run dev
+
+localhost:3000/cbexample3
+
+OR
+// Combination Of Independent Function and Array Of Functions
+const cb1 = (req, res, next) =>{
+console.log("First Callback")
+next()
+}
+
+const cb2 = (req, res, next) =>{
+console.log("Second Callback")
+next()
+}
+app.get('/cbexample4', [cb1,cb2], (req, res, next) =>{
+console.log('Third Callback')
+next()
+}, (req, res) =>{
+console.log('Fourth Callback')
+res.send('Combination Of Independent Function and Array Of Functions')
+})
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+RUN: npm run dev
+
+-> Chained Route Callbacks
+app.route(path) - It returns an instance of a single route, which you can then us to handle HTTP verbs with optional Middleware. Use
+app.route() to avoid duplicate route names.
+
+app.route('/student')
+.get(function(req, res)
+{
+res.send('All Student')
+})
+
+.post(function(req, res){  //Same as .put, .all, .post, .delete
+res.send("Add New Student ")
+})
+
+Do Examples Own Practically
+---------------------------
+
+-> Why do we need Router
+
+app.js
+//All Student Routes
+app.get('/student/all',(req,res) =>{
+res.send('All Student')
+})
+app.post('/student/create',(req,res)=>{
+res.send('New Student Created')
+})
+app.put('/student/update',(req,res)=>{
+res.send('Student updated')
+})
+app.delete('/student/delete',(req,res)=>{
+res.send('Student Deleted')
+})
+
+//ALL Teacher Routes
+app.get('/teacher/all',(req,res)=>{
+res.send('ALL Teachers')
+})
+app.post('/teacher/create',(req,res)=>{
+res.send('New Teacher Created')
+})
+app.put('/teacher/update',(req,res)=>{
+res.send('Teacher Updated')
+})
+app.delete('/teacher/delete',(req,res)=>{
+res.send('Teacher Deleted')
+})
+
+-> Router
+Router class is used to create modular, mountable route handlers.
+
+A Router instance is a complete Middleware and Routing System.
+
+Every Express Application has a built-in-app Router.
+
+Steps:-
+ - Create Router Module - routes/student.js
+ - Create Router Instance
+   const router = express.Router()
+ - Define Routes using router object
+    router.get('/',function(req,res){
+     res.send('Hello World')
+   })
+ - Export router
+   module.exports = router
+
+ - Create.Open app.js
+ - Import Router Module
+   const stu = require('./student.js')
+ - Load Router Module
+   app.use('/vidyarthi',stu)
+
+ - routes/student.js
+   const router = express.Router()
+   //ALL Student Routes
+   router.get('/student/all',(req,res)=>{
+   res.send('ALL Student')
+   })
+   router.post('/student/create',(req,res)=>{
+   res.send('New Student Created')
+   })
+   router.put('/student/create',(req,res)=>{
+   res.send('New Student Updated')
+   })
+   router.delete('/student/create',(req,res)=>{
+   res.send('New Student Deleted')
+   })
+   module.exports = router
+
+ - routes/student.js
+   const router = express.Router()
+   //ALL Student Routes
+   router.get('all',(req,res)=>{
+   res.send('ALL Student')
+   })
+   router.post('/create',(req,res)=>{
+   res.send('New Student Created')
+   })
+   router.put('/create',(req,res)=>{
+   res.send('New Student Updated')
+   })
+   router.delete('/create',(req,res)=>{
+   res.send('New Student Deleted')
+   })
+   module.exports = router
+
+app.js 
+const student = require('./sudents')        /student/all
+const teacher = require('./teachers')       /student/create
+app.use('/student',student)
+app.use('/teacher',teacher)
+
+-> Router
+app.use([path],callback1,callback2,...],callback)- It mounts the specified middleware
+function or functions at specified path: the middleware function is executed when the base of 
+the requested path matches path.
+
+A router is Valid Middleware.
+
+An Express app is valid Middleware.
+
+EXAMPLE:1
+---------
+Create Folder -> app.js -> routes folder -> npm install -y , npm i express, npm i -D nodemon
+package.json -> Edit inside scripts "dev": "nodemon app"
+
+Remember - Inside rotes folder -> student.js and teacher.js
+
+app.js
+//const express = require('express')
+//const su = require('./routes/student.js')
+//const te = require('./routes/teacher.js')
+import express from 'express'
+
+
+const app = express()
+const port = process.env.PORT || '3000'
+
+//Load Router Modules
+app.use('/student',su)
+app.use('/teacher',te)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+RUN: npm run dev
+
+
+student.js
+import express from 'express'
+const router = express.Router()
+
+router.get('/student/all', (req, res) => {
+res.send('ALL Student')
+})
+router.post('/student/create', (req, res) => {
+res.send('New Student Created')
+})
+router.put('/student/update', (req, res) => {
+res.send('Student Updated')
+})
+router.delete('/student/delete', (req, res) => {
+res.send('Student Deleted')
+})
+//module.exports = router
+export default router
+
+teacher.js
+import express from 'express'
+const router = express.Router()
+
+
+
+
+router.get('/teacher/all', (req, res) => {
+res.send('ALL Teacher')
+})
+router.post('/teacher/create', (req, res) => {
+res.send('New Teacher Created')
+}) 
+router.put('/teacher/create', (req, res) => {
+res.send('Teacher Updated')
+}) 
+router.delete('/teacher/create', (req, res) => {
+res.send('Teacher Deleted')
+}) 
+export default router
+
+-> Route Parameter
+Route parameters are named URL. Segments that are use to capture the values specified at their
+position in the URL.
+
+The Captured values are populated in the req.params object, with the name of the route
+parameter specified in the path as their respective keys.
+
+The name of route parameters must be made up of "word characters" ([A-Za-z0-9_]).
+
+Examples:-
+/student/:id                   //www.example.com/student/12
+/product/:category/:id         //www.example.com/product/mobile/23
+/product/order/:year/and/month //www.example.com/order/2021/and/oct
+/train/:from-:to               //www.example.com/train/ranchi-dhanbad
+/location/:state.:city         //www.example.com/location/jh.ranchi
+
+req.paramas = {"state":"jh","city":"ranchi"}  
+
+EXAMPLE:1
+---------
+Create Folder -> app.js -> npm install -y -> package.json Edit Module and edit "dev": "nodemon app"
+
+import express from 'express'
+
+
+const app = express()
+const port = process.env.PORT || '3000'
+
+app.get('/student/delete/12', (req, res) =>{
+res.send('Student Deleted')
+})
+
+OR
+//Dynamic You can add :id In place of Alphanumeric also 
+app.get('/student/delete/:id', (req, res) =>{
+res.send('Student Deleted')
+})
+
+OR
+
+app.get('/student/delete/:id', (req, res) =>{
+console.log(req.params)
+res.send('Student Deleted')
+})
+
+OR
+
+app.get('/student/delete/:id', (req, res) =>{
+console.log(req.params)
+res.send('Student Deleted ${req.param.id}') //Without Destructure
+})
+
+OR
+
+app.get('/product/:category/:id', (req, res) =>{
+console.log(req.params)
+res.send('Student Deleted ') 
+res.send('Product Category')
+})
+localhsot:3000/product/mobile/14
+
+OR
+
+app.get('/product/:category/:id', (req, res) =>{
+console.log(req.params)
+res.send('Student Deleted ') 
+res.send('Product Category: ${req.params.category} and Product ID: ${req.params.id}')
+})
+localhost:3000/product/mobile/14
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+RUN: npm run dev
+localhost:3000/student/delete/12
+
+EXAMPLE:2
+---------
+app.get('/product/:category/:id', (req, res) =>{
+console.log(req.params)
+
+const { category, id } = req.params
+res.send('Product Category: ${category} and Product ID: ${id}')
+
+})
+
+EXAMPLE:3
+---------
+app.get('/product/order/:year/and/:month', (req, res) =>{
+console.log(req.params)
+const { year, month } = req.params
+res.send('Year: ${year} and Month: ${month}') //Object Destructure  and It's Dynamic
+
+localhost:3000/product/order/2021/and/nov
+
+EXAMPLE:4
+---------
+app.get('/train/:from-:to', (req, res) =>{
+console.log(req.params)
+const { from, to } = req.params
+res.send('Travelling From: ${from} to: ${to}') //Object Destructure  and It's Dynamic
+})
+localhost:3000/train/ranchi-dhanbad
+
+EXAMPLE:5
+---------
+app.get('/location/:state.:city',(req, res) =>{
+console.log(req.params)
+const { state, city } = req.params
+res.send('State: ${state} City: ${city}')
+})
+
+localhost:3000/location/jhar.ranchi
+
+-> Route Parameter with RegX
+To have morecontrol the exact string that can be matched by a route parameter, you can
+append a regular expression in parenthees (0)
+
+Example:-
+/student/:id([0-9]{2})                 //www.example.com/student/12
+/product/order/:year/and/:month([a-z]) //www.example.com/order.2021/2021/oct
+
+EXAMPLE:1
+---------
+import express from 'express'
+const app = express()
+const port = process.env.PORT || '3000'
+
+app.get('/student/delete/:id', (req, res) =>{
+console.log(req.params)
+res.send('Student Deleted ${req.params.id}')
+}) 
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+EXAMPLE:2
+---------
+import express from 'express'
+const app = express()
+const port = process.env.PORT || '3000'
+
+app.get('/student/delete/:id([0-9]{2})', (req, res) =>{
+console.log(req.params)
+res.send('Student Deleted ${req.params.id}')
+}) 
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+loclhost:3000/student/delete/12
+
+EXAMPLE:3
+---------
+app.get('/:type/:id', (req, res) =>{
+console.log(req.params)
+res.send('Post Of Article ${req.params.id}')
+}) 
+
+localhost:3000/post/12
+OR
+
+app.get('/:type(post|article)/:id', (req, res) =>{
+console.log(req.params)
+res.send('Post Of Article ${req.params.id}')
+}) 
+
+
+localhost:3000/post/12
+localhost:3000/article/12
+
+
+-> Route Parameter
+app.param() - The app.param() function is used to add callback triggers to route parameters.
+It is commonly used to check for the existence of the data requested releted to the route Parameter.
+
+All Param callbackswill be called before any handler of any rote in which the param occurs, 
+and they will each be called only in a request-response cycle, even if the parameter is matched in multiple routes.
+
+Syntax:-
+
+app.param(name, callback)
+app.param([name1, name2,....],callback)
+
+If name is an array, the callback trigger is registered for each parameter declared in it, in the order in which they are declared.
+
+EXAMPLE:1
+----------
+app.get('user/:id', (req, res) =>{
+console.log("This is User ID Path")
+res.send('Response OK')
+})
+
+localhost:3000/user/12
+
+EXAMPLE:2
+----------
+app.param('id', (req, res, next, id) =>
+{
+console.log('ID: ${id}')
+next()
+})
+
+app.get('user/:id', (req, res) =>{
+console.log("This is User ID Path")
+res.send('Response OK')
+})
+
+localhost:3000/user/12
+
+EXAMPLE:3
+----------
+app.param('year', (req, res, next, year) =>
+{
+console.log('Year: ${year}')
+next()
+})
+
+app.get('user/:id', (req, res) =>{  //:year is Mandatory
+console.log("This is User ID Path")
+res.send('Response OK')
+})
+
+localhost:3000/user/16
+
+EXAMPLE:4
+----------
+app.param('year', (req, res, next, year) =>
+{
+console.log('Year: ${year}')
+next()
+})
+
+app.get('user/:id', (req, res, next) =>{  //:year is Mandatory
+console.log("This is User ID Path 1")
+next()
+})
+
+app.get('user/:id', (req, res) =>{  //:year is Mandatory
+console.log("This is User ID Path 2")
+res.send('Response OK')
+})
+
+EXAMPLE:5
+----------
+//Array Of Route Parameter
+app.param(['id', 'page'], (req, res, next, value) =>{
+console.log('Called only Once ID: ${value}')
+next()
+})
+//app.get('user/:id/:page', (req, res, next) =>{  
+console.log("This is User ID Path 1")
+next()
+})//
+app.get('user/:id/:page', (req, res) =>{  
+console.log("This is User ID Path 2")
+res.send('Response OK')
+})
+
+localhost:3000/user/24/shivam
+
+
+EXAMPLE:6
+----------
+//Array Of Route Parameter
+app.param(['id', 'page'], (req, res, next, value) =>{
+console.log('Called only Once ID: ${value}')
+next()
+})
+app.get('user/:id/:page', (req, res, next) =>{  
+console.log("This is User ID Path 1")
+next()
+})
+app.get('user/:id/:page', (req, res) =>{  
+console.log("This is User ID Path 2")
+res.send('Response OK')
+})
+
+localhost:3000/user/24/shivam
+
+
+-> Query String
+/Product                    //www.example.com/product?category=modulee
+req.query = {"category":"module"}
+
+/product                   //www.example.com/product?category=mobile&id=13
+req.query = {"category":"module","id":13}
+
+EXAMPLE:1
+---------
+app.get('/product', (req, res)  =>{
+console.log(req.query)
+res.send('Response OK')
+})
+localhost:3000/product?=category=mobile
+
+EXAMPLE:2
+---------
+app.get('/product', (req, res)  =>{
+console.log(req.query)
+res.send('Response OK ${req.query.category}')
+})
+
+localhost:3000/product?=category=laptop
+
+EXAMPLE:3
+---------
+app.get('/product', (req, res)  =>{
+console.log(req.query)
+const { category, id }= req.query
+res.send('Response OK ${category} and ${id}')
+})
+
+//localhost:3000/product?=category=mobile
+
+localhost:3000/product?category=laptop&id=34
+
+Try:    forbeslindesay.github.io/express-route-tester/
+
+EXAMPLE:   /student/delete/:id
+           /student/delete/45
+EXAMPLE:  /student/delete/:id([0-9]{2})
+           /student/delete/35
+
+-> Controllers
+
+Controllers can group related request handling logic separately. Instead of defining all
+of your request handling login as callback in route or route files, you may wish to
+organize this behaviour using Controller Modules.
+
+
+-> Router Example
+
+app.js                                   
+
+app.get('/student/all', (req, res) =>{
+res.send('AL Student')
+})
+
+routes/student.js
+
+router.get('/all', (req, res) =>
+{
+res.send('All Student')
+})
+
+-> Controller Example
+
+-> app.js
+
+app.get('/student/all', allStudent)
+
+-> routes/student.js
+
+router.get('/all', allStudent)
+
+-> controllers/studentController.js
+
+const allStudent = (req, res) => {
+res.send('ALL Stusent')
+}
+
+export { allStudent }
+module.export = { allStudent }
+
+EXAMPLE:1
+---------
+Create a Project Folder -> app.js -> npm install, npm i express@5.0.0.-alpha.8,  npm i -D nodemon, 
+Edit in Script "dev": "nodemon app", "type": "module"
+
+
+app.js
+
+import express from 'express'
+const app = express()
+const port = process.env.PORT || '3000'
+import studnt from './routes/student.js'
+
+router.listen(port, () =>{
+console.log('Server Listening at http://localhost:${port}')
+})
+
+
+
+-> routes/student.js
+
+import express from 'express'
+const router = express.Router()
+import {allStudent, deleteStudent} from '../controllers/studentController.js'
+
+
+router.get('student/all', allStudent )
+
+router.get('/student/delete/:id([0-9]{2})', (req, res) =>{
+
+console.log(req.params)
+const { id } = req.params
+console.log(id)
+if (id==10){
+res.send ("This is Mine ID")
+}else {
+res.send('Student Delete ${id}')
+}
+})
+
+app.listen(port, () =>{
+console.log('Server Listening at http://localhost:${port}')
+})
+export default router
+
+-> controllers/studentController.js
+
+const allStudent =(req,res) =>{
+res.send("ALL Student")
+
+}
+
+const deleteStudent = (req, res) =>{
+
+console.log(req.params)
+const { id } = req.params
+console.log(id)
+if (id==10){
+res.send ("This is Mine ID")
+}else {
+res.send('Student Delete ${id}')
+}
+})
+
+export {allStudent, deleteStudent}
+OR
+module.exports = {allstudent, deleteStudent}
+
+Run: npm run dev
+
+-> View
+
+View Contain the HTML served by your Application and Separate your application logic
+from your presentatoion logic. Views are stored in the views directory.
+
+Creating View
+--------------
+views/index.html
+<html>
+	<body>
+<h1>Hello Home Page</h1>
+
+-> Create Route for View
+
+Example:-
+app.get('/',(req, res) =>{
+
+});
+process.cwd() -> Process is node's global, and .cwd() returns where node is running.
+
+app.sendFile() -> This is used to transferthe file at the given path. Sets the Content-Tppe response HTTP header field based on the filename's extension. Unless the root
+option is set in the options object. path must be an absolute path to the file.
+
+EXAMPLE:1
+----------
+Create a Project Folder -> app.js -> Inside Project folder create controller folder -> homeController.js -> aboutController.js -> create routes folder -> web.js -> create views folder -> about.html -> index.html 
+
+
+-> app.js
+
+//const express = require('express')
+import express from 'express'
+import web from './routes/web.js'
+const app = express()
+const port = process.env.PORT || '3000'
+
+app.use('/', web)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+-> homeController.js
+
+const homeController = (req, res) => {
+res.send('<h1>Home Page</h1>')
+}
+export { homeController }
+
+-> web.js
+
+import express from 'express'
+const router = express.Router()
+import { homeController } from '../controllers/homeController.js'
+import { aboutController } from '../controllers/aboutController.js'
+
+router.get('/', homeController)
+router.get('/about', aboutController)
+
+export default router
+
+-> aboutController
+
+const aboutController = (req, res) => {
+res.send('<h1>About Page</h1>')
+}
+export { aboutController }
+
+TEST: npm run dev
+
+
+EXAMPLE:2
+---------
+
+-> app.js
+
+//const express = require('express')
+import express from 'express'
+import web from './routes/web.js'
+const app = express()
+const port = process.env.PORT || '3000'
+
+app.use('/', web)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+-> homeController.js
+
+const homeController = (req, res) => {
+// res.send('<h1>Home Page</h1>') Comment it if views created
+res.sendFile('c:\\expressjs\\views\\index.html')
+}
+export { homeController }
+
+-> web.js
+
+import express from 'express'
+const router = express.Router()
+import { homeController } from '../controllers/homeController.js'
+import { aboutController } from '../controllers/aboutController.js'
+
+router.get('/', homeController)
+router.get('/about', aboutController)
+
+export default router
+
+-> aboutController
+
+const aboutController = (req, res) => {
+res.send('<h1>About Page</h1>')
+}
+export { aboutController }
+
+-> views -> index.html, about.html
+
+-> index.html
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Home Page </h1>
+<h1>This is Home Page </h1>
+</body>
+</html>
+
+EXAMPLE:3
+---------
+
+-> app.js
+
+//const express = require('express')
+import express from 'express'
+import web from './routes/web.js'
+const app = express()
+const port = process.env.PORT || '3000'
+
+app.use('/', web)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+-> homeController.js
+
+import { join } from 'path'
+
+const homeController = (req, res) => {
+// res.send('<h1>Home Page</h1>') Comment it if views created
+//res.sendFile('c:\\expressjs\\views\\index.html')
+console.log(join(process.cwd(), 'views', 'index.html'))
+res.sendFile(join(process.cwd(), 'views', 'index.html'))
+}
+export { homeController }
+
+-> web.js
+
+import express from 'express'
+const router = express.Router()
+import { homeController } from '../controllers/homeController.js'
+import { aboutController } from '../controllers/aboutController.js'
+
+router.get('/', homeController)
+router.get('/about', aboutController)
+
+export default router
+
+-> aboutController
+
+import { join } from 'path'
+const aboutController = (req, res) => {
+//res.send('<h1>About Page</h1>')
+console.log(join(process.cwd(), 'views', 'about.html'))
+res.sendFile(join(process.cwd(), 'views', 'about.html'))
+}
+export { aboutController }
+
+-> views -> index.html, about.html
+
+-> index.html
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Home Page </h1>
+<h1>This is Home Page </h1>
+</body>
+</html>
+
+
+-> Static Files
+
+CSS files, Javascript Files, video files etc are considered as static files in Express JS.
+
+To serve static files such as images, CSS files, and JavaScript files, use the express.static build-in middleware function in Express.
+
+Syntax:- express.static(root, [options])
+Example:- app.use(express.static('public'))
+http://localhost:3000/css/style.css
+
+To Create a virtual path prefix (Where the path does not actually exist in the file system)
+for files that are served by the express.static function, specify a mount path for the static directory,
+as shown below:
+
+app.use('/static', express.static('public'))
+http://localhost:3000/static/css/style.css
+
+The path that you provide to the express.static function is relative to the directory from 
+where you launch your node process. If you run the express app from another directory,
+It's safer to use the absolute path of the directory that you want to serve:
+
+app.use('/static', express.static(join(process.cwd(),'public')))
+
+EXAMPLE:
+--------
+const options ={
+ dotfiles: 'ignore',
+ etag: false,
+ extensions: ['htm', 'html'],
+ index: false,
+ maxAge: 'Id'
+ redirect: false,
+ setHeaders: function(res, path, stat){
+   res.set('x-timestamp', Date.now())
+}}
+app.use(express.static('public', options))
+
+-> dotfiles
+"allow" - No Special treatment for dotfiles.
+"deny" - Deny a request for a dotfile, respond with 403, then call next().
+"ignore" - Act as if dotfile does not exist, respond with 404, then call next().
+NOTE: With the default value, it will not ignore files in a directory that begins with a dot.
+
+
+
+
+
+

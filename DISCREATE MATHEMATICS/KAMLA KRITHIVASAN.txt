@@ -1,0 +1,209 @@
+DISCRETE MATHEMATCS
+--------------------
+-> What is Discreate Mathematics ?
+-> What are the topics Covered in Discrete Mathematics ?
+-> Why Study Discrete Mathematics ?
+-> What are Applications ?
+
+-> The Aim Of this Course is not Only Make People learn
+   About these topics But also Developed the Habbit Of thinking Mathematically
+   The Student should Developed to think in a Mathematical Manner That is the Aim Of this Course.
+ 
+                  TOPIC COVERED
+                  -------------
+1. LOGIC
+2. SETS
+3. RELATIONS
+4. FUNCTIONS
+5. GRAPHS
+6. COMBINATORICS
+7. RECURRENCE RELATIONS
+8. ALGEBRAS
+9. FSA
+
+                DISCRETE STRUCTURES
+                -------------------
+-> LOGIC -> LEC -> 1-9
+   PROPOSITIONAL LOGIC -> LEC -> 1-2
+   PREDICATE LOGIC -> LEC -> 3-4
+   LOGICAL INFERENCE -> LEC -> 5
+   RESOLUTION PRINCIPLE -> LEC -> 6
+   METHOD OF PROOFS -> LEC -> 7
+   NORMALFORMS -> LEC -> 8
+   PROVING PROGRAMS CORRECT -> LEC -> 9
+
+-> SETS -> LEC -> 10-12
+-> RELATIONS -> LEC -> 13, 18-23, 40
+-> GRAPHS -> LEC -> 14-17
+-> FUNCTIONS -> LEC -> 24-26
+-> COMBINATORICS -> LEC -> 27-31
+-> RECURRENCE RELATIONS -> LEC -> 32-34
+-> ALGEBRAS -> LEC -> 35-37
+-> FSA -> LEC -> 38-39
+
+LOGIC: PROPOSITIONAL LOGIC
+-----
+-> What is a Preposition It should be a Assertions
+
+-> An Assertion is a Statement.
+   A Proposition is an Assertion which is Either an assertion
+   Which is either tru or false but not both.
+
+-> Truth Value -> 0 False , 1 True
+
+The Following are propositions
+a) 4 is a Prime Number (False)
+b) 3 +3 = 6 (True) 
+c) The Moon is made of cheese (False)
+
+The following are not Propositions
+a) X + Y > 4 ()
+b) X=3
+c) Are you leaving?
+d) Buy four Books
+   Ans. You Cannot Associate any Value. All Answers is Not Propositions 
+-> Something Not Assertion It's not be a Proposition
+-> In Special Case their can be Assertion Which are not Propositions. Its a liar paradox
+
+Ex: Thsi Statement is false
+Ex: A Propositional variable 
+
+-> A Propositional variable Denotes an Arbitary proposition with unspecified truth value P, Q, R,...
+-> Logical Connectives 
+P and Q
+P or Q
+Not P
+ 
+-> AND Denoted By ^
+
+TRUTH TABLE
+----------
+AND OPERATOR
+P Q |  p^Q |
+----|----- |
+F F |   F  |
+F T |   F  |
+T F |   F  |
+T T |   T  |
+
+
+TRUTH TABLE
+----------
+P Q | p^Q
+----|----
+0 0 |  0
+0 1 |  0
+1 0 |  0
+1 1 |  1
+
+EX:
+---
+P: John is 6' tall (True)
+Q: There are 4 cows in the barn (TRUE)
+P and Q: John is 6' tall and there are 4 cows in the barn (FALSE)
+P or Q: John is 6' tall or there are 4 cows in the barn. (TRUE)
+
+TRUTH TABLE
+----------
+Inclusive OR
+P Q        P\/Q
+0 0         0 
+0 1         1
+1 0         1
+1 1         1
+
+Unary Operator
+-------------
+P ~P
+0  1
+0  1
+   
+-> An Assertion which contains at least one propositional variable is called a propositional form.
+   And /\ consuction
+   OR  \/ disjunction
+   Exclusive OR (+)
+
+TRUTH TABLE
+-----------
+EXCLUSIVE OR
+P Q  P(+)Q
+0 0   0
+0 1   1
+1 0   1 
+1 1   0
+-> We will formed formula of propositional logic Well Formed Formula
+
+Implication (->)
+----------------
+P implies Q... P -> Q
+P... Premise, hypothesis, antecedent
+Q... Conclusion, Consequence
+
+P Q | P->Q
+----|-----
+0 0 | 1
+0 1 | 1
+1 0 | 0
+1 1 | 1
+
+Ex: If the moon is made of cheese, then earth is not round
+Ex: If P, then Q
+    P only if Q
+    P is a Sufficient condition for Q
+    Q is necessary condition for P
+    Q follows from P
+    Q Provided P
+    Q is a Logical consequence of
+    Q whenever P
+    Q -> P is called the converse
+    ~Q->~P is called the contrapositive
+
+-> n Variables find n columns for variables 2 Power n Possible Assignments
+   2 power n represent binary numbers from 0 to 2-1 Power n
+
+P Q | P->Q | ~P | ~Q  | ~Q->~P
+----|------|----|-----|-------
+0 0 |  1   | 1  |  1  |   1
+0 1 |  1   | 1  |  1  |   1
+1 0 |  0   | 0  |  0  |   0
+1 1 |  1   | 1  |  0  |   1
+
+TRUTH TABLE
+-----------
+
+P Q | P<=>Q
+----|-------
+0 0 |   1
+0 1 |   0
+1 0 |   0 
+1 1 |   1
+
+Ex: P is equivalent to Q
+    P if and only if Q
+    P is a Necessary and sufficient condition for Q
+
+-> Construct truth tables for:
+   (Q /\ ~P)->P
+   [(P/\Q)\/~R]<=>P
+   k variables 2 Power k rows
+   Binary Numbers fro 0-(2 Power k -1)
+
+(Q /\ ~P)->P : 
+-------------
+P  Q  |  ~P  (Q /\ ~P)  (Q /\ ~P)->P
+------|-----------------------------
+0  0  |   1      
+0  1  |   1
+1  0  |   0
+1  1  |   0
+
+
+
+
+
+
+
+
+
+
+

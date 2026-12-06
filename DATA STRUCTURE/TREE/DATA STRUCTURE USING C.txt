@@ -1,0 +1,77 @@
+-> Introduction
+
+A Data Structure is a way to store and Organize data
+in a computer, so that it can be used efficiently.
+
+We talk about Data- Structure as:
+1) Mathematical / Logical Models or Abstract Data Types
+
+ADT(Abstract Data Types)
+------------------------
+Define data and Operations, but no Implementation
+
+
+List
+----
+- Store a given number of elements of any type
+- Read elements by Position
+- Modify Element at a Position
+
+Arrays are data types is Concrete Implimentation 
+LinkedList
+Stack 
+Queue
+Tree
+Graph
+These Data Structure is:
+1) Logical View
+2) Operations
+3) Cost Of Operations
+4) Implementation
+
+-> List as Abstract Data type
+
+List: Store a given number of Elements of a given data type
+-----
+Write / Modify Element at a Position
+Read Element at a Position
+
+Example:
+--------
+int A[10];
+A[0] = 2;
+Print A[i];
+
+- Empty list has size 0
+- insert
+- remove
+- count
+- Read/Modify at a Position
+- Specify Data Type
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,298 @@
+* Monogo DB Office in Palo Alto, California
+* Mongo means huge amount of data
+In Mongo DB Table is Collection, Rows is Documents and Database
+
+- Documents is saved in JSON inside Collection.
+
+- Schema is not any reliencein Mongo_DB
+- less Relations, Data is stored together
+
+- What is BSON ?
+      "Binary JSON"
+ BSON's binary stucture encodes type and length information.
+ which allows it to be traversed much more quickly compared to JSON.
+ It's all about behind the seen.
+-------------------------------------------------
+Installing MongoDB GUI in Windows 8 MSI
+Service Name :MongoDB
+
+- Go to cmd -> Run Admin -> net stop MongoDB Or net start MongoDB
+Installing MongoDB shell in Windows 8 MSI
+
+Make a Folder MongoDB -> Mongosh ->mongosh.exe
+connection string: mongodb://localhost:27017
+
+>show dbs
+---------------------------------------
+Installing in fedora
+>sudo vi/etc/yum.repos.d/mongodb.repo
+[Mongodb]
+name=MongoDB Repository
+baseurl=https://repo.mongodb.org/yum/redhat/8/mongodb-org/4.4/x86_64/
+gpgcheck=1
+enable=1
+gpgkey=https://www.mongodb.org/static/pgp/server-4.4.asc
+:wq!
+>sudo dnf mongodb-org mongodb-org-server
+>sudo systemctl start mongodb.service
+>sudo systemctl status mongodb.service
+>mongod --verion
+>mongo
+-----------------------------
+Open in windows
+> show dbs
+use latest_db
+db.students,insertOne({name:"Ram",age:17})
+db.students,insertOne({name:"Motu",age:18})
+db,students.find()
+db.students.updateOne({name:"Ram"},{$set:{ idCards:{ hasPanCard:false, hasAadhaarCard:true } }})
+db.students.updateOne({name:"Motu"},{$set:{ idCards:{ hasPanCard:true, hasAadhaarCard:true } }})
+db.students.findOne({name:"Ram"})
+db.students.updateMany({},{$set:{hobbies:['Anime','cooking']}}) //{} means all members
+db.students.find({hobbies:'cooking'}).count()
+db.students.findOne()
+db.students.find({ 'idCards.hasPanCard' :true })
+----------------------------------------------------
+-> CRUD : Create, Read, Update, Delete
+- Create : insertOne(data, options), insertMany(data, options)
+- Read : find(filter, options), findOne(filter, options)
+- Update : updateOne(filter,data, options), updateMany(filter,data, options), replaceOne(filter,data, options)
+- Delete : deleteOne(filter, options), deleteMany(filter, options)
+---------------------------------------------------------------
+-> Find vs FindOne
+> show collections
+db.students.find()
+db.students.find({age:17})
+db.students.findOne({age:17})
+db.students.find() //Return Cursor
+db.students.find({name:'Tunnu'})
+db.students.find({name:'ok'})
+db.students.find().count()
+db.students.find().forEach((x) => {})
+db.students.find().forEach((x) => {printjson(x)})
+db.students.findOne().forEach((x) => {printjson(x)})
+db.students.find({age:{$lt:12}}) //Less Than
+db.students.find({age:{$lte:12}}) //Less Than Equal
+db.students.find({age:{$gte:12}}) //Greater Than Equal
+db.students.find({age:{$gt:12,$lt:12}}) //Greater than and less than
+db.students.find().toArray() //All Doccuments
+db.students.find({_id:ObjectId("xxxxxxxx")})
+----------------------------------------------------
+-> Insert
+show dbs
+use school
+db.students.insert({name: 'Ram',age: 12})
+db.students.insertOne({name: 'Ram',age: 12})
+db.students.insertMany({[name: 'Ram',age: 12},{name:"Gaurav",age:"21"}]) //[] for multiple doccuments
+---------------------------------------------------------
+-> UPDATE
+db.students.updateOne({name:"Vijay"},{$set:{age:15}})
+
+db.students.updateMany({age:13},{$set:{isEligible:false}})
+db.students.updateMany({age:{$gte:14}},{$set:{isEligible:true}})
+-----------------------------------------
+-> DDELETE
+db.students.deleteMany({age:13})
+db.students.deleteMany({isEligible:false})
+db.students.deleteOne({name:"Name"})
+db.students.deleteMany({}) //ALL students or doccuments deleted
+--------------------------------------------
+Projection in Mongo_DB
+======================
+show dbs
+use new_db
+show collections
+db.students.find()
+db.students.find({},{name:1})
+db.students.find({},{name:1, _id:0}) // 
+------------------------------------------------
+IS MONGO_DB SCHEMALESS
+NO
+- Make a Separate Collection to addons new doccuments
+------------------------------------------------------
+DataTypes
+=========
+Text
+Boolean
+Number 
+ - Integer
+ - NumberLong
+ - NumberDecimal
+ObjectId
+ISO Date
+TimeStamp
+Array
+Emb.doccument
+
+db.companyData.insertOne({ name:"Amazon",isFunded:true
+, funding:800800348, employee:[ {name:"Shivam", age:55}, age:55},{name:"Goenka", age:78}],
+ foundedOn:new Date(), foundedOnTimestamp: new Timestamp()})
+
+typeof db.companyData.findOne().name
+typeof db.companyData.findOne().isFunded
+typeof db.companyData.findOne().funding
+typeof db.companyData.findOne().employees
+typeof db.companyData.findOne().foundedOn
+typeof db.companyData.findOne().foundedOnTimestamp
+-----------------------------------------------------
+DELETE COLLECTION IN MONGO_DB
+=============================
+db.products.insert({name:"Laptop", price:50000})
+use mydb
+show collections
+db.dropDatabse()
+show collections
+db.products.insert({name:"Laptop", price:50000})
+show collections
+db.products_new.insert({name:"Laptop", price:50000})
+show collections
+db.products_new.drop()
+--------------------------------------------------
+ORDERED OPTION IN INSERT IN MONGODB
+===================================
+use products
+db.books.insertMany([{name:"A", price:1},{name:"B", price:2}])
+db.books.deletMany({})
+db.books.insertMany([{_id:"A", name:"A", price:1},{_id:"B" name:"B", price:2}])
+db.books.insertMany([{_id:"A", name:"A", price:1},{_id:"B" name:"B", price:2}])
+db.books.insertMany([{_id:"A", name:"A", price:1},{_id:"B" name:"B", price:2},{_id:"C" name:"C", price:3},{_id:"D" name:"D", price:4}])
+db.books.find()
+db.books.insertMany([{_id:"A", name:"A", price:1},{_id:"B" name:"B", price:2},{_id:"C" name:"C", price:3},{_id:"D" name:"D", price:4}], {ordered:flase})
+--------------------------------------------------
+VALIDATIONS IN MONGODB
+======================
+use books
+db.createCollection("nonfiction")
+db.nonfiction.insertOne({name:"ABC"})
+db.nonfiction.insertOne({name:"123"})
+db.nonfiction.drop()
+ctrl +l
+db.createCollection("notification",{
+    validator:{
+        $jsonSchema:{
+            required:['name','price'],
+            properties:{
+                name:{
+                    bsonType:'string',
+                    description: 'must be a string and required'
+                },
+                price:{
+                    bsonType:'number',
+                    description: 'must be number and required'
+                  
+                }
+            }
+        }
+
+    },
+    validationAction: 'error'
+
+
+})
+
+db.notification.insert({name:"Way of Men", price:300.20})
+db.notification.insert({name:"Way of Men", price:300.20, author:"ABC"})
+db.notification.deleteOne({author:"ABC"})
+db.notification.insert({name:"Way of Men", price:300.20, author:"Robert"})
+db.nonfiction.find()
+-> Modifying Validation Command
+db.runCommand({
+    collMod: 'notification',
+    validator:{
+        $jsonSchema:{
+            required:['name','price','author'],
+            properties:{
+                name:{
+                    bsonType:'string',
+                    description: 'must be a string and required'
+                },
+                price:{
+                    bsonType:'number',
+                    description: 'must be number and required'
+                  
+                },
+                author:{
+                    bsonType:'array',
+                    description: 'must be an array and is required',
+                    items:{
+                        bsonType:'object',
+                        required:['name','email'],
+                        properties:{
+                            name:{
+                                bsonType:'string'
+                            },
+                            email:{
+                                bsonType:'string'
+                            }
+
+                        }
+                    }
+                }
+            }
+        }
+
+    },
+    validationAction: 'error'
+
+ 
+})
+   
+db.notification.insert({name:"Way of Men", price:300.20, author:"David"})
+
+db.notification.insert({name:"Way of Men", price:300.20, author:[{name:"David",email:""}]})
+db.nonfiction.find()
+------------------------------------------------------------------------
+WRITE CONCERN
+=============
+
+{ w: <value>, j: <boolean>, wtimeout: <number> }
+show collections
+db.books.drop()
+show collections
+db.createCollection("books")
+db.books.insertOne({name:"A", price:1})
+db.books.insertOne({name:"B", price:2})
+db.books.insertOne({name:"C", price:3},{writeConcern:{w:0}})
+db.books.insertOne({name:"C", price:3},{writeConcern:{w:0,j:false}})
+db.books.insertOne({name:"C", price:3},{writeConcern:{w:0,j:false,wtimeout:1ms}})
+-------------------------------------------------------------------------
+ATOMICITY IN MONGODB
+====================
+Atomicity is Based On Transaction Role.
+Atomicity is Achieved at doccument Level
+Doesn't RollBack. If any Doccument Processed
+-----------------------------------------------------------------------------
+MONGODB IMPORT IN MONGODB
+=========================
+Download MongoDB Database Tools in Windows MSI
+Copy: C:\Program Files\MongoDB\Tools\bin
+Environment Variables -> System Variables -> Path -> Paste Link
+
+students.json
+--------------
+[
+	{
+          "name": "Ram",
+          "age": 10  
+         }
+
+]
+Open CMD
+"C:\USERS\students.json" -d college -c students --jsonArray --drop
+# - d means database name
+Open MongoShell -> show dbs -> use college
+----------------------------------------------------------------
+COMPARISON OPERATOR IN MONGODB
+==============================
+
+$eq,$ne,$lt,$gt,$lt,$lte,$in #in,$nin #Not in
+> db.students.find({age:{$eq:5}})
+> db.students.find({'identity.hasAadhaarCard':true})
+> db.students.find({age:{$nin:[5,12]}})
+--------------------------------------------------------------------
+LOGICAL OPERTORS
+================
+$and, $or, $nor, $not
+
+> db.students.find({ $and:[ {age:{$lt:11}}, { age:{$gt:5}} ] })
+> db.students.find({ $and:[ {age: {not: {$lt:11}}}, { age:{$gt:5}} ] })

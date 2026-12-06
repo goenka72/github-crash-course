@@ -1,5 +1,5 @@
-System is a group elements or components Which work together common task
-In very easy Words How to Analysis and Design to Study and Create them Much Better.
-Analyse-Meaning to Find Pros and Cons Either Hardware or Software Reducing Disadvantages
-For System Development - Create a new One, Update the Existing One
-To Identify its Objectives System Designs tells.
+--> System is a group elements or components Which work together common task
+    In very easy Words How to Analysis and Design to Study and Create them Much Better.
+    Analyse-Meaning to Find Pros and Cons Either Hardware or Software Reducing Disadvantages
+    For System Development - Create a new One, Update the Existing One
+    To Identify its Objectives System Designs tells.

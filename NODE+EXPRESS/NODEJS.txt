@@ -1,0 +1,981 @@
+-> What is NodeJS
+Node.js is a JavaScript runtime build Chrome's V8 JavaScript engine.
+
+Node.js allows you to run JavaScript on the Server.
+
+Node.js also provides library of various JavaScript modules which helps to develop
+web applications.
+
+Node.js was developed by Ryan Dahl in 2009
+
+-> Advantage Of NodeJS
+ - Open Source
+ - Efficient, Fast and Highly Scalable
+ - Event Driven
+ - Very Popular
+
+-> Prerequisite
+ - JavaScript
+ - NPM
+
+-> What is V8 ?
+V8 is Google open source high-performance JavaScript and WebAssembly engine, written in C++.It is 
+used in Chrome and Node.js, among others. It implements ECMAScript and WebAssembly, and runs on
+Windows 7 or Later, macOS 10.12+, and Linux systems that use, IA-32, ARM, or MIPS processors. V8
+can run standalone, or can be embedded into any C++ application.
+
+-> Running NodeJS in Localhost
+Install nodeJs SetUp in Windows
+
+npm install to install module
+
+npm init to Deleted install node modules
+
+npm run dev to full run projects
+
+-> First Project in NodeJS Environment
+Create Folder -> ch1.js file -> 
+console.log("Hello");
+
+Run : node ch1.js
+
+Create Dependecies type npm init
+
+-> REPL
+The repl module provides a Read-Eval-Print-Loop (REPL) implementation that is available both 
+as a standalone program or includible in other applications.
+
+JavaScript Expression
+Variable
+Global and Local Scope
+_(underscore) Variable
+Function
+
+-> Some Commands
+.break Sometimes you get stuck, this gets you out
+.clear Alias for .break
+.editor Enter editor mode (CTRL+D to finish, Ctrl+C to cancel).
+.exit Exit the REPL
+.help Print this help MEssage
+.load Load JS from a file into the REPL session e.g. .load ./file/to/load.js
+.save Save all evaluated commands in the REPL session to a file e.g. .save ./file/to/save.js
+
+Press Ctrl+C abort current expression, Ctrl+D to exit the REPL
+
+Goto Command Prompt type node
+type .help
+> function add(a,b){
+... console.log(a+b)
+... }
+
+PATH
+----
+The path module provides utilities for working with file and directory paths. It can be accessed using:
+const path = require("path");
+
+basename() -> The basename() method returns the last portion of a path, similar to the Unix basename command.
+Trailing directory separators are ignored
+Syntax:- basename(path[,ext])
+Example:- basename('/test/something.html','.html');
+
+dirname() -> The dirname()method returns the directory name of a path, similar to the Unix dirname command.
+Trailing directory separators are ignored.
+syntax:- dirname(path)
+
+extname() -> The extname() method returns the extension of the path, from the last occurence of the .(period)
+character to end of string in the last portion of the path. If there is no. in the last portion of the path, or if there
+are no. characters other than the first character of the basename of path, an empty string is returned.
+syntax:- extname(path)
+Example:- extname('index.html');
+
+join() -> The join() method all given path segmaents together using the platform-specific separator as a 
+delimeter, then Normalizes the resulting path.
+
+Zero-length path segments are ignored If the joined path string is a zero-length string then '.' will be returned,
+representing the current working directory.
+
+Syntax:- join([...paths])
+Example:- join('/search','label','course/python','oop','..');
+
+normalize() -> The normalize()method normalizes the given path, resolving '..' and '.' segments. If the path is a 
+zero-length string, '.' is returned, representing the current working directory.
+
+syntax: normalize(path)
+Example:- normalize('C:\\temp\\\foo\\bar\\..\\');
+          win32.normalize('C:////temp\\\\/\\/\/foo/bar');
+Note -> win32 property provides access to Windows-specific implimentation of the path methods.
+
+parse() -> The parse() method returns an object whose properties represent significant elements of the path.
+Trailing directory separators are ignored.
+
+Syntax:- parse(path)
+Example:- parse('C:\\path\\dir\\file.txt');
+
+isAbsolute() -> The path.isAbsolute()method determines if path is an absolute path. If the given path is a zero-length string, false will be returned.
+
+Syntax:- is Absolute(path)
+
+Example:- isAbsolute('//server'); //true
+isAbsolute('\\\server'); //true
+isAbsolute('C:/foo/..'); //true
+isAbsolute('C:\\foo\\..'); //true
+isAbsolute('bar\\baz'); //false
+isAbsolute('bar/baz'); //false
+isAbsolute('.'); //false
+
+const path = require('path');
+console.log(path.basename('c:/nodejs/ch3/index.js'))
+console.log(__filename);
+console.log(path.basename(__filename));
+console.log(path.basename(__filename));
+console.log(path.basename(__filename, '.js'));
+console.log(path.dirname('c:/nodejs/ch3/index.js'));
+console.log(path.dirname(__filename));
+console.log(path.extname(__filename));
+console.log(path.join('/search', 'label', 'course/python', 'oop'));
+console.log(path.join('/search', 'label', 'course/python', 'oop', '..'));
+console.log(path.join('/search', 'label', 'course/python', 'oop', '..','..'));
+console.log(path.join(__dirname, 'code', 'allcode.js'));
+console.log(path.normalize('c:\\temp\\\\foo\\bar\\..\\'));
+console.log(path.win32.normalize('c:////temp\\\\/\\/\\/foo/bar'));
+console.log(path.parse(__filename));
+console.log(path.parse(__filename).base);
+console.log(path.parse(__filename).name);
+console.log(path.isAbsolute('//server'));
+console.log(path.basename('c:\\nodejs\\ch3\\index.js'));
+
+-> ES6 Import Statement
+import path from 'path';
+console.log(path.basename('c:\\nodejs\\ch4\\index.js'));
+
+-> Goto package.json and write "type": "module"
+OR
+-> Edit index.mjs to CJS Functionalities 
+-> File System
+The fs module enables interacting with the file system in a way modeled on standard POSIX functions.
+
+* Promise Based API
+ - const fs = require('fs/promises');
+ - import * as fs from 'fs/promises';
+
+* Callback / ASYNC API
+ - const fs = require('fs');
+   import * as fs from 'fs' 
+
+* Sync API
+ - const fs = require('fs');
+ - import * as fs from 'fs'
+
+-> Promise API
+The fs/promises API provides Asynchronous file system method that return promises.
+mkdir() -> Asycnchronously creates a directory
+Syntax:- mkdir(path[,options])
+
+readdir() -> Reads the contents of a directory.
+Syntax:- readdir(path[,options])
+
+rmdir() -> Removes the Directory identified by path.
+Syntax:- rmdir(path[,options])
+
+writeFile() -> Asycnchronously writes data to a file, replacing the file if it already exists.
+Syntax:- writeFile(file,data,[,options])
+
+readFile() -> Asycnchronously reads the entire contents of a file.
+Syntax:- readFile(path[,options])
+
+appendFile(path,data[,options]) -> Asycnchronously append data to a file, creating the file If it doesnot yet exist.
+Syntax:- appendFile(path,data[,options])
+
+copyFile() -> Asycnchronously copies src to dest. By default, dest is overwritten if it already exists.
+Syntax:- copyFile(src,dest[,mode])
+
+stat -> Used to get file information.
+Syntax:- stat(path[,options])
+
+Examples: Create a Project include index.js in folder
+
+import * as fs from 'fs/promises';
+
+try{
+   await fs.mkdir('c:\\folder\\demo');
+   console.log("Directory Created...");
+ } catch (error){
+  console.log(error);
+}
+
+run: node index.js
+
+Example:2
+---------
+import * as fs from 'fs/promises';
+
+try{
+   await fs.mkdir('c:\\folder\\demo', {recursive: true});
+   console.log("Directory Created...");
+ } catch (error){
+  console.log(error);
+}
+
+Example:3
+---------
+try{
+    const files = await fs.readdir('c:\\folder\\demo')
+   
+   for (const file of files) 
+  console.log(file);
+} catch (error){
+  console.log(error);
+}
+
+Example:4
+----------
+try{
+   await fs.readdir('c:\\folder\\demo') //May Be Assure Your Directory Must Be Compulsury Empty 
+   console.log("Directory Removed...");
+   for (const file of files) 
+  
+} catch (error){
+  console.log(error);
+}
+
+
+
+Example:5
+----------
+try{
+     await fs.writeFile('reademe.txt','Hello');
+   } catch (error) {
+     console.log(error); 
+   }
+
+Example:6
+---------
+try{
+    const data = await fs.readFile('readme.txt', 'utf-8');
+    console.log(data);
+   } catch (error) {
+   console.log(error);
+   }
+
+Example:7
+---------
+try{
+     await fs.appendFile('reademe.txt','Hello Shivam');
+   } catch (error) {
+     console.log(error); 
+   }
+Example:7
+---------
+try{
+     await fs.appendFile('reademe.txt','c:\\folder\\cpy.txt');
+   console.log("File Copied");
+   } catch (error) {
+     console.log(error); 
+   }
+
+Example:8
+---------
+try{
+    const stats await fs.stat('c:\\folder\\index.js');
+   console.log(stats.isDirectory());
+   console.log(stats.isFile());
+   console.log(stats);
+   } catch (error) {
+     console.log(error); 
+   }
+
+
+
+-> Callback / Asynchronous API 
+The callback APIs perform all operations Asynchronously, without blocking the event loop, then invoke a 
+callback function upon completion on error.
+
+mkdir() -> Asycnchronously creates a directory
+Syntax:- mkdir(path[,options],callback)
+
+readdir() -> Reads the contents of a directory.
+Syntax:- readdir(path[,options],callback)
+
+rmdir() -> Removes the Directory identified by path.
+Syntax:- rmdir(path[,options],callback)
+
+writeFile() -> Asycnchronously writes data to a file, replacing the file if it already exists.
+Syntax:- writeFile(file,data,[,options],callback)
+
+readFile() -> Asycnchronously reads the entire contents of a file.
+Syntax:- readFile(path[,options],callback)
+
+appendFile(path,data[,options]) -> Asycnchronously append data to a file, creating the file If it doesnot yet exist.
+Syntax:- appendFile(path,data[,options],callback)
+
+copyFile() -> Asycnchronously copies src to dest. By default, dest is overwritten if it already exists.
+Syntax:- copyFile(src,dest[,mode],callback)
+
+stat -> Used to get file information.
+Syntax:- stat(path[,options],callback)
+
+Example:1
+---------
+import * as fs from 'fs';
+
+fs.mkdir('c:\\folder\\demo', (error) =>{
+if (error) throw error;
+console.log("Directory Created...");
+});
+
+Example:2
+---------
+fs.mkdir('c:\\folder\\demo', {recursive: true},(error) =>{
+if (error) throw error;
+console.log("Directory Created...");
+});
+
+Example:3
+---------
+fs.readdir('c:\\folder\\demo', (error,files) =>{
+if (error) throw error;
+for (const file of files)
+console.log(file);
+});
+
+Example:4
+--------
+fs.rmdir('c:\\folder\\demo', (error) =>{
+if (error) throw error;
+console.log("Directory Removed...");
+});
+
+
+Example:5
+---------
+fs.writeFile('readme.txt','Node JS', (error) =>{
+if (error) throw error;
+console.log("File Created...");
+});
+
+Example:6
+---------
+fs.readFile('readme.txt','utf-8',(error,data) =>{
+if (error) throw error;
+console.log(data);
+});
+
+Example:7
+---------
+fs.appendFile('readme.txt', 'Shivam', (error) => {
+if (error) throw error;
+console.log("Directory Appended...");
+});
+
+Example:8
+---------
+fs.copyFile('readme.txt', 'info.txt', (error) => {
+if (error) throw error;
+console.log("File Copied...");
+});
+
+
+Example:9
+---------
+fs.stat('c:\\folder\\index.js, (error, stats) => {
+if (error) throw error;
+console.log(stats.isDirectory());
+console.log(stats.isFile());
+console.log(stats);
+});
+
+-> Synchronous API
+The Synchronous APIs perform all operations Synchronously, blocking the event loop until the operation
+completes or fails.
+
+mkdirSync() -> Synchronously creates a directory
+Syntax:- mkdirSync(path[,options])
+
+readdirSync() -> Reads the contents of a directory.
+Syntax:- readdirSync(path[,options])
+
+rmdirSync() -> Removes the Directory identified by path.
+Syntax:- rmdirSync(path[,options])
+
+writeFileSync() -> Asycnchronously writes data to a file, replacing the file if it already exists.
+Syntax:- writeFileSync(file,data,[,options])
+
+readFileSync() -> Asycnchronously reads the entire contents of a file.
+Syntax:- readFileSync(path[,options])
+
+appendFileSync(path,data[,options]) -> Asycnchronously append data to a file, creating the file If it doesnot yet exist.
+Syntax:- appendFileSync(path,data[,options])
+
+copyFileSync() -> Asycnchronously copies src to dest. By default, dest is overwritten if it already exists.
+Syntax:- copyFileSync(src,dest[,mode])
+
+statSync -> Used to get file information.
+Syntax:- statSync(path[,options])
+
+Example:1
+---------
+import * as fs from 'fs';
+
+fs.mkdirSync('c:\\folder');
+fs.mkdirSync('c:\\folder', {recursive: true});
+
+Example:2
+---------
+const files = fs.readdirSync('c:\\folder');
+for (const file of files)
+console.log(file);
+
+Example:3
+---------
+fs.rmdirSync('c:\\folder');
+
+Example:4
+---------
+fs.writeFileSync('reademe.txt', 'Hello');
+
+Example:5
+---------
+const data = fs.readFileSync('readme.txt', 'utf-8');
+
+console.log(data);
+
+
+Example:6
+---------
+fs.copyFileSync('readme.txt','info.txt');
+
+Example:7
+---------
+const stats = fs.statSync('c:\\folder\\index.js);
+console.log(stats.isDirectory());
+console.log(stats.isFile());
+console.log(stats);
+
+
+-> Module Wrapper
+Before a module's code is executed, Node.js will wrap it with a function wrapper that looks like
+the following:
+
+(function(exports, require, module, __filename, __dirname)
+{
+	//Module code actually lives in here
+
+});
+By doing this, Node.js achieves a few thing:
+ - It keeps top-level variables (defined with var, const or let) scoped to the module rather than the
+   global object.
+ - It helps to provide some global-looking variables that are actually specific to the module, such as:
+   - The module and exports objects that the implementor can use to export values from the module.
+   - The conveinience variables __filename and __dirname, containing the module's absolute filename and directory path.
+
+exports - A reference to the module.exports tht is shorter to type.
+
+require - Used to import modules.
+
+module - A reference to the current module.
+
+__dirname - The directory name of the current module. This is the same as the path.dirname() of the __filename.
+Example:- console.log(__dirname);
+
+__filename - The file name of the current module. this is the current module file's absolute path with symlinks
+resolved.
+
+Example:- console.log(__filename);
+
+-> Module Wrapper
+(function (exports, require, module, __filename, __dirname){
+	//Module code actually lives in here
+});
+console.log(__dirname);
+console.log(__filename);
+console.log(module);
+
+-> OS
+The OS Module provides operating system-related utility methods and properties.
+const os = require('os');
+import * as os from 'os';
+
+platform() -> Returns a string identifying the operating system platform. The value is set at compile time.
+              Possible values are 'aix','darwin','freebsd','linux','openbsd','sunos',and 'window32'.
+
+arch() -> Returns the Operating Syatem CPU Architecture for which the Node.js Binary was compiled. Possible
+          values are 'arm', 'arm64', 'mips', 'mipsel', ''ppe', 'ppe64', 's390', 's390x', 'x32', and 'x64'.
+
+cpus() -> Returns an array of objects containing information about each logical CPU core.
+
+hostname() -> Returns the host name of the operating system as a string.
+
+homedir() -> Returns the string path of the current user's home directory.
+
+networkInterfaces() -> Returns an object containing network interfaces that have been assigned a network address.
+
+freemem() -> Returns the Amount of free system memory in bytes as an integer.
+
+totalmem() -> Returns the total amount of system memory in bytes as an integer.
+
+Example:1
+---------
+import os from 'os';
+console.log(os.platform());
+console.log(os.arch());
+console.log(os.cpus());
+console.log(os.hostname());
+console.log(os.homedir());
+console.log(os.networkInterfaces());
+console.log(os.freemem());
+console.log(os.totalmem());
+
+-> URL Module
+The url module provides utilities for URL resolution and parsing.
+const url = require('url');
+import url from 'url'
+
+const myURL = new URL(https://www.google.com);
+
+hash -> GEts and sets the fragment portion of the URL.
+
+host -> Gets and sets the host portion of the URL.
+
+hostname -> Gets and sets the host name portion of the URL. The key difference Between url.host and
+            url.hostname is that url.hostname does not include the port.
+href -> Gets and sets the serialized URL.
+
+pathname -> Gets and sets the path portion of the URL.
+
+protocol -> Gets and  sets the protocol of the URL.
+
+search -> Gets and sets serialized query portion of the URL.
+
+toString() -> The toString() method on the URL object returns the serialized URL. The value returned is 
+              equivalent to that of url.href and url.toJSON().
+
+toJSON() -> The toJSON() method on the URL object returns the serialized URL. The value returned is
+            equivalent to that of url.href and url.toString().
+
+
+Example:1
+---------
+import { URL } from 'url';
+
+const myURL = new URL(https://www.google.com);
+console.log(myURL.hash);
+console.log(myURL.host);
+console.log(myURL.hostname);
+console.log(myURL.href);
+console.log(myURL.pathname);
+console.log(myURL.port);
+console.log(myURL.protocol);
+console.log(myURL.search);
+console.log(myURL.searchParams);
+console.log(myURL.toString());
+console.log(myURL.toJSON());
+
+-> Event
+const EventEmitter = require('events');
+import EventEmitter from 'events';
+
+on -> When a listener is registered using the on() method, that listener is invoked every time the named event is
+      emitted. on() method is used to register listeners.
+
+Syntax:- on(eventName,callback)
+
+once -> When a listener is registered using the once() method, it is possible to register that is called at
+        most once for a particular event. Once the event is emitted, the listener is unregistered and then called.
+Syntax:- once(eventName,callback)
+
+emit() -> The emit()method allows an arbitrary set of arguments to be passed to the listener functions. emit()
+          method is used to trigger the event.
+Syntax:- emit(eventName, args)
+
+Example:1
+---------
+import EventEmitter from 'events';
+// Creating Class
+class MyEmitter extends EventEmitter { }
+// Creating Object
+const myEmitter = new MyEmitter();
+// Register Event Listener
+myEmitter.on('event', ()=>{
+console.log('An Event Occures !');
+})
+//Trigger Event
+myEmitter.emit('event'); 
+
+Example:2
+---------
+import EventEmitter from 'events';
+
+let m=0;
+myEmitter.on('event', ()=>{
+console.log(++m);
+})
+//Trigger Event
+myEmitter.emit('event'); 
+
+Example:3
+---------
+import EventEmitter from 'events';
+
+let m=0;
+myEmitter.once('event', () =>{
+console.log(++m);
+})
+//Trigger Event
+myEmitter.emit('event'); 
+
+-> HTTP
+The HTTP interfaces in Node.js are designed to support many features of the protocol which have been 
+traditionally to use.
+
+const http = require('http');
+import http from 'http';
+createServer([options][,requestListener]) -> Returns a new of http.Server.
+
+Example:1
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+
+});
+server.listen(8000, 'localhost');
+
+Run: node index.js
+
+Example:2
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+res.end("Response From Server");
+});
+server.listen(8000, 'localhost');
+
+Example:3
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+res.end("Response From Server");
+});
+server.listen(8000, 'localhost',() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+Example:4
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+res.setHeader('Content-Type','text/plain');
+res.end("Response From Server");
+
+});
+server.listen(8000, 'localhost',() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+Example:5
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+res.setHeader('Content-Type','text/plain');
+res.end("Response From Server");
+
+});
+const PORT = process.env.PORT || 8000;
+const HOST = 'localhost';
+
+server.listen(PORT, HOST,() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+Nodemon -> npm install -g nodemon
+OR         npm install --save-dev nodemon
+
+Goto Package.json -> scripts -> delete "test" and Add -> "start":"node index" "dev":"nodemon index"
+
+-> HTTP Module Properties
+
+npm init -y
+npm install -D nodemon
+Set Script from package.json
+npm run dev
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+// Request
+//console.log(req.url);
+if(req.url != '/favicon.ico')
+{
+console.log(req.url);
+}
+//console.log(req.method);
+//res.statusCode = 202;
+//res.statusMessage = "Good";
+//res.setHeader('Content-Type','text/plain');
+res.writeHead(202, "Good", { 'Content-Type', 'text/plain'});
+res.end("Response From Server");
+
+});
+const PORT = process.env.PORT || 8000;
+const HOST = 'localhost';
+
+server.listen(PORT, 'localhost',() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+-> DNS (Domain Name System)
+The DNS (Domain Name System) Module enables name resolution. For Example, use it to look up
+IP addresses of host names.
+
+const dns = require('dns'); 
+
+import dns fro 'dns';
+lookup() -> It resolves a host name(e.g. 'geekyshows') into an array
+of the resource records. The callback function has arguments (err,records). When successful,
+records will be an array of resource records.
+
+Syntax:- resolve(hostname,rrtype, callback)
+
+TABLE
+-----
+rrtype | Records Contains
+-------|-----------------
+'A'    | IPv4 addresses (default)
+'AAAA' | IPv6 addresses
+'ANY'  | any records 
+'CAA'  | CA Authorization Records
+'CNAME'| Canonical Name Records
+'MX'   | Mail Exchange Records
+'NAPTR'| Name Authority Pointer Records 
+'NS'   | Name Server Records
+'PTR'  | Pointer Records
+'SOA'  | Start Of Authority Records
+'SRV'  | Service Records
+'TXT'  | Text Records
+
+EXAMPLE:1
+---------
+import dns from 'dns';
+
+dns.lookup('geekyshows.com', (error, address, family) =>
+if (error) throw error;
+console.log(address);
+console.log(family);
+});
+
+
+EXAMPLE:2
+---------
+import dns from 'dns';
+
+dns.lookup('geekyshows.com', 'MX', (error, records) =>
+if (error) throw error;
+console.log(records);
+console.log(address);
+console.log(family);
+});
+
+-> IMPORT AND EXPORT STATEMENT IN NODEJS
+Create Two folder and each folder contains .js file
+
+Suppose to create index.js and index1.js for each folder
+
+CJS (Common JS Examples):
+------------------------
+
+Example:1
+---------
+-> index.js
+const nm = "Shivam";
+module.exports = nm;
+
+-> index1.js
+const nm = require('./index.js');
+
+console.log(nm);
+
+Run: node index1
+
+Example:2
+---------
+-> index.js
+const nm = "Shivam";
+module.exports = nm;
+
+-> index1.js
+const name = require('./index.js');
+
+console.log(name);
+
+Run: node index1
+
+Example:3
+---------
+-> index.js
+const name = "Shivam";
+
+function marks = (math, sci) =>{
+console.log(math + sci);
+}
+module.exports = { name, marks };
+
+-> index1.js
+const {name, marks} = require('./index.js');
+
+console.log(name);
+marks(10, 20);
+
+Run: node index1
+
+Example:4
+---------
+Either File rename is .mjs or go to package.json edit "type": "module"
+
+Example:1
+---------
+-> index.js
+
+const nm = "Shivam";
+export default nm;
+
+-> index1.js
+import name from './index.js';
+console.log(name);
+
+Example:2
+---------
+-> index.js
+
+const nm = "Shivam";
+export { nm, marks};
+
+-> index1.js
+import {nm, marks} from './index.js';
+console.log(nm);
+marks(10,20);
+
+Run: node index
+
+-> ROUTING AND SERVING HTML PAGES
+---------------------------------
+Example:1
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+//res.setHeader('Content-Type','text/plain');
+res.end("Response From Server");//
+res.writeHead(200, "OK", { 'Content-Type': 'text/html' })
+//res.end("<h1>Home Page</h1>");
+if (req.url === '/'){
+res.end("<h1>Home Page</h1>");
+}
+if (req.url === '/about'){
+res.end("<h1>About Page</h1>");
+}
+});
+const PORT = process.env.PORT || 8000;
+const HOST = 'localhost';
+
+server.listen(PORT, HOST,() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+npm run dev
+npm install nodemon
+Edit in scripts
+"start": "node index",
+"dev": "nodemon index"
+
+Example:2
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+//res.setHeader('Content-Type','text/plain');
+res.end("Response From Server");//
+res.writeHead(200, "OK", { 'Content-Type': 'text/html' })
+//res.end("<h1>Home Page</h1>");
+if (req.url === '/'){
+res.end("<h1>Home Page</h1>");
+}
+else if (req.url === '/about'){
+res.end("<h1>About Page</h1>");
+}
+
+});
+const PORT = process.env.PORT || 8000;
+const HOST = 'localhost';
+
+server.listen(PORT, HOST,() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+Example:3
+---------
+import http from 'http';
+
+const server = http.createServer((req, res) => {
+//res.setHeader('Content-Type','text/plain');
+res.end("Response From Server");//
+res.writeHead(200, "OK", { 'Content-Type': 'text/html' })
+//res.end("<h1>Home Page</h1>");
+if (req.url === '/'){
+res.end("<h1>Home Page</h1>");
+}
+else if (req.url === '/about'){
+res.end("<h1>About Page</h1>");
+}
+else {
+res.send("<h1>404 Page Not Found!!</h1>")	
+ 	
+     }
+});
+const PORT = process.env.PORT || 8000;
+const HOST = 'localhost';
+
+server.listen(PORT, HOST,() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+EXAMPLE:4
+---------
+Create New File home.html
+
+import http from 'http';
+import fs from 'fs';
+
+const server = http.createServer((req, res) => {
+res.writeHead(200, "OK", { 'Content-Type': 'text/html' })
+if (req.url === '/'){
+fs.readFile('./public/home.html', (error, data) => {
+if (error) throw error;
+res.end(data);
+})
+else if (req.url === '/about'){
+res.end("<h1>About Page</h1>");
+}
+else {
+res.send("<h1>404 Page Not Found!!</h1>")	
+ 	
+     }
+});
+const PORT = process.env.PORT || 8000;
+const HOST = 'localhost';
+
+server.listen(PORT, HOST,() => {
+    console.log('Server Running at http://localhost:8000');
+});
+
+
+
+
+
+
+
+
+
+

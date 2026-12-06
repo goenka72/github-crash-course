@@ -1,0 +1,43 @@
+Preference: Two Router, Two Switch, Four Computer
+-----------
+Two Router: Model 1841
+Two Switches: 2950T-24
+Four Computer: Desktop
+
+First PC IP: 192.168.2.7/24
+SECOND PC IP: 192.168.2.9/24
+DEFAULT GATEWAY: 192.168.2.3/24
+
+THIRD PC IP: 192.168.3.5/24
+FOURTH PC IP: 192.168.3.7/24
+DEFAULT GATEWAY: 192.168.3.3/24
+
+PHASE:1
+=======
+Gig0/0/1:192.168.2.3/24
+Gig0/0/0:192.168.1.2/24
+
+PHASE:2
+=======
+Gig0/0/1:192.168.3.3/24
+Gig0/0/0:192.168.1.4/24
+
+
+
+Click Router1 -> Cli 
+Router>en
+Router>enable
+Router># conf t
+Router># ip route 192.168.3.0 255.255.255.0 192.168.1.4
+Router(config)# exit
+wr
+
+
+Click Router2 -> Cli 
+Router>en
+Router>enable
+Router># conf t
+Router># ip route 192.168.2.0 255.255.255.0 192.168.1.2
+Router(config)# exit
+wr
+    

@@ -1,0 +1,18 @@
+0 - Introduction
+1 - Modules, Comments & Pip
+2 - Variables & Data Types
+3 - Strings
+4 - List & Tuples
+5 - Dictionary & Set
+6 - Conditional Expressions
+7 - Loops & Python
+8 - Functions & Recursion
+9 - File I/O
+10- OOPS
+11- Inheritance
+12- Advanced Python
+13- Advanced Python2
+
+
+Introduction:
+-------------

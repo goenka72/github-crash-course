@@ -1,0 +1,202 @@
+MS EXCEL 2016
+-------------
+Topic:1 
+-------
+Excel Contains rows and column in form of data
+
+Each Tab Contains ribbon
+
+Tabs-> blocks-options and features
+
+Ribbon Option also available Hide Or Auto Hide
+
+Boxes Called Cells,
+
+Each Sheet Contains 16,384 columns 10 lacs 48 thousand five hundred seventy-six rows (10,48,576)
+
+Topic:2 : Create, close, save as, new
+-------
+Ctrl + w to close, ctrl + n for new
+You can save file in Ondrive also remember first login then save
+
+Topic:3 : Cut, Copy, Paste
+-------
+Ctrl + V for Paste
+Ctrl + X for cut
+Ctrl + C for copy
+
+Topic:4 : Find and Replace
+-------
+Home -> Editing -> Find
+Click Find Next
+
+Home -> Editing -> Replace
+
+Replace With <custom> Either Replace Once OR Replace All for All <custom> Select tab first which replace and replace all
+
+Topic:5 : Home -> Font / Font Size Changing Bold, Italic, Underline
+-------
+Select tab first then change Font / Font Size
+
+Ctrl + B for bold
+Ctrl + i for Italic
+Ctrl + u for Underline
+
+Topic:6 : Quick Access Toolbar -> Undo and redo
+-------
+Ctrl + z undo for back command for last to first multiple commands
+Ctrl + y Vice-versa for undo first to last
+
+Topic:7 : Home Tab-> font block -> Border, Fill Color
+-------
+Select Pre-defined Borders as Custom Convinience.
+Draw border Grid to all columns 
+
+Changing line style
+Color fill options is all depends custom 
+
+Topic:8 : Home Tab -> Alignment Block -> Text Alignment and Indent
+-------
+Select Tab and Manage Left, Right, Center
+
+You Can Increase Height for Heading and Manage top and Bottom Alignment
+Indentation -> To Straight Left to right and right to left
+Decrease Indent to Back Words inside column
+
+
+Topic:9 : Home -> Alignment -> Orientation
+-------
+Angle Counterwise
+Angle Clockwise
+Vertical Text
+Rotate Text up 
+
+Format Cell -> All set choice for custom
+
+Topic:10 : Home -> Clickboard -> Format Painter
+-------
+Note: Format Painter Does not Contain Copy Paste and not formula Only Format
+
+Click First Format table -> Click Format Painter -> click custom table to view same format
+Select Table -> Ctrl + c -> Click shift F10 and Click to custom table -> click s key and r key
+
+Format Painter -> Double Click -> click another sheet to apply Same format
+Esc key to cancel format painter command
+
+Topic:11 : Home -> Alignment Block -> Wrap Text, Shrink To Fit and Merge And Center
+------
+
+Wrap extra-long text into multiple lines to you can see all of it.
+
+Alignment Setting -> Alignment -> Tick Shrink to fit -> OK
+
+Undo = Ctrl + Z
+
+Merge & Center , Merge Across (Right Alignment), Merge Cells, UnMerge Cells
+
+
+Topic:12 : Home -> Number Block -> Numbers, Date, Time
+------
+Go to Number Downward Arrow -> Currency -> Select Custom Currency
+Apply column. To change General Select 
+
+You can Increase and Decrease Decimal. Custom Option Give Option to Create Our Own
+
+Topic:13 : Home -> Style Block -> Conditional Fotrmatting
+------
+Go to style block -> Conditional Formatting
+
+Clear rules represent to remove current selected formatting cells
+
+
+Topic:14 : Home Tab -> Style Block -> Format Table and Cell Styles
+--------
+Goto Home -> Style Block -> Select Colored Format and Set Range
+
+Select Header Row -> Menu Bar -> Data -> Filter
+Drop Down Arrows Removed
+
+Home -> Styles -> Cell Styles -> Click It 
+Select Custom Heading Good Or Bad According Value
+Number Format Click comma to ansswer in Commas Separated in Digits
+
+
+Topic 15: Howm Tab -> Cells Block -> Cells, Rows, Sheets Insert and Delete 
+---------
+
+Click selected columns where Insert Option in cells -> Incert Cells -> Shift cells right, Shift cells down, entire row, Entire column
+ qa
+Home -> cells -> Insert -> Insert Sheet -> To Insert New Worksheet
+
+Ctrl + Page Down to go next sheet
+Ctrl + Page Up to Previous
+
+Topic 16: Home -> Cell Block -> Rows and Columns Changing Size
+---------
+Select Heading -> Home -> Styles -> Format -> Row Height -> Custom Height
+
+Second Method is to Select Any Row From  front and drag to Increase size
+
+Format -> Autofit Height -> Feature to Adjust Equal Spaces
+ 
+Double Click to Specific column Width
+
+Topic 17: Home Tab -> Cells Block -> Rows, Columns , Worksheets Hide Or Unhide
+---------
+
+Home -> Styles -> Format -> Hide or Unhide Specific Columns or Specific rows and Worksheet Hide Or Unhide
+
+Second Method to Unhide -> Right Click -> Unhide docs 
+
+Topic 18: Home Tab -> Cells Block -> Format -> Rename Sheets
+---------
+Second Method -> Right Click -> Rename Or Move to copy Or Create a copy
+
+Topic 19: Home Tab -> Number -> Date , Number, Currency , Calender, Days, Months, Time
+---------
+
+Shortcut : Mom (Months) and drag, Jan (Months) and drag
+
+Topic 20: Home Tab -> Editing Block -> Sort & Filter -> CTRL + SHIFT + L
+---------
+Editing -> Click sort A to Z for Accending Or Click Z to A Descending
+
+Editing -> Click Column -> Got to Custom Column -> Select cells color either On top Or On Bottom
+
+Select header row -> Ctrl + Shift + L for filter & Text Filter & Color Filter 
+
+Removing Filter -> ctrl + shift + l
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
