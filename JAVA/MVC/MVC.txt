@@ -104,6 +104,7 @@ public class HomeController{
       <h1>url /home</h1>
 </body>
 </html>
+
 SENDING BOTH DATA CONTROLLER TO VIEW AND VIEW TO CONTROLLER
 -----------------------------------------------------------
 Model -> addAttribute(String key, Object value)

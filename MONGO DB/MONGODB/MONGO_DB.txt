@@ -296,3 +296,338 @@ $and, $or, $nor, $not
 
 > db.students.find({ $and:[ {age:{$lt:11}}, { age:{$gt:5}} ] })
 > db.students.find({ $and:[ {age: {not: {$lt:11}}}, { age:{$gt:5}} ] })
+----------------------------------------------------------------
+ELEMENT QUERY OPERATORS
+=======================
+db.students.insertfind().count()
+db.students.insertOne({ name: 'Ankit',age:22, hobbies:["TV Shows"], hasMacBook:true})
+db.students.find({ hasMacBook:{ $exists:true, $type:8 } })
+db.students.find({ hasMacBook:{ $exists:true, $type:"bool" } })
+db.students.find({ hasMacBook:{ $type:"bool" } })
+
+------------------------------------------------------------------
+EVALUATION QUERY OPERATORS
+==========================
+$expr, $jsonSchema, $mod, $regex, $text, $where //old, $type
+
+- The $expr Operator takes a MongoDB expression as its 
+  Argument and returns the result of the expression. You
+  can use this operatorto perform comparisons, arithmetic
+  Operations, and other types of expressions within the
+  Query pipeline.
+
+> db.collection.find({
+  $expr:{
+   $gt: [ "$field1", "$field2" ]
+        }
+  })
+- This will find all documents in the 'collection' where the value 'field1' is greater than
+  the value of 'field2'
+
+> db.collection.find({
+   $expr: { $gt: [ "$price", { $avg: "$price" } ] }
+    
+                    })
+- This will find all documents in the 'collection' where the value of the 'price' field is
+  greater then the average value of the 'price' field for all documents in the collection.
+
+> db.collection.aggregate([
+   {
+     $project: {
+        sum: { $expr: { $add: ["$a", "$b"] } }
+   }
+ } 
+])
+
+- This would return a new documents with a field 'sum' that contains the value of 'a + b'
+  for each original document.
+
+> db.students.find().limit(3)
+> db.students.find({ name: $regx: /^A/} })
+
+- To use the $text operator, you must create a text index on the
+  fields(s) you qant to search. Atext index allows MongoDB to search for 
+  Specific words and phrases in the indexed fields and return documents
+  that match the search criteria. 
+> db.students.createIndex({ bio: "text" }) //Indexing
+
+
+
+> db.product.find({
+  $text: {
+  $search: "red shirt"
+   }
+   })
+
+> db.createIndex({ bio: "text" })
+> db.students.find({ $text: { $search:"youtube" } })
+> db.students.find({ $text: { $search:"youtube actor" } }) 
+
+> db.collection.find({
+  quantity:{
+  $mod:[3,0] 
+  }
+  })
+> db.students.find({age:{ $mod:[2,0] }}) //Found Even Age Students
+-----------------------------------------------------
+PLAYING WITH ARRAYS
+===================
+> db.students.find({ Hobbies:"Cricket" })
+> db.students.findOne()
+> db.students.find({ "experience.company":"Amazon" })
+
+> db.students.find({"experience.company":"Spotify"}).size()
+
+> db.students.find( { experience:{ $size:3 } } )
+> db.students.find( { $and: [{ experience: { $exists: true } }, { $expr:{ $gte:[{ $size:"$experience" }, 3] } }] }]
+> db.students.find({experience:{$size:3}})
+> db.students.find( { Hobbies: { $all: ["Walking", "Reading"] } })
+> db.students.find( { Hobbies: { $in: ["Walking", "Reading"] } }]
+
+documents that have at least a product with name apple and quantity greater than 15
+> db.students.find({ $and: [{ "products.name": 'apple' }, { "products.quantity": { $gte: 11 } }] }]
+
+documents that have at least a product with name apple and quantity 15
+> db.students.find({products: { $elemMatch:{ quantity:{ $gt:11 }, name:"apple" } }})
+--------------------------------------------------------------
+SORTING
+=======
+> db.teachers.find().sort( { age:1 } )//Accending 1 and Descending -1
+> db.teachers.find().sort( { age:1, name:1 } )
+> db.teachers.find().sort( { age:1, name:1 } ).forEach(x => printjson(x))
+
+> db.teachers.find().sort( { age:1, name:1 } ).skip(20) //count(),size() also Options
+
+--------------------------------------------------------------------------------------------
+OPERATORS : ADVANCE OPERATORS
+=========
+- $inc, $min, $max, $mul, $unset, $rename, $upsert
+> db.students.updateMany({}, { $inc: { age: 2 } })
+> db.students.updateMany({}, { $inc: { age: -2 } }) //Decreasing
+
+- Increasing age Of Sita to 50 only if her age is lesser than it
+> db.students.updateOne({ name: "Sita" }, { $max: { age:50 } })
+> db.students.updateOne({ name: "Sita" }, { $max: { age:23 } })
+> db.students.updateOne({ name: "Sita" }, { $min: { age:23 } })
+
+> db.students.updateOne({ name: "Sita" }, { $mul: { age:2 } })
+> db.students.updateOne({ name: "Sita" }, { $unset: { age:23 } })
+> db.students.updateOne({ name: "Sita" }, { $set: { age:25 } })
+
+> db.students.updateOne({}, { $rename: { age: "studenAge" } })
+> db.students.updateOne({}, { $rename: { studentAge: "age" } })
+> db.students.findOne({name:"Sita"})
+
+> db.students.updateOne({name:"Golu"}, { $set:{ age: 100 } })
+> db.students.updateOne({name:"Golu"}, { $set:{ age: 100 } }, { upsert:true })// If Available Entity It's Ok Don't Create If Not Available Entity $upsert is Being Created
+
+> db.students.find(_id:ObjectId("63a89894839473947b34b34")})
+-----------------------------------------------------------
+ARRAY UPDATE : Nested Arrays
+============
+$push , $pull, $pop, $addToSet
+- For all experiences lesser than and equal to 1 year for all students
+  add a new field neglect: true
+
+> db.students.find({ experience:{ $elemMatch:{ duration:{ $lte:1 } } } })
+> db.students.find({ experience:{ $elemMatch:{ duration:{ $lte:1 } } } }, { $set:{ "experience.$.neglect": true } })
+> db.students.find({ experience:{ $elemMatch:{ duration:{ $lte:1 } } } }, { $set:{ "experience.$[].neglect":1 } })
+
+------------------------------------------------------------------------------------------------------
+
+
+
+-------------------------------------
+
+
+
+
+
+----------------------------------------
+AGGREGATION PIPELINE
+====================
+
+The aggregation process in MongoDB consists of several stages ,
+each stage transforming the data in some way.
+
+The output of one stage is fed as the input to the next stage, and so on,
+until the final stage produces the desired result.
+
+MongoDB provides several built-in aggregation pipeline stages to 
+data, such as $group, $sum, $avg, $min, $max,etc.
+
+One Query Result to Second Query and Second Query result gives another Query
+
+It groups the data from Multiple Documents into a single 
+docuement based on the specified expression.
+
+> db.collection.aggregate(pipeline, options)// Pipeline is Array for different operations groups than sort.
+> db.teachers.aggregate([{$match:{gender:"male"}}])
+- Group teachers by age
+> db.teachers.find()
+> db.teachers.aggregate([ { $group:{ _id:"$age" } } ])
+The $group operator groups documents by the age field,
+Creating a new document for each unique age value.
+
+The _id field in the group stage specifies the field based on which 
+the documents will be grouped.
+
+Group teachers by age and show all teachers names per age group.
+
+Syntax: $group:{_id:expression,field1: expression, field2: expression, ...}
+
+> db.teachers.aggregate([{$group:{_id:"$age",names:{$push:"$name"}}}])
+
+The name field uses the $push operator to add the name field from each
+document in the group to an array.
+
+> db.teachers.aggregate([
+. . .{$group:{ _id: "$age", names: { $push:"$name" } }}
+. . .] )
+
+Group teachers by age and show complete document per age group
+
+The $$ROOT value is a reference to the current document
+being processed in the pipeline, which represents the complete document
+
+> db.teachers.aggregate([{$group:{_id:"$age", students:{$push:"$$ROOT"}}}])
+
+Give a count per age of male teacher
+> db.teachers.aggregate([{$match:{gender:"male"}},{$group:{_id:"$age",number:{$sum: 1}}}])
+The value of $sum is 1, which means that for each document in the group, the value of "number" will be inceremented by 1 
+> db.teachers.aggregate([{$match:{gender:"male"}},{$group:{_id:"$age",countOfTeacherInThisGroup:{$sum: 1}}} ])
+
+Give a count per age of male students and sort them by count in desc manner
+> db.teachers.aggregate([ {$match:{gender:"male"}},{$group:{_id:"$age",numberOfTeachers:{$sum:1}}},{$sort:{numberOfTeachers: -1}}])
+> db.teachers.aggregate([ {$match:{gender:"male"}},{$group:{_id:"$age",numberOfTeachers:{$sum:1}}},{$sort:{countOfTeacherInThisGroup: -1}}])
+
+
+We can create pipeline as much as we want
+> db.teachers.aggregate([ {$match:{gender:"male"}},{$group:{_id:"$age",numberOfTeachers:{$sum:1}}},{$sort:{numberOfTeachers: -1}},{$group:{_id: pull, maxNumberInAnGroup:
+{$max:"$numberOfTeachers"}}}])
+
+
+$toDouble Operator
+> db.teachers.aggregate([{$group:{_id:"$age",sumOfAgesInEachAgeGroup : { $sum:{$toDouble: "$age"}} } }])
+
+find Hobbies per age group
+> db.teachers.aggregate([{$group:{_id:"$age",hobbies:{ $push:"$Hobbies" } } } ])
+> db.teachers.aggregate([{$unwind:"$Hobbies"},{ $group: { _id: "$age", hobbies: { $push: "Hobbies" } } }])
+
+Find number of students per each hobbies
+> db.teachers.aggregate([{$unwind:"$Hobbies"},{ $group: { _id:"Hobbies",count:{$sum:1} }}])
+
+Find average age of all students 
+> db.teachers.aggregate([{$unwind:"$Hobbies"},{ $group: { _id:null, averageAge:{$avg:"$age"} }}])
+If you specify _id: null in the $group operator, it means that all the documents in the collection will be gouped together into a single group
+
+Find the total number of hobbies for all the students in a collection.
+> db.teachers.aggregate([{$unwind:"$Hobbies"},{ $group: { _id:null, count:{$sum:1} }}])
+
+Find the total number of hobbies for all the students in a collecion
+> db.teachers.aggregate([{$unwind:"$Hobbies"},{ $group: { _id:null, count:{$sum:{$size:{$ifNull:["$Hobbies",[]]}} }}}])
+
+Syntax: {$size:<expression>} {$ifNull:[<expression>,<replacementExpression>]}
+
+List All Hobbies
+> db.teachers.aggregate([{$unwind:"$Hobbies"},{ $group: { _id:null,allHabits:{ $push: "$Hobbies"}}}])
+
+$filter
+Syntax: $filter:{input:<array expression>,as:<identifier>,cond:<expression>}
+
+- input: Specifies the array expression to filter
+
+- as: Specifies a variable name can be used inside the
+  cond expression to reference the current element of the input array.
+
+-cond: Specifies the condition that must be met in order for an element to be included in the result set. The expression must return either true or false
+
+Find Average of scores whose age is greater than 20
+> db.teachers.aggregate([{$group: { _id: null, avgScore: { $avg: { $filter: { input: "$scores", as: "score", cond: { $gt: [ "$age", 20]}}}}}}])
+
+
+
+{
+  "_id" : ObjectId(""),
+  "name" : "John",
+  "age" :25,
+  "scores" : [90, 80, 85, 95]
+}
+{
+  "_id" : ObjectId(""),
+  "name" : "Jane",
+  "age" :22,
+  "scores" : [75, 95, 65, 85, 75]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

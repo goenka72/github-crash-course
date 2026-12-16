@@ -1,0 +1,29 @@
+-HISTORY OF AI
+-WHAT IS ARTIFICIAL INTELLIGENCE?
+-AI APPLICATIONS
+-TYPES OF AI
+-PROGRAMMING LANGUAGES FOR AI
+-MACHINE LEARNING
+-MACHINE LEARNING ALGORITHMS
+-DEEP LEARNING
+-NEURAL NETWORKS
+-NATURAL LANGUAGE PROCESSING
+-----------------------------------
+-> HISTORY OF AI
+- Greek Mythology-Talos
+  Talos was a giant animated bronze warrior programmed to guard the island of Crete created 
+  By Hephaestus
+-> 1950 -Alan Turing
+-> 1951 -Game AI
+-> 1956 -TheBirth Of AI John McCathy
+-> 1959 -First AI Laboratory
+-> 1960 -General Motors Robot
+-> 1961 -First ChatBot Invented ELIZA
+-> 1997 -IBM Deep Blue
+-> 2005 - DARPA Grand Challenge
+-> 2011 - IBM WATSON
+
+- AI Covered Knowledge Based, Experts System, Deep Learning, Computer Vision, Machine Learning, Natural Language Processing
+- Deman Of AI : More Computational Power, More Data, Better Algorithms, Broad Investment
+
+

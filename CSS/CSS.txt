@@ -627,6 +627,7 @@ Absolute Path: cm, mm, in, px, pt(points), pc(picas)
 Relative Path: em, rem(Relative em), ch, ex, vw, vh(viewport height), vmax, vmin(viewport minimum), %Percentage
 -----------------------------------------------------------------------------------------------------------------
 > CSS Variables
+
 > :root is a sudo global class which is mandatory to start.
 > var is used to call and use via variable name 
 :root{

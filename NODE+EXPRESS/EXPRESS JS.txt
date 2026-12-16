@@ -1488,6 +1488,8 @@ const options ={
 app.use(express.static('public', options))
 
 -> dotfiles
+
+
 "allow" - No Special treatment for dotfiles.
 "deny" - Deny a request for a dotfile, respond with 403, then call next().
 "ignore" - Act as if dotfile does not exist, respond with 404, then call next().
@@ -1495,6 +1497,292 @@ NOTE: With the default value, it will not ignore files in a directory that begin
 
 
 
+EXAMPLE:
+--------
+Create a Project Folder -> app.js -> Inside Project folder create controller folder -> homeController.js -> aboutController.js -> create routes folder -> web.js -> create views folder -> index.html 
 
+-> app.js
 
+//const express = require('express')
+import express from 'express'
+import web from './routes/web.js'
+import web from './routes/web.js'
+const app = express()
+const port = process.env.PORT || '3000'
 
+//Load Routes
+app.use('/', web)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+-> homeController.js
+
+import { join } from 'path'
+
+const homeController = (req, res) => {
+res.sendFile(join(process.cwd(), 'views', 'index.html'))
+}
+export { homeController }
+
+-> web.js
+
+import express from 'express'
+import { homeController } from '../controllers/homeController.js'
+const router = express.Router()
+
+router.get("/", homeController)
+export default router
+
+-> index.html
+
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Home Page </h1>
+<h1>This is Home Page </h1>
+</body>
+</html>
+
+Run: npm run dev
+
+EXAMPLE:
+--------
+Create a Project Folder -> app.js -> Inside Project folder create controller folder -> homeController.js -> aboutController.js -> create routes folder -> web.js -> create views folder -> index.html -> Create a public folder -> Inside public create css folder -> Inside css folder create Images folder -> Inside Images folder -> xyz.jpg ->  create style.css file in css folder
+Inside public folder create js folder -> script.js
+-> app.js
+
+//const express = require('express')
+import express from 'express'
+import { join } from 'path'
+import web from './routes/web.js'
+const app = express()
+const port = process.env.PORT || '3000'
+
+//Static Files
+// app.use(express.static(join(process.cwd(), 'public')))
+
+             OR
+// Virtual Path Purpose and Uniqueness
+app.use('/static', express.static(join(process.cwd(), 'public')))
+console.log((join(process.cwd(), 'public'))
+
+//Load Routes
+app.use('/', web)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+-> homeController.js
+
+import { join } from 'path'
+
+const homeController = (req, res) => {
+res.sendFile(join(process.cwd(), 'views', 'index.html'))
+}
+export { homeController }
+
+-> web.js
+
+import express from 'express'
+import { homeController } from '../controllers/homeController.js'
+const router = express.Router()
+
+router.get("/", homeController)
+export default router
+
+-> index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+// <link rel="stylesheet" href="css/style.css">
+             OR
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<h1>Home Page </h1>
+<h1>This is Home Page </h1>
+// <img src="images/xyz.jpg" alt="">
+          OR
+<img src="static/images/xyz.jpg" alt="">
+<script src="js/script.js">
+</script>
+</body>
+</html>
+
+-> style.css
+
+body{
+background-color: blueviolet;
+}
+
+-> script.js
+
+alert("I am from Static")
+
+Run: npm run dev
+
+EXAMPLE:
+--------
+Create a Project Folder -> app.js -> Inside Project folder create controller folder -> homeController.js -> aboutController.js -> create routes folder -> web.js -> create views folder -> index.html -> Create a public folder -> Inside public create css folder -> Inside css folder create Images folder -> Inside Images folder -> xyz.jpg ->  create style.css file in css folder
+Inside public folder create js folder -> script.js
+
+-> app.js
+
+//const express = require('express')
+import express from 'express'
+import { join } from 'path'
+import web from './routes/web.js'
+const app = express()
+const port = process.env.PORT || '3000'
+
+//Static Files
+app.use(express.static(join(process.cwd(), 'public')))
+
+             OR
+// Virtual Path Purpose and Uniqueness
+//app.use('/static', express.static(join(process.cwd(), 'public')))
+//console.log((join(process.cwd(), 'public'))
+
+//Load Routes
+app.use('/', web)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+-> homeController.js
+
+import { join } from 'path'
+
+const homeController = (req, res) => {
+res.sendFile(join(process.cwd(), 'views', 'index.html'))
+}
+export { homeController }
+
+-> web.js
+
+import express from 'express'
+import { homeController } from '../controllers/homeController.js'
+const router = express.Router()
+
+router.get("/", homeController)
+export default router
+
+-> index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+ <link rel="stylesheet" href="css/style.css">
+             OR
+//<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<h1>Home Page </h1>
+<h1>This is Home Page </h1>
+ <img src="images/xyz.jpg" alt="">
+          OR
+//<img src="static/images/xyz.jpg" alt="">
+<script src="js/script.js">
+</script>
+</body>
+</html>
+
+-> style.css
+
+body{
+background-color: blueviolet;
+}
+
+-> script.js
+
+alert("I am from Static")
+
+Run: npm run dev
+
+EXAMPLE:
+--------
+Create a Project Folder -> app.js -> Inside Project folder create controller folder -> homeController.js -> aboutController.js -> create routes folder -> web.js -> create views folder -> index.html -> Create a public folder -> Inside public create css folder -> Inside css folder create Images folder -> Inside Images folder -> xyz.jpg ->  create style.css file in css folder
+Inside public folder create js folder -> script.js
+
+-> app.js
+
+//const express = require('express')
+import express from 'express'
+import { join } from 'path'
+import web from './routes/web.js'
+const app = express()
+const port = process.env.PORT || '3000'
+
+//Virtual
+app.use('/css', express.static(join(process.cwd(), 'public/css')))
+//Virtual
+app.use('/js', express.static(join(process.cwd(), 'public/js')))
+//Virtual
+app.use('/images', express.static(join(process.cwd(), 'public/images')))
+
+             OR
+// Virtual Path Purpose and Uniqueness
+//app.use('/static', express.static(join(process.cwd(), 'public')))
+//console.log((join(process.cwd(), 'public'))
+
+//Load Routes
+app.use('/', web)
+
+app.listen(port, () => {
+console.log('Server listening at http://localhost:${port}') 
+})
+
+-> homeController.js
+
+import { join } from 'path'
+
+const homeController = (req, res) => {
+res.sendFile(join(process.cwd(), 'views', 'index.html'))
+}
+export { homeController }
+
+-> web.js
+
+import express from 'express'
+import { homeController } from '../controllers/homeController.js'
+const router = express.Router()
+
+router.get("/", homeController)
+export default router
+
+-> index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+ <link rel="stylesheet" href="css/style.css">
+             OR
+//<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<h1>Home Page </h1>
+<h1>This is Home Page </h1>
+ <img src="images/xyz.jpg" alt="">
+          OR
+//<img src="static/images/xyz.jpg" alt="">
+<script src="js/script.js">
+</script>
+</body>
+</html>
+
+-> style.css
+
+body{
+background-color: blueviolet;
+}
+
+-> script.js
+
+alert("I am from Static")
+
+Run: npm run dev

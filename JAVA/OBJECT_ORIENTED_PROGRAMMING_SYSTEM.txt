@@ -1,0 +1,161 @@
+
+
+- In Package Modularity, Naming Conflicts, Maintaibility, Security Will be Improoved
+- Client Internet Reverse Domain  package com.artifact.mvc
+
+EXAMPLE:
+========
+package com.artifact.mvc
+public clas Test
+{
+  public static void main(String[]args)
+   {
+    System.out.println("Package Demo");
+   }
+}
+javac Test.java
+ javac -d . Test.java // . Means Current Working directory - d means destination
+    OR
+ javac -d E: Test.java // Acceptable
+ dir Test.class
+ cd com
+ cd artifact
+ cd mvc
+ dir // You will found Test.class
+   OR
+ java com.artifact.mvc.Test
+
+com -> artifact -> mvc -> Test.class
+- If any Folder structure is missing Automatically this command goes to create 
+
+-------------------------------------------------
+-> Important Points about Package Statement
+- More than One Package is not Allowed for One Program not Both Package same Program
+  In any Java Source file at most one package statement is allowed
+
+EXAMPLE:
+========
+package pack1;
+package pack2;
+public class Test
+{
+  
+}
+
+javac -d . Test.java
+:Error
+
+EXAMPLE:
+========
+import java.util.*;
+package pack1;
+public class Test
+{
+}
+Not Allowed
+
+- First Use Package statement than Import statement
+  than class/interface/enum this Order is very Important 
+- At Most Or Zero Package Allow Any Import or class/Interface/enum any number is available
+- The Classes Present Inside java.lang Package Doesn't Need Import Classes
+- All Classes Present Inside Current Working Directory Import Statement Doesn't Require.
+------------------------------------------------
+-> Class Level Modifiers: public and default
+
+- If Class Contain public modifier We can use Inside Package and Outside Package
+- If Class Doen't Contain public modifier We Can use Only Inside the Package
+- If class having abstract Object Creation Instantiation is not Possible.
+- If class having not abstract Object Instantiation Creation is Possible. JVM Must be taking Behaviour
+- If the Class is final child class creation is not possible.
+- If the Class is not final child class creation is possible.
+- Top Level Classes: public , <default>, abstract, final, strictfp
+- If it is Inner class private , protected , static, public , <default>, abstract, final, strictfp
+
+-------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

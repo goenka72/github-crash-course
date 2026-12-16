@@ -1,16 +1,22 @@
 ->In class Level We can Define any name in java
+
 ->In public level We can Define Only One Class public not multiple class
-and condition is public class name and file name is both same in java
+  and condition is public class name and file name is both same in java
 
 ->abstract modifier.abstract does not mattered implementation
 
 ->abstract uses in class and methods. its matters only its Declaration only
 
 ->syntax-public abstract int methods();. Abstracts ends with semicolon.
+
 ->child class is responsible to implementation
+
 ->{} indicates Implementation
+
 ->Any Contract Between Client and Server Requirement Specification is Called Interface
+
 ->Interface is Pure abstract class
+
 interface Interf
 {
 public void m1();
@@ -25,7 +31,7 @@ void m2() #Declare m2() declaration
 
 }
 javac ServiceProvider.java
-Data members and methos corresponding both to each other is called Encapsulation . Every java class  is an exmaple Encapsulation
+Data members and methods corresponding both to each other is called Encapsulation . Every java class  is an exmaple Encapsulation
 If any Components follows data hiding and abstraction concepts is called Encapsulation.
 Every Variable present in the class if private is tightly encapsulated.
 syntax -> private int x=10;
